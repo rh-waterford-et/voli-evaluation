@@ -1,0 +1,87 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen3-chat-8b-preload
+  namespace: omni-validation
+spec:
+  suspend: true
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/hostname: gpu-worker-a.example.internal
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: downloader
+          image: registry.access.redhat.com/ubi9/python-311:latest
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -euo pipefail
+              python -m pip install --no-cache-dir --target /tmp/hfpkgs "huggingface_hub==0.34.3"
+              export PYTHONPATH=/tmp/hfpkgs
+
+              python - <<'PYCODE'
+              import os
+              from pathlib import Path
+              from huggingface_hub import snapshot_download
+
+              dest = Path(os.environ["MODEL_DEST"])
+              revision = os.environ["MODEL_REVISION"]
+              dest.mkdir(parents=True, exist_ok=True)
+
+              snapshot_download(
+                  repo_id=os.environ["MODEL_REPO"],
+                  revision=revision,
+                  local_dir=str(dest),
+                  max_workers=1,
+                  token=os.environ.get("HF_TOKEN") or None,
+              )
+
+              (dest / ".rosa-revision").write_text(revision + "\n")
+              print("PRELOAD COMPLETE:", dest, flush=True)
+              PYCODE
+
+              du -sh "$MODEL_DEST"
+              df -h /models
+          env:
+            - name: MODEL_REPO
+              value: "Qwen/Qwen3-8B"
+            - name: MODEL_REVISION
+              value: "b968826d9c46dd6066d109eabc6255188de91218"
+            - name: MODEL_DEST
+              value: "/models/approved/qwen3-chat-8b/b968826d9c46dd6066d109eabc6255188de91218"
+            - name: HOME
+              value: /tmp
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: HF_HUB_DISABLE_TELEMETRY
+              value: "1"
+
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: cache
+              mountPath: /models
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-a
+        - name: tmp
+          emptyDir: {}

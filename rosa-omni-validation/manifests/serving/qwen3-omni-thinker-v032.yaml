@@ -1,0 +1,112 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qwen3-omni-thinker-v032
+  namespace: omni-validation
+  labels:
+    app: qwen3-omni-thinker-v032
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: qwen3-omni-thinker-v032
+  template:
+    metadata:
+      labels:
+        app: qwen3-omni-thinker-v032
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: gpu-worker-b.example.internal
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: vllm
+          image: docker.io/vllm/vllm-omni@sha256:6b44ee504a0dc3a21eacf72e7dc5da318b7bcc8ed0e349dc928e67278414430c
+          imagePullPolicy: IfNotPresent
+          command: ["vllm"]
+          args:
+            - serve
+            - /models/qwen3-omni-fp8
+            - --omni
+            - --trust-remote-code
+            - --served-model-name
+            - qwen3-omni-fp8
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+            - --deploy-config
+            - /etc/omni/qwen3-omni-thinker-l40s.yaml
+            - --stage-init-timeout
+            - "1800"
+            - --init-timeout
+            - "1800"
+          env:
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: HOME
+              value: /tmp
+            - name: VLLM_CACHE_ROOT
+              value: /tmp/vllm
+            - name: TORCHINDUCTOR_CACHE_DIR
+              value: /tmp/torchinductor
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            requests:
+              cpu: "8"
+              memory: 48Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "16"
+              memory: 96Gi
+              nvidia.com/gpu: "1"
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 180
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+          volumeMounts:
+            - name: omni-config
+              mountPath: /etc/omni
+              readOnly: true
+            - name: model-cache
+              mountPath: /models/qwen3-omni-fp8
+              subPath: approved/qwen3-omni-fp8/042db39a102171d5994b72ab717fade92e80061a
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: omni-config
+          configMap:
+            name: qwen3-omni-thinker-l40s
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-b
+        - name: tmp
+          emptyDir:
+            sizeLimit: 24Gi
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 4Gi

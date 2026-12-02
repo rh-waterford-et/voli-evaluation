@@ -1,0 +1,74 @@
+[
+  {
+    "name": "qwen3-embedding-0.6b",
+    "repository": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "cache": "a",
+    "node": "gpu-worker-a.example.internal",
+    "size_gb": 1.21,
+    "gated": false
+  },
+  {
+    "name": "qwen3-chat-8b",
+    "repository": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "cache": "a",
+    "node": "gpu-worker-a.example.internal",
+    "size_gb": 16.4,
+    "gated": false
+  },
+  {
+    "name": "bm-002",
+    "repository": "Qwen/Qwen2-VL-2B-Instruct",
+    "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+    "cache": "a",
+    "node": "gpu-worker-a.example.internal",
+    "size_gb": 4.43,
+    "gated": false
+  },
+  {
+    "name": "bm-003",
+    "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+    "cache": "a",
+    "node": "gpu-worker-a.example.internal",
+    "size_gb": 4.52,
+    "gated": false
+  },
+  {
+    "name": "omnivoice",
+    "repository": "k2-fsa/OmniVoice",
+    "revision": "3fc979d1cd72492cd679c5ac2611e0d7ac047ba1",
+    "cache": "a",
+    "node": "gpu-worker-a.example.internal",
+    "size_gb": 3.27,
+    "gated": false
+  },
+  {
+    "name": "qwen3-asr-0.6b",
+    "repository": "Qwen/Qwen3-ASR-0.6B",
+    "revision": "deba00eb976b8daf9805ffd5d0fdcd7cafbb21b2",
+    "cache": "a",
+    "node": "gpu-worker-a.example.internal",
+    "size_gb": 1.88,
+    "gated": false
+  },
+  {
+    "name": "voxtral-tts",
+    "repository": "mistralai/Voxtral-4B-TTS-2603",
+    "revision": "b81be46c3777f88621676791b512bb01dc1cb970",
+    "cache": "a",
+    "node": "gpu-worker-a.example.internal",
+    "size_gb": 8.04,
+    "gated": true
+  },
+  {
+    "name": "qwen3-omni-fp8",
+    "repository": "marksverdhei/Qwen3-Omni-30B-A3B-FP8",
+    "revision": "042db39a102171d5994b72ab717fade92e80061a",
+    "cache": "b",
+    "node": "gpu-worker-b.example.internal",
+    "size_gb": 37.39,
+    "gated": false
+  }
+]

@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voxtral-realtime-v032
+  namespace: omni-validation
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: voxtral-realtime-v032
+  template:
+    metadata:
+      labels:
+        app: voxtral-realtime-v032
+    spec:
+      nodeName: gpu-worker-b.example.internal
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001150000
+        runAsGroup: 1001150000
+        fsGroup: 1001150000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: vllm
+          image: docker.io/vllm/vllm-openai:v0.32.0
+          imagePullPolicy: IfNotPresent
+          command: ["vllm"]
+          args:
+            - serve
+            - /models/voxtral-realtime
+            - --served-model-name
+            - voxtral-realtime-4b
+            - --enforce-eager
+            - --host
+            - "0.0.0.0"
+            - --port
+            - "8000"
+            - --gpu-memory-utilization
+            - "0.80"
+          env:
+            - name: HOME
+              value: /tmp
+            - name: XDG_CACHE_HOME
+              value: /tmp/.cache
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: VLLM_CACHE_ROOT
+              value: /tmp/vllm-cache
+          ports:
+            - name: http
+              containerPort: 8000
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 120
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "4"
+              memory: 16Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "12"
+              memory: 48Gi
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models/voxtral-realtime
+              subPath: approved/voxtral-realtime-4b/2769294da9567371363522aac9bbcfdd19447add
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-b
+        - name: tmp
+          emptyDir:
+            sizeLimit: 10Gi
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi

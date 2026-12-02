@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wan21-t2v-v032
+  namespace: omni-validation
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: wan21-t2v-v032
+  template:
+    metadata:
+      labels:
+        app: wan21-t2v-v032
+    spec:
+      nodeName: gpu-worker-b.example.internal
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001150000
+        runAsGroup: 1001150000
+        fsGroup: 1001150000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: vllm-omni
+          image: docker.io/vllm/vllm-omni@sha256:6b44ee504a0dc3a21eacf72e7dc5da318b7bcc8ed0e349dc928e67278414430c
+          imagePullPolicy: IfNotPresent
+          command: ["vllm"]
+          args:
+            - serve
+            - /models/wan21-t2v
+            - --omni
+            - --served-model-name
+            - wan21-t2v-1.3b
+            - --host
+            - "0.0.0.0"
+            - --port
+            - "8000"
+            - --init-timeout
+            - "1800"
+            - --stage-init-timeout
+            - "1800"
+          env:
+            - name: HOME
+              value: /tmp
+            - name: XDG_CACHE_HOME
+              value: /tmp/.cache
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: VLLM_CACHE_ROOT
+              value: /tmp/vllm-cache
+            - name: VLLM_OMNI_SERVER_STORAGE__PATH
+              value: /tmp/videos
+          ports:
+            - name: http
+              containerPort: 8000
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 180
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "4"
+              memory: 16Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "12"
+              memory: 48Gi
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models/wan21-t2v
+              subPath: approved/wan2.1-t2v-1.3b/0fad780a534b6463e45facd96134c9f345acfa5b
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-b
+        - name: tmp
+          emptyDir:
+            sizeLimit: 20Gi
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi

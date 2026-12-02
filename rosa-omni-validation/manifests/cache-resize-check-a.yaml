@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cache-resize-check-a
+  namespace: omni-validation
+spec:
+  restartPolicy: Never
+
+  nodeSelector:
+    kubernetes.io/hostname: gpu-worker-a.example.internal
+
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+
+  containers:
+    - name: check
+      image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+
+      command:
+        - /bin/sh
+        - -c
+        - |
+          echo "Filesystem capacity:"
+          df -h /models
+
+          echo "Existing model cache:"
+          du -sh /models/approved/* 2>/dev/null || true
+
+          sleep 300
+
+      securityContext:
+        runAsNonRoot: true
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi
+
+      volumeMounts:
+        - name: model-cache
+          mountPath: /models
+
+  volumes:
+    - name: model-cache
+      persistentVolumeClaim:
+        claimName: omni-model-cache-a
