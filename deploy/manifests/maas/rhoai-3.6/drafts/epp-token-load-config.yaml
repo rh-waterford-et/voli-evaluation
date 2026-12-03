@@ -1,0 +1,17 @@
+# REVIEW ONLY: EndpointPickerConfig fragment, not a Kubernetes resource.
+# Do not apply directly. Verify version/plugin/parser compatibility and token
+# estimates before embedding in LLMInferenceService.spec.router.scheduler.config.inline.
+# The old Wetlab TTS passthrough parser does not establish token-load scoring.
+apiVersion: llm-d.ai/v1alpha1
+kind: EndpointPickerConfig
+plugins:
+  - type: single-profile-handler
+  - type: inflight-load-producer
+  - type: token-load-scorer
+  - type: max-score-picker
+schedulingProfiles:
+  - name: default
+    plugins:
+      - pluginRef: token-load-scorer
+        weight: 1
+      - pluginRef: max-score-picker
