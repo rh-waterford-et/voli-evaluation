@@ -1,0 +1,114 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qwen3-tts-v032
+  namespace: omni-validation
+  labels:
+    app: qwen3-tts-v032
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: qwen3-tts-v032
+  template:
+    metadata:
+      labels:
+        app: qwen3-tts-v032
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: gpu-worker-a.example.internal
+
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: vllm
+          image: docker.io/vllm/vllm-omni@sha256:6b44ee504a0dc3a21eacf72e7dc5da318b7bcc8ed0e349dc928e67278414430c
+          imagePullPolicy: IfNotPresent
+
+          command: ["vllm"]
+          args:
+            - serve
+            - /models/qwen3-tts
+            - --omni
+            - --task-type
+            - CustomVoice
+            - --served-model-name
+            - bm-003
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+            - --max-model-len
+            - "4000"
+
+          env:
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: HOME
+              value: /tmp
+            - name: VLLM_CACHE_ROOT
+              value: /tmp/vllm
+            - name: TORCHINDUCTOR_CACHE_DIR
+              value: /tmp/torchinductor
+
+          ports:
+            - name: http
+              containerPort: 8000
+
+          resources:
+            requests:
+              cpu: "4"
+              memory: 12Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "12"
+              memory: 32Gi
+              nvidia.com/gpu: "1"
+
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 120
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models/qwen3-tts
+              subPath: approved/bm-003/0c0e3051f131929182e2c023b9537f8b1c68adfe
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: shm
+              mountPath: /dev/shm
+
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-a
+        - name: tmp
+          emptyDir:
+            sizeLimit: 12Gi
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi

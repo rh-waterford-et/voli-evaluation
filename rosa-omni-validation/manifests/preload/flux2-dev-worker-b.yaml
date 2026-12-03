@@ -1,0 +1,155 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: flux2-dev-preload-b
+  namespace: omni-validation
+  labels:
+    app.kubernetes.io/name: model-preload
+    app.kubernetes.io/part-of: rosa-omni-validation
+spec:
+  suspend: true
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: model-preload
+        app.kubernetes.io/part-of: rosa-omni-validation
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/hostname: gpu-worker-b.example.internal
+
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: downloader
+          image: registry.access.redhat.com/ubi9/python-311:latest
+
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -euo pipefail
+
+              python -m pip install \
+                --no-cache-dir \
+                --target /tmp/hfpkgs \
+                "huggingface_hub==0.34.3"
+
+              export PYTHONPATH=/tmp/hfpkgs
+
+              python - <<'PY'
+              import os
+              from pathlib import Path
+              from huggingface_hub import snapshot_download
+
+              repo = os.environ["MODEL_REPO"]
+              revision = os.environ["MODEL_REVISION"]
+              destination = Path(os.environ["MODEL_DEST"])
+
+              destination.mkdir(parents=True, exist_ok=True)
+
+              print(f"Repository: {repo}", flush=True)
+              print(f"Revision: {revision}", flush=True)
+              print("Downloading Diffusers checkpoint...", flush=True)
+
+              snapshot_download(
+                  repo_id=repo,
+                  revision=revision,
+                  local_dir=str(destination),
+                  max_workers=1,
+                  ignore_patterns=[
+                      "flux2-dev.safetensors",
+                      "ae.safetensors",
+                  ],
+                  token=os.environ["HF_TOKEN"],
+              )
+
+              required = [
+                  "model_index.json",
+                  "transformer",
+                  "text_encoder",
+                  "tokenizer",
+                  "vae",
+                  "scheduler",
+              ]
+
+              for item in required:
+                  if not (destination / item).exists():
+                      raise RuntimeError(f"Missing: {item}")
+
+              if not list((destination / "transformer").glob("*.safetensors")):
+                  raise RuntimeError("Missing transformer weights")
+
+              if not list((destination / "text_encoder").glob("*.safetensors")):
+                  raise RuntimeError("Missing text encoder weights")
+
+              if (destination / "flux2-dev.safetensors").exists():
+                  raise RuntimeError("Unexpected standalone checkpoint")
+
+              (destination / ".rosa-revision").write_text(
+                  revision + "\n"
+              )
+
+              print("FLUX.2-dev preload complete", flush=True)
+              print(f"Destination: {destination}", flush=True)
+              PY
+
+              echo "Downloaded model size:"
+              du -sh "${MODEL_DEST}"
+
+              echo "Remaining cache capacity:"
+              df -h /models
+
+          env:
+            - name: MODEL_REPO
+              value: black-forest-labs/FLUX.2-dev
+            - name: MODEL_REVISION
+              value: e8af80c9dd820ab07ee4171d024f03e5c4b3024b
+            - name: MODEL_DEST
+              value: /models/approved/flux2-dev/e8af80c9dd820ab07ee4171d024f03e5c4b3024b
+
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: hf-flux2-read
+                  key: HF_TOKEN
+
+            - name: HOME
+              value: /tmp
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: HF_HUB_DISABLE_TELEMETRY
+              value: "1"
+            - name: HF_HUB_DISABLE_IMPLICIT_TOKEN
+              value: "1"
+
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models
+            - name: temporary
+              mountPath: /tmp
+
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-b
+        - name: temporary
+          emptyDir: {}

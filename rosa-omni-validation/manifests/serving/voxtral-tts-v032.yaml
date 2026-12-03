@@ -1,0 +1,111 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: voxtral-tts-v032
+  namespace: omni-validation
+  labels:
+    app: voxtral-tts-v032
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: voxtral-tts-v032
+  template:
+    metadata:
+      labels:
+        app: voxtral-tts-v032
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: gpu-worker-a.example.internal
+
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: vllm
+          image: docker.io/vllm/vllm-omni@sha256:6b44ee504a0dc3a21eacf72e7dc5da318b7bcc8ed0e349dc928e67278414430c
+          imagePullPolicy: IfNotPresent
+
+          command: ["vllm"]
+          args:
+            - serve
+            - /models/voxtral-tts
+            - --omni
+            - --trust-remote-code
+            - --served-model-name
+            - voxtral-tts
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+
+          env:
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: HOME
+              value: /tmp
+            - name: VLLM_CACHE_ROOT
+              value: /tmp/vllm
+            - name: TORCHINDUCTOR_CACHE_DIR
+              value: /tmp/torchinductor
+
+          ports:
+            - name: http
+              containerPort: 8000
+
+          resources:
+            requests:
+              cpu: "4"
+              memory: 16Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "12"
+              memory: 48Gi
+              nvidia.com/gpu: "1"
+
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 180
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models/voxtral-tts
+              subPath: approved/voxtral-tts/b81be46c3777f88621676791b512bb01dc1cb970
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: shm
+              mountPath: /dev/shm
+
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-a
+        - name: tmp
+          emptyDir:
+            sizeLimit: 16Gi
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi

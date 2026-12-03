@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bge-reranker-v032
+  namespace: omni-validation
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: bge-reranker-v032
+  template:
+    metadata:
+      labels:
+        app: bge-reranker-v032
+    spec:
+      nodeName: gpu-worker-b.example.internal
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001150000
+        runAsGroup: 1001150000
+        fsGroup: 1001150000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: vllm
+          image: docker.io/vllm/vllm-openai:v0.32.0
+          imagePullPolicy: IfNotPresent
+          command: ["vllm"]
+          args:
+            - serve
+            - /models/bge-reranker
+            - --runner
+            - pooling
+            - --served-model-name
+            - bge-reranker-v2-m3
+            - --host
+            - "0.0.0.0"
+            - --port
+            - "8000"
+            - --max-model-len
+            - "4096"
+            - --gpu-memory-utilization
+            - "0.50"
+          env:
+            - name: HOME
+              value: /tmp
+            - name: XDG_CACHE_HOME
+              value: /tmp/.cache
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: VLLM_CACHE_ROOT
+              value: /tmp/vllm-cache
+          ports:
+            - containerPort: 8000
+              name: http
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "2"
+              memory: 8Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "8"
+              memory: 16Gi
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models/bge-reranker
+              subPath: approved/bge-reranker-v2-m3/953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-b
+        - name: tmp
+          emptyDir: {}
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi

@@ -1,0 +1,155 @@
+EVENT: session.created
+Sent 162,740 PCM bytes. Receiving transcription...
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ' The'
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ' capital'
+EVENT: transcription.delta
+DELTA: ' of'
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ' Ireland'
+EVENT: transcription.delta
+DELTA: ' is'
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ' Dublin'
+EVENT: transcription.delta
+DELTA: '.'
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ' This'
+EVENT: transcription.delta
+DELTA: ' is'
+EVENT: transcription.delta
+DELTA: ' a'
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ' real'
+EVENT: transcription.delta
+DELTA: '-time'
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ' transcription'
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ' validation'
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ' test'
+EVENT: transcription.delta
+DELTA: '.'
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.delta
+DELTA: ''
+EVENT: transcription.done
+
+FINAL TRANSCRIPTION:  The capital of Ireland is Dublin. This is a real-time transcription validation test.
+
+REALTIME_ENDPOINT_VALIDATED

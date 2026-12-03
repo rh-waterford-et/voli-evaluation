@@ -1,0 +1,5 @@
+GEMMA 4 OCR VALIDATION
+Reference: VOLI-2026-001
+Invoice Total: EUR 147.85
+Date: 02 December 2026
+Status: APPROVED

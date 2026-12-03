@@ -1,0 +1,100 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gemma4-e2b-v032
+  namespace: omni-validation
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: gemma4-e2b-v032
+  template:
+    metadata:
+      labels:
+        app: gemma4-e2b-v032
+    spec:
+      nodeName: gpu-worker-b.example.internal
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001150000
+        runAsGroup: 1001150000
+        fsGroup: 1001150000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: vllm
+          image: docker.io/vllm/vllm-openai:v0.32.0
+          imagePullPolicy: IfNotPresent
+          command: ["vllm"]
+          args:
+            - serve
+            - /models/gemma4-e2b
+            - --served-model-name
+            - gemma4-e2b-it
+            - --host
+            - "0.0.0.0"
+            - --port
+            - "8000"
+            - --max-model-len
+            - "8192"
+            - --gpu-memory-utilization
+            - "0.75"
+            - --max-num-seqs
+            - "2"
+          env:
+            - name: HOME
+              value: /tmp
+            - name: XDG_CACHE_HOME
+              value: /tmp/.cache
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: VLLM_CACHE_ROOT
+              value: /tmp/vllm-cache
+          ports:
+            - containerPort: 8000
+              name: http
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 90
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "4"
+              memory: 16Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "12"
+              memory: 32Gi
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models/gemma4-e2b
+              subPath: approved/gemma4-e2b/4adf15748de9e1a0097b6274cee9c15836c41c37
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: shm
+              mountPath: /dev/shm
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-b
+        - name: tmp
+          emptyDir: {}
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi

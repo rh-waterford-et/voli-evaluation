@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flux2-klein-v032
+  namespace: omni-validation
+  labels:
+    app: flux2-klein-v032
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: flux2-klein-v032
+  template:
+    metadata:
+      labels:
+        app: flux2-klein-v032
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: gpu-worker-a.example.internal
+
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: vllm-omni
+          image: docker.io/vllm/vllm-omni@sha256:6b44ee504a0dc3a21eacf72e7dc5da318b7bcc8ed0e349dc928e67278414430c
+          imagePullPolicy: IfNotPresent
+
+          command: ["vllm"]
+          args:
+            - serve
+            - /models/flux2-klein-4b
+            - --omni
+            - --served-model-name
+            - flux2-klein-4b
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+            - --diffusion-offload-config
+            - '{"mode":"module","components":["dit","text_encoder"]}'
+            - --vae-use-slicing
+            - --vae-use-tiling
+
+          env:
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: HOME
+              value: /tmp
+            - name: VLLM_CACHE_ROOT
+              value: /tmp/vllm
+            - name: TORCHINDUCTOR_CACHE_DIR
+              value: /tmp/torchinductor
+
+          ports:
+            - name: http
+              containerPort: 8000
+
+          resources:
+            requests:
+              cpu: "8"
+              memory: 32Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "16"
+              memory: 96Gi
+              nvidia.com/gpu: "1"
+
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            failureThreshold: 90
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models/flux2-klein-4b
+              subPath: approved/flux2-klein-4b/e7b7dc27f91deacad38e78976d1f2b499d76a294
+              readOnly: true
+
+            - name: tmp
+              mountPath: /tmp
+
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-a
+
+        - name: tmp
+          emptyDir:
+            sizeLimit: 32Gi

@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cache-a-resize
+  namespace: omni-validation
+spec:
+  restartPolicy: Never
+  nodeName: gpu-worker-a.example.internal
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1001150000
+    runAsGroup: 1001150000
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: maintenance
+      image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+      command: ["/bin/sh", "-c", "sleep 36000"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi
+      volumeMounts:
+        - name: model-cache
+          mountPath: /cache
+          readOnly: false
+  volumes:
+    - name: model-cache
+      persistentVolumeClaim:
+        claimName: omni-model-cache-a
+        readOnly: false

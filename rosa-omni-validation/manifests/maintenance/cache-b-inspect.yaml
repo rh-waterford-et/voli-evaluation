@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cache-b-inspect
+  namespace: omni-validation
+  labels:
+    app: cache-inspection
+spec:
+  restartPolicy: Never
+  nodeSelector:
+    topology.kubernetes.io/zone: us-east-1a
+  containers:
+    - name: inspect
+      image: registry.access.redhat.com/ubi9/ubi-minimal:latest
+      command: ["/bin/sh", "-c", "sleep 36000"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi
+      volumeMounts:
+        - name: model-cache
+          mountPath: /cache
+          readOnly: true
+  volumes:
+    - name: model-cache
+      persistentVolumeClaim:
+        claimName: omni-model-cache-b
+        readOnly: true

@@ -1,0 +1,121 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qwen3-chat-v032
+  namespace: omni-validation
+  labels:
+    app: qwen3-chat-v032
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: qwen3-chat-v032
+  template:
+    metadata:
+      labels:
+        app: qwen3-chat-v032
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: gpu-worker-a.example.internal
+
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: vllm
+          image: docker.io/vllm/vllm-omni@sha256:6b44ee504a0dc3a21eacf72e7dc5da318b7bcc8ed0e349dc928e67278414430c
+          imagePullPolicy: IfNotPresent
+
+          command:
+            - vllm
+
+          args:
+            - serve
+            - /models/qwen3-chat-8b
+            - --served-model-name
+            - qwen3-chat-8b
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+            - --max-model-len
+            - "4096"
+            - --gpu-memory-utilization
+            - "0.85"
+            - --max-num-seqs
+            - "4"
+
+          env:
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: HOME
+              value: /tmp
+            - name: VLLM_CACHE_ROOT
+              value: /tmp/vllm
+            - name: TORCHINDUCTOR_CACHE_DIR
+              value: /tmp/torchinductor
+
+          ports:
+            - name: http
+              containerPort: 8000
+
+          resources:
+            requests:
+              cpu: "4"
+              memory: 16Gi
+              nvidia.com/gpu: "1"
+            limits:
+              cpu: "12"
+              memory: 32Gi
+              nvidia.com/gpu: "1"
+
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            failureThreshold: 90
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 6
+
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models/qwen3-chat-8b
+              subPath: approved/qwen3-chat-8b/b968826d9c46dd6066d109eabc6255188de91218
+              readOnly: true
+
+            - name: tmp
+              mountPath: /tmp
+
+            - name: shm
+              mountPath: /dev/shm
+
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-a
+
+        - name: tmp
+          emptyDir:
+            sizeLimit: 16Gi
+
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi

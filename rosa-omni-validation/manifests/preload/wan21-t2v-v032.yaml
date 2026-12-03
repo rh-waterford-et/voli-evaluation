@@ -1,0 +1,71 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: wan21-t2v-preload
+  namespace: omni-validation
+spec:
+  suspend: true
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      nodeName: gpu-worker-b.example.internal
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001150000
+        runAsGroup: 1001150000
+        fsGroup: 1001150000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: preload
+          image: python:3.11-slim
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              pip install --no-cache-dir --target /tmp/pydeps "huggingface_hub>=0.30,<2"
+              PYTHONPATH=/tmp/pydeps python - <<'PY'
+              import os
+              from huggingface_hub import snapshot_download
+
+              revision = os.environ["MODEL_REVISION"]
+              target = f"/cache/approved/wan2.1-t2v-1.3b/{revision}"
+
+              snapshot_download(
+                  repo_id="Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+                  revision=revision,
+                  local_dir=target,
+                  max_workers=2,
+              )
+
+              print(f"Wan checkpoint cached: {target}")
+              PY
+          env:
+            - name: MODEL_REVISION
+              value: "0fad780a534b6463e45facd96134c9f345acfa5b"
+            - name: HF_HOME
+              value: /tmp/huggingface
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+          volumeMounts:
+            - name: model-cache
+              mountPath: /cache
+              readOnly: false
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-b
+            readOnly: false
+        - name: tmp
+          emptyDir: {}
