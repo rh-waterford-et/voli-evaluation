@@ -64,7 +64,7 @@ spec:
             - name: HF_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: hf-flux2-read
+                  name: hf-voxtral-tts-read
                   key: HF_TOKEN
           resources:
             requests:

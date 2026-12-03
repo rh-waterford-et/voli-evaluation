@@ -1,86 +1,47 @@
-# ROSA vLLM / vLLM-Omni Endpoint Validation
+# ROSA vLLM / vLLM-Omni endpoint validation
 
-Functional validation of OpenAI-compatible inference endpoints using
-vLLM 0.32.0 and vLLM-Omni 0.32.0 on Red Hat OpenShift Service on AWS (ROSA).
+This folder collects deployment references and selected evidence from functional testing on ROSA with two NVIDIA L40S (48 GB) GPU workers. Tested runtime versions were vLLM 0.32.0 and vLLM-Omni 0.32.0, with one GPU per served model.
 
-## Environment
+**Validation archive, not an installer.** Do not run `oc apply -R -f manifests/` against a live cluster. These files include test-time resources, historical diagnostics and experimental configurations. Select resources individually and review namespace, worker selector placeholders, PVCs, model cache, dependency Secrets and replica counts.
 
-- Platform: ROSA / OpenShift
-- GPU hardware: 2 × NVIDIA L40S (48 GB each)
-- Deployment model: one GPU per inference workload
-- Runtime: vLLM 0.32.0 and vLLM-Omni 0.32.0
-- Model storage: persistent PVC-backed model caches
-- Models deployed as Kubernetes Deployments, scaled to zero when idle
+## Endpoint results
 
-The manifests are reference configurations, not a fully automated
-cluster installation. Environment-specific values must be reviewed before use.
+These represent observations from the prior test sessions. Not all requests or terminal response records were archived. The [evidence index](evidence/README.md) distinguishes recorded evidence from missing artifacts.
 
-## Endpoint validation
+| Target route | Tested model | Observation | Included evidence |
+| --- | --- | --- | --- |
+| `/v1/completions` | Qwen3-8B | Successful response | Saved response |
+| `/v1/embeddings` | Qwen3-Embedding-0.6B | Functionally validated during testing | Preload manifest; recovered serving Deployment, response missing |
+| `/v1/audio/transcriptions` | Qwen3-ASR-0.6B | Successful transcription | Saved responses |
+| `/v1/audio/speech` | Qwen3-TTS and other TTS models | Audio generated | WAV outputs; exact request parameters need recovery |
+| `/v1/audio/voices` | Qwen3-TTS | **GET listing only** | Saved JSON and HTTP 200 |
+| `/v1/images/generations` | FLUX.2-klein-4B | Generated images during testing | Generation-specific output not retained |
+| `/v1/images/edits` | FLUX.2-klein-4B | Successful edit | Edited PNG and response |
+| `/v1/rerank` | BGE-reranker-v2-m3 | Successful reranking | Saved response |
+| `/v1/ocr` | Gemma 4 E2B IT | **Native endpoint returned 404;** OCR worked via `/v1/chat/completions` | Test image, request, response, expected/actual text |
+| `/v1/videos` | Wan2.1-T2V-1.3B | MP4 obtained during testing | MP4 and initial queued job response; terminal status missing |
+| `/v1/realtime` | Voxtral Mini 4B Realtime | WebSocket transcription succeeded | Original test script, input WAV, event log and transcript recovered |
+| `/v1/responses` | Qwen3-8B | Successful response | Saved response |
 
-| Endpoint | Model | Result |
-| --- | --- | --- |
-| `/v1/completions` | Qwen3-8B | Passed |
-| `/v1/embeddings` | Qwen3-Embedding-0.6B | Passed |
-| `/v1/audio/transcriptions` | Qwen3-ASR-0.6B | Passed |
-| `/v1/audio/speech` | Qwen3-TTS | Passed |
-| `/v1/audio/voices` | Qwen3-TTS | GET validated |
-| `/v1/images/generations` | FLUX.2-klein-4B | Passed |
-| `/v1/images/edits` | FLUX.2-klein-4B | Passed |
-| `/v1/rerank` | BGE-reranker-v2-m3 | Passed |
-| `/v1/ocr` | Gemma 4 E2B IT | OCR via chat completions |
-| `/v1/videos` | Wan2.1-T2V-1.3B | Passed |
-| `/v1/realtime` | Voxtral Mini 4B Realtime | Passed |
-| `/v1/responses` | Qwen3-8B | Passed |
-| `/v1/realtime/calls` | TBD | Not yet validated |
+**Capability versus route:** OCR functionality is demonstrated, but the native `/v1/ocr` endpoint was not supported. `/v1/audio/voices` GET is a listing operation, not inference. Additional transport integration work is outside this PR's current scope.
 
 ## Known limitations
 
-### OCR
+- **Voxtral realtime:** The tested image needed a temporary startup installation of `soundfile` for WebSocket transcription. Build a pinned image before repeated use. The original, dependency-free Deployment is in `reference/` and should not be applied.
+- **Qwen3-Omni:** Experimental attempts are retained as reference configurations only; full single-L40S support was not demonstrated.
+- **Embeddings:** The original Deployment configuration was recovered directly from OpenShift, with Kubernetes-generated metadata removed and the worker hostname sanitized.
+- **Secrets:** The gated Voxtral TTS preload expects an operator-provided Kubernetes Secret named `hf-voxtral-tts-read` containing key `HF_TOKEN`. Change the name to the real Secret in your environment; never commit token values.
+- **Cache markers:** The FLUX.2-klein preload now writes `.rosa-revision` consistently. Historical cached content may retain `.wetlab-revision` until reprocessed; the manifests alone do not rename a marker on an existing PVC.
 
-Native `/v1/ocr` was not available through the tested runtime.
-OCR was successfully demonstrated using image input through
-`/v1/chat/completions` with Gemma 4 E2B IT.
+## Layout
 
-### Realtime
-
-Voxtral Mini 4B Realtime successfully accepted PCM16 audio over a WebSocket
-connection and returned incremental transcription events followed by a
-completed transcription.
-
-The runtime initially failed because the container lacked the `soundfile`
-Python package. A temporary startup-time dependency installation was used.
-For repeated deployment, this dependency should be included in the image.
-
-### WebRTC
-
-`/v1/realtime/calls` remains unvalidated. A WebRTC signalling and media
-integration layer may be required in front of the realtime inference backend.
-
-### Qwen3-Omni
-
-Earlier Qwen3-Omni configurations are retained as experimental references.
-They should not be interpreted as successfully validated deployments.
-
-## Repository layout
-
-- `manifests/preload/` - Model preload Jobs and catalogue definitions
-- `manifests/serving/` - Model-serving Deployments
-- `manifests/networking/` - Service and routing examples
-- `manifests/maintenance/` - Storage inspection and maintenance examples
-- `evidence/` - Selected validation outputs and generated media
-
-## Reproduction notes
-
-Model revisions and container images are pinned where specified by the
-individual manifests. Refer to the manifests for runtime arguments,
-resources, and model cache mount paths.
-
-Do not apply manifests directly to a new environment without reviewing
-node selectors, namespaces, PVC names, security contexts, image availability,
-and required model weights.
+- `manifests/preload/`: model preload Jobs, generally suspended
+- `manifests/serving/`: serving Deployments and Kubernetes ConfigMaps
+- `manifests/networking/`: networking examples
+- `manifests/maintenance/`: diagnostics and storage maintenance, not safe for bulk application
+- `reference/`: raw vLLM-Omni stage configuration, model inventory and obsolete Voxtral baseline
+- `evidence/`: archived media and API responses, plus [evidence-index limitations](evidence/README.md)
 
 ## Status
 
-Twelve of the thirteen targeted capabilities have been demonstrated, with
-OCR validated via an alternative API route. The remaining target is
-`/v1/realtime/calls`.
+The currently agreed endpoint validation work has been captured for review. Separate integration decisions will follow internal discussion.

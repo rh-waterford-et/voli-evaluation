@@ -64,7 +64,7 @@ spec:
                       "Missing diffusion model_index.json"
                   )
 
-              (destination / ".wetlab-revision").write_text(
+              (destination / ".rosa-revision").write_text(
                   revision + "\n"
               )
 

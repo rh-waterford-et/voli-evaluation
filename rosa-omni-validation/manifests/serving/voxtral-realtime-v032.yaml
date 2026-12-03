@@ -4,7 +4,7 @@ metadata:
   name: voxtral-realtime-v032
   namespace: omni-validation
 spec:
-  replicas: 1
+  replicas: 0
   strategy:
     type: Recreate
   selector:
@@ -15,7 +15,8 @@ spec:
       labels:
         app: voxtral-realtime-v032
     spec:
-      nodeName: gpu-worker-b.example.internal
+      nodeSelector:
+        kubernetes.io/hostname: gpu-worker-b.example.internal
       securityContext:
         runAsNonRoot: true
         runAsUser: 1001150000
