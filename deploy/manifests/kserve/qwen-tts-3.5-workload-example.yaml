@@ -1,0 +1,106 @@
+# Sanitized example of the 3.5.4 zero-replica workload.
+# Replace every placeholder, review TLS and platform dependencies before use.
+# Creates no scheduler configuration; not an end-to-end MaaS deployment.
+---
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: qwen3-tts-kserve
+  namespace: "<model-namespace>"
+spec:
+  model:
+    name: bm-003
+    uri: pvc://<model-cache-pvc>/<model-subdirectory>
+  replicas: 0
+  storageInitializer:
+    enabled: false
+  labels:
+    llm-d.ai/engine-type: vllm-omni
+  template:
+    nodeSelector:
+      kubernetes.io/hostname: "<gpu-node>"
+    containers:
+    - name: main
+      image: docker.io/vllm/vllm-omni@sha256:6b44ee504a0dc3a21eacf72e7dc5da318b7bcc8ed0e349dc928e67278414430c
+      imagePullPolicy: Never
+      command:
+      - vllm
+      args:
+      - serve
+      - "/models/qwen3-tts"
+      - "--omni"
+      - "--task-type"
+      - CustomVoice
+      - "--served-model-name"
+      - bm-003
+      - "--host"
+      - 0.0.0.0
+      - "--port"
+      - '8000'
+      - "--max-model-len"
+      - '4000'
+      env:
+      - name: HF_HUB_OFFLINE
+        value: '1'
+      - name: TRANSFORMERS_OFFLINE
+        value: '1'
+      - name: HF_DATASETS_OFFLINE
+        value: '1'
+      - name: HF_HOME
+        value: "/tmp/huggingface"
+      - name: HOME
+        value: "/tmp"
+      ports:
+      - name: http
+        containerPort: 8000
+      resources:
+        requests:
+          cpu: '4'
+          memory: 12Gi
+          nvidia.com/gpu: '1'
+        limits:
+          cpu: '12'
+          memory: 32Gi
+          nvidia.com/gpu: '1'
+      startupProbe:
+        httpGet:
+          path: "/health"
+          port: 8000
+          scheme: HTTP
+        failureThreshold: 120
+        periodSeconds: 10
+      readinessProbe:
+        httpGet:
+          path: "/health"
+          port: 8000
+          scheme: HTTP
+        failureThreshold: 6
+        periodSeconds: 10
+      livenessProbe:
+        httpGet:
+          path: "/health"
+          port: 8000
+          scheme: HTTP
+        failureThreshold: 10
+        periodSeconds: 10
+      volumeMounts:
+      - name: qwen-tts-model-weights
+        mountPath: "/models/qwen3-tts"
+        subPath: "<model-subdirectory>"
+        readOnly: true
+      - name: tmp-dir
+        mountPath: "/tmp"
+      - name: dshm
+        mountPath: "/dev/shm"
+    volumes:
+    - name: qwen-tts-model-weights
+      persistentVolumeClaim:
+        claimName: "<model-cache-pvc>"
+        readOnly: true
+    - name: tmp-dir
+      emptyDir:
+        sizeLimit: 12Gi
+    - name: dshm
+      emptyDir:
+        medium: Memory
+        sizeLimit: 2Gi

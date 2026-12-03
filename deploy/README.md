@@ -1,8 +1,11 @@
 # Deployment references
 
 This directory contains deployment templates and evidence from the Wetlab
-OpenShift AI-managed KServe, MaaS, Praxis and llm-d investigation. Start with
-the [redeployment guide](docs/recovery/maas-kserve-multimodal.md). The files
+OpenShift AI-managed KServe, MaaS, Praxis and llm-d investigation. For the new
+target, start with the [RHOAI 3.6 deployment plan](docs/recovery/rhoai-3.6-target.md).
+For the platform owner's handover, see the [administrator handover](docs/recovery/admin-handover.md).
+The [Wetlab redeployment guide](docs/recovery/maas-kserve-multimodal.md) is a
+historical 3.5 proof of concept, not the agreed 3.6 architecture. The files
 are **sanitized examples**, not an export of the current cluster or a validated
 OpenShift AI 3.7 installer.
 
@@ -19,6 +22,9 @@ operations history may require access to the source repository.
 
 | Location | What it contains |
 | --- | --- |
+| [Administrator handover](docs/recovery/admin-handover.md) | Current KServe status, platform-owner actions, safety boundaries and the files needed for the next deployment steps. |
+| [RHOAI 3.6 target plan](docs/recovery/rhoai-3.6-target.md) | Agreed standalone Praxis, MaaS and KServe direction, EPP draft and unresolved integration decisions. |
+| [3.6 EPP configuration draft](manifests/maas/rhoai-3.6/drafts/epp-token-load-config.yaml) | Review-only token-load scheduler fragment; not a deployable Kubernetes resource. |
 | [MaaS deployment templates](manifests/maas/wetlab-3.5/README.md) | Grouped platform, KServe-managed TTS/ASR, model-access, network, Praxis, optional database and test files. |
 | [MaaS and KServe redeployment guide](docs/recovery/maas-kserve-multimodal.md) | Architecture, prerequisites, ordered commands and security limitations. |
 | [Functional validation results](docs/validation/maas-kserve-multimodal-2026-11.md) | Successful tests, multipart ASR failure and untested behavior. |
