@@ -7,6 +7,9 @@ the six MaaS-path passes from the two multipart Praxis/EPP bypass passes.
 The client does not install or modify cluster resources and does not issue
 MaaS keys. It reads a key from `MAAS_API_KEY`, keeps response bodies in memory
 and writes only status and response metadata when `--output` is supplied.
+It does not include the gateway hostname in generated results. Review results
+before sharing them: case IDs, model names, endpoint paths and request IDs are
+still included.
 
 The model names and preview header in `cases.json` reflect the test setup.
 Adjust them in a local copy for your deployment. `client_path: null` means
@@ -15,6 +18,13 @@ exists. Image editing and transcription are disabled for normal MaaS checks
 because the observed pre-processor rejected multipart. Use one case at a time:
 models have separate MaaS subscriptions, and a key for one model does not
 establish entitlement to another.
+
+The bundled embeddings case checks for a 1,024-element vector; the bundled
+rerank case checks for two results with document index 0 first. These
+expectations are in `cases.json` and must be adjusted when changing the model
+or test documents. They validate response shape and the selected ranking, not
+overall model quality. These stricter checks have been tested locally, not
+rerun against a cluster.
 
 ## List or run a MaaS-path case
 

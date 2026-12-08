@@ -25,6 +25,7 @@
       "model": "qwen3-embedding-0.6b",
       "format": "json",
       "check": "embeddings",
+      "expected": {"embedding_dimensions": 1024},
       "payload": {
         "input": "A short validation sentence."
       },
@@ -112,6 +113,7 @@
       "model": "bge-reranker-v2-m3",
       "format": "json",
       "check": "rerank",
+      "expected": {"result_count": 2, "first_result_index": 0},
       "payload": {
         "query": "What is the capital of Ireland?",
         "documents": [

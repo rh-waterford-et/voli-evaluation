@@ -1,4 +1,4 @@
-"""Focused tests for safe case selection and an HTTPS TTS request."""
+"""Offline checks for response validation, redaction and request handling."""
 import http.server
 import json
 import os
@@ -9,6 +9,7 @@ import sys
 import tempfile
 import threading
 import unittest
+import run as runner
 
 HERE = Path(__file__).resolve().parent
 RUN = HERE / "run.py"
@@ -37,6 +38,25 @@ class Handler(http.server.BaseHTTPRequestHandler):
         pass
 
 class RunnerTests(unittest.TestCase):
+    def test_embedding_requires_expected_vector_dimensions(self):
+        case = next(c for c in runner.load_config(HERE / "cases.json") if c["id"] == "embeddings")
+        def response(vector):
+            return json.dumps({"data": [{"embedding": vector}]}).encode()
+        self.assertTrue(runner.check_response(case, "application/json", response([0.1] * 1024)))
+        self.assertFalse(runner.check_response(case, "application/json", response([0.1] * 1023)))
+        self.assertFalse(runner.check_response(case, "application/json", response([0.1] * 1023 + ["x"])))
+        self.assertFalse(runner.check_response({"check": "embeddings"}, "application/json", response([0.1] * 1024)))
+
+    def test_rerank_requires_expected_count_and_first_document(self):
+        case = next(c for c in runner.load_config(HERE / "cases.json") if c["id"] == "rerank")
+        def response(results):
+            return json.dumps({"results": results}).encode()
+        self.assertTrue(runner.check_response(case, "application/json", response([{"index": 0}, {"index": 1}])))
+        self.assertFalse(runner.check_response(case, "application/json", response([{"index": 0}])))
+        self.assertFalse(runner.check_response(case, "application/json", response([{"index": 1}, {"index": 0}])))
+        self.assertFalse(runner.check_response(case, "application/json", response([{"index": True}, {"index": 1}])))
+        self.assertFalse(runner.check_response({"check": "rerank"}, "application/json", response([{"index": 0}, {"index": 1}])))
+
     def test_list_does_not_require_credentials(self):
         run = subprocess.run([sys.executable, str(RUN), "--list"], text=True, capture_output=True)
         self.assertEqual(run.returncode, 0)
@@ -72,6 +92,8 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(server.requests[0][0], "/v1/audio/speech")
                 self.assertEqual(server.requests[0][1], "Bearer synthetic-test-key")
                 self.assertNotIn("synthetic-test-key", run.stdout + result_file.read_text())
+                self.assertNotIn("localhost", run.stdout + result_file.read_text())
+                self.assertNotIn("gateway_host", json.loads(result_file.read_text()))
                 again = subprocess.run(cmd, text=True, capture_output=True, env=env, timeout=15)
                 self.assertEqual(again.returncode, 2)
                 self.assertEqual(len(server.requests), 1)

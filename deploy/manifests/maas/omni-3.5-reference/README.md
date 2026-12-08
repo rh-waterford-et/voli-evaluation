@@ -14,14 +14,20 @@ these files were prepared, so they are not a fresh live export.
 | `maas-access.json` | A parameterized MaaS model reference, subscription and authorization policy **example**. The subscription and policy target a MaaS access namespace and can cause shared policy reconciliation. |
 | `render.py` | Replaces explicit placeholders in one JSON file, writes a new file and never applies it. |
 
-The TTS reference is reconstructed from the saved initial workload, managed
-router, preview-route, EPP and voice-route changes. It was not compared with
-the live resource after the cluster login expired. The ASR MaaS access example
-was not deployed during testing. The rerank scheduler request includes a
-proposed durable 300m CPU setting; the corresponding live test used an in-place
-pod adjustment, not this template setting. Revalidate each before relying on
-it. Older platform manifests in this repository are not a new-cluster
-installation or a replacement for platform-owner review.
+The TTS reference is reconstructed from saved workload, managed router,
+preview-route, EPP and voice-route changes. It has not been verified as a
+complete redeployment or against the latest live configuration. The ASR MaaS
+access example was not deployed during testing. The rerank reference proposes
+a 300m EPP CPU request: this was later set in the live 3.5.4 scheduler template
+and the replacement became ready, but the reference itself has not been
+redeployed or load-tested. Its suitability for another cluster is unverified.
+
+Later 3.5.4 scheduler changes enabled the experimental header-profile handler
+and file-based EPP configuration; those changes are **not included** in these
+reference manifests and do not establish profile switching or load balancing.
+Neither those settings nor these references have been verified on OpenShift AI
+3.6. Older platform manifests are not a new-cluster installation or a
+replacement for platform-owner review.
 
 ## Before using a reference
 
@@ -44,9 +50,32 @@ installation or a replacement for platform-owner review.
 
 The references include explicit node selectors, `imagePullPolicy` settings,
 dedicated network policies and a narrow HEAD pool-registration rule observed
-in the test setup. They may not suit another cluster. The Praxis examples use
-`allow_private_endpoints` and `allow_private_upstreams`; assess their security
-implications and choose approved upstream restrictions for your environment.
+in the test setup. They may not suit another cluster.
+
+## Network and security checklist
+
+Before applying the examples, review these requirements with the target
+cluster owner. The reference policies alone do not prove connectivity or
+isolation on another cluster.
+
+- Confirm NetworkPolicy enforcement and review all policies selecting the
+  involved pods; Kubernetes NetworkPolicies are additive. Verify the namespace
+  and pod selectors against the target Gateway, Praxis, EPP and model labels.
+- Permit only the intended ingress and egress for the target request path:
+  Gateway to the authorized Praxis router, router to the model and EPP, and
+  EPP to model metrics. Verify DNS, API-server access and any other required
+  control-plane traffic against target policies. Review the actual ports in
+  each rendered manifest rather than assuming every cluster uses the same ones.
+- Check the EPP service and InferencePool references, TLS CA and service names,
+  and test Praxis-to-EPP gRPC plus EPP-to-model metrics connectivity. Confirm
+  the Gateway can reach the intended backend and that the pool selects the
+  intended healthy model pods.
+- The Praxis examples set `allow_private_endpoints` and
+  `allow_private_upstreams` to permit private network addresses. These options
+  weaken protections against reaching internal services if routing targets can
+  be influenced. Review the threat model and use approved route restrictions,
+  least-privilege network policies and access controls before enabling them;
+  neither option supplies authentication or authorization by itself.
 
 ## Render a reference
 

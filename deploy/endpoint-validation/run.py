@@ -77,13 +77,24 @@ def check_response(case, content_type, body):
         if kind == "completions":
             return bool(obj.get("choices")) and isinstance(obj["choices"][0].get("text"), str) and bool(obj["choices"][0]["text"].strip())
         if kind == "embeddings":
-            return bool(obj.get("data")) and bool(obj["data"][0].get("embedding"))
+            data = obj.get("data")
+            dimensions = case.get("expected", {}).get("embedding_dimensions")
+            if not isinstance(data, list) or not data or not isinstance(data[0], dict) or type(dimensions) is not int or dimensions <= 0:
+                return False
+            embedding = data[0].get("embedding")
+            return isinstance(embedding, list) and len(embedding) == dimensions and all(type(value) in (int, float) for value in embedding)
         if kind == "transcriptions":
             return isinstance(obj.get("text"), str) and bool(obj["text"].strip())
         if kind == "voices":
             return isinstance(obj.get("voices"), list)
         if kind == "rerank":
-            return isinstance(obj.get("results"), list) and bool(obj["results"])
+            results = obj.get("results")
+            expected = case.get("expected", {})
+            count, first_index = expected.get("result_count"), expected.get("first_result_index")
+            return (type(count) is int and count > 0 and type(first_index) is int and first_index >= 0
+                    and isinstance(results, list) and len(results) == count
+                    and isinstance(results[0], dict) and type(results[0].get("index")) is int
+                    and results[0]["index"] == first_index)
         if kind == "images":
             images = obj.get("data")
             if not isinstance(images, list) or not images or not isinstance(images[0], dict):
@@ -186,7 +197,7 @@ def main():
             raise FileExistsError("result file already exists")
         selected = [c for c in cases if args.all or c["id"] in ids]
         results = [run_case(case, args, base, context, token) for case in selected]
-        output = {"timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(), "gateway_host": base.hostname,
+        output = {"timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   "path": "internal Praxis bypass; no MaaS authentication" if args.bypass_maas else "MaaS gateway", "results": results}
         rendered = json.dumps(output, indent=2) + "\n"
         if args.output:
