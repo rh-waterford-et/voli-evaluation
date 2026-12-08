@@ -1,0 +1,194 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {"name": "voli-bge-epp-router-config", "namespace": "__NAMESPACE__"},
+      "data": {
+        "policy.yaml": "# Additional post-MaaS guard; MaaS owns authentication and model access.\nengine_settings:\n  dispatch: policy\nglobal:\n  authorization:\n    pre_invocation:\n      - cel: {expr: \"http.method == 'POST' && http.path == '/v1/rerank'\"}\n  pdp:\n    - kind: cel\n",
+        "praxis.yaml": "insecure_options:\n  allow_private_endpoints: true\n  allow_private_upstreams: true\nruntime:\n  upstream_ca_file: /etc/kserve-ca/ca.crt\nlisteners:\n  - name: maas-authorized-epp\n    address: \"0.0.0.0:8080\"\n    filter_chains: [maas-authorized-epp]\nfilter_chains:\n  - name: maas-authorized-epp\n    filters:\n      - filter: policy\n        config_path: /etc/router/policy.yaml\n        require_protocol_metadata: false\n      - filter: headers\n        request_remove:\n          - Authorization\n          - X-MaaS-Username\n          - X-MaaS-Group\n          - X-MaaS-Subscription\n          - X-Voli-Praxis-Preview\n      - filter: ext_proc\n        target: \"http://127.0.0.1:19002\"\n        message_timeout_ms: 30000\n        lifecycle_timeout_ms: 120000\n        status_on_error: 503\n        processing_mode:\n          request_body_mode: full_duplex_streamed\n          response_header_mode: skip\n      - filter: endpoint_selector\n        source_header: x-gateway-destination-endpoint\n        required: true\n        status_on_required_failure: 503\n        strip_header: true\n        tls:\n          sni: bge-reranker-kserve-kserve-workload-svc.__NAMESPACE__.svc.cluster.local\n",
+        "envoy.yaml": "static_resources:\n  listeners:\n    - name: epp-loopback\n      address:\n        socket_address: {address: 127.0.0.1, port_value: 19002}\n      filter_chains:\n        - filters:\n            - name: envoy.filters.network.tcp_proxy\n              typed_config:\n                \"@type\": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy\n                stat_prefix: epp_tls\n                cluster: epp\n  clusters:\n    - name: epp\n      type: STRICT_DNS\n      connect_timeout: 5s\n      load_assignment:\n        cluster_name: epp\n        endpoints:\n          - lb_endpoints:\n              - endpoint:\n                  address:\n                    socket_address:\n                      address: bge-reranker-kserve-epp-service.__NAMESPACE__.svc.cluster.local\n                      port_value: 9002\n      transport_socket:\n        name: envoy.transport_sockets.tls\n        typed_config:\n          \"@type\": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext\n          sni: bge-reranker-kserve-epp-service.__NAMESPACE__.svc.cluster.local\n          common_tls_context:\n            alpn_protocols: [h2]\n            validation_context:\n              trusted_ca: {filename: /etc/kserve-ca/ca.crt}\n              match_typed_subject_alt_names:\n                - san_type: DNS\n                  matcher: {exact: bge-reranker-kserve-epp-service.__NAMESPACE__.svc.cluster.local}\n"
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {"name": "voli-bge-epp-router-isolation", "namespace": "__NAMESPACE__"},
+      "spec": {
+        "podSelector": {"matchLabels": {"app.kubernetes.io/name": "voli-bge-epp-router"}},
+        "policyTypes": ["Ingress", "Egress"],
+        "ingress": [
+          {
+            "from": [
+              {
+                "namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": "openshift-ingress"}},
+                "podSelector": {"matchLabels": {"gateway.networking.k8s.io/gateway-name": "maas-default-gateway"}}
+              }
+            ],
+            "ports": [{"protocol": "TCP", "port": 8080}]
+          }
+        ],
+        "egress": [
+          {
+            "to": [{"namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": "openshift-dns"}}}],
+            "ports": [
+              {"protocol": "UDP", "port": 53},
+              {"protocol": "TCP", "port": 53},
+              {"protocol": "UDP", "port": 5353},
+              {"protocol": "TCP", "port": 5353}
+            ]
+          },
+          {
+            "to": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "app.kubernetes.io/name": "bge-reranker-kserve",
+                    "app.kubernetes.io/component": "llminferenceservice-router-scheduler"
+                  }
+                }
+              }
+            ],
+            "ports": [{"protocol": "TCP", "port": 9002}]
+          },
+          {
+            "to": [
+              {
+                "podSelector": {
+                  "matchLabels": {"app.kubernetes.io/name": "bge-reranker-kserve", "kserve.io/component": "workload"}
+                }
+              }
+            ],
+            "ports": [{"protocol": "TCP", "port": 8000}]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {"name": "bge-reranker-allow-praxis-epp-router", "namespace": "__NAMESPACE__"},
+      "spec": {
+        "podSelector": {
+          "matchLabels": {"app.kubernetes.io/name": "bge-reranker-kserve", "kserve.io/component": "workload"}
+        },
+        "policyTypes": ["Ingress"],
+        "ingress": [
+          {
+            "from": [{"podSelector": {"matchLabels": {"app.kubernetes.io/name": "voli-bge-epp-router"}}}],
+            "ports": [{"protocol": "TCP", "port": 8000}]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {"name": "bge-reranker-allow-epp-metrics", "namespace": "__NAMESPACE__"},
+      "spec": {
+        "podSelector": {
+          "matchLabels": {"app.kubernetes.io/name": "bge-reranker-kserve", "kserve.io/component": "workload"}
+        },
+        "policyTypes": ["Ingress"],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "app.kubernetes.io/name": "bge-reranker-kserve",
+                    "app.kubernetes.io/component": "llminferenceservice-router-scheduler"
+                  }
+                }
+              }
+            ],
+            "ports": [{"protocol": "TCP", "port": 8000}]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {"name": "voli-bge-epp-router", "namespace": "__NAMESPACE__"},
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {"app.kubernetes.io/name": "voli-bge-epp-router"},
+        "ports": [{"name": "http", "port": 8080, "targetPort": "http", "protocol": "TCP"}]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {"name": "voli-bge-epp-router", "namespace": "__NAMESPACE__"},
+      "spec": {
+        "replicas": 1,
+        "strategy": {"type": "Recreate"},
+        "selector": {"matchLabels": {"app.kubernetes.io/name": "voli-bge-epp-router"}},
+        "template": {
+          "metadata": {"labels": {"app.kubernetes.io/name": "voli-bge-epp-router"}},
+          "spec": {
+            "automountServiceAccountToken": false,
+            "imagePullSecrets": [{"name": "praxis-quay-pull"}],
+            "nodeSelector": {"kubernetes.io/hostname": "__ROUTER_NODE__"},
+            "securityContext": {"runAsNonRoot": true, "seccompProfile": {"type": "RuntimeDefault"}},
+            "containers": [
+              {
+                "name": "praxis",
+                "image": "__PRAXIS_IMAGE__",
+                "imagePullPolicy": "Never",
+                "args": ["--config", "/etc/router/praxis.yaml"],
+                "ports": [{"name": "http", "containerPort": 8080, "protocol": "TCP"}],
+                "readinessProbe": {"tcpSocket": {"port": "http"}, "periodSeconds": 5},
+                "resources": {
+                  "requests": {"cpu": "100m", "memory": "128Mi"},
+                  "limits": {"cpu": "500m", "memory": "512Mi"}
+                },
+                "securityContext": {"allowPrivilegeEscalation": false, "capabilities": {"drop": ["ALL"]}},
+                "volumeMounts": [
+                  {"name": "config", "mountPath": "/etc/router", "readOnly": true},
+                  {"name": "kserve-ca", "mountPath": "/etc/kserve-ca", "readOnly": true}
+                ]
+              },
+              {
+                "name": "epp-tls",
+                "image": "registry.redhat.io/openshift-service-mesh/istio-proxyv2-rhel9@sha256:bc34f81266d8b0d2f5a8e71e966098d4edef70ac8dbb077a014a27fe1b71ec0a",
+                "imagePullPolicy": "Never",
+                "command": ["/usr/local/bin/envoy"],
+                "args": [
+                  "--config-path",
+                  "/etc/router/envoy.yaml",
+                  "--concurrency",
+                  "1",
+                  "--log-level",
+                  "warning"
+                ],
+                "resources": {
+                  "requests": {"cpu": "50m", "memory": "128Mi"},
+                  "limits": {"cpu": "250m", "memory": "256Mi"}
+                },
+                "securityContext": {"allowPrivilegeEscalation": false, "capabilities": {"drop": ["ALL"]}},
+                "volumeMounts": [
+                  {"name": "config", "mountPath": "/etc/router", "readOnly": true},
+                  {"name": "kserve-ca", "mountPath": "/etc/kserve-ca", "readOnly": true}
+                ]
+              }
+            ],
+            "volumes": [
+              {"name": "config", "configMap": {"name": "voli-bge-epp-router-config"}},
+              {
+                "name": "kserve-ca",
+                "secret": {
+                  "secretName": "bge-reranker-kserve-kserve-self-signed-certs",
+                  "items": [{"key": "ca.crt", "path": "ca.crt"}]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

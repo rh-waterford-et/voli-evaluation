@@ -1,5 +1,11 @@
 # Administrator handover: KServe, MaaS and Praxis
 
+> **Historical snapshot:** The status below is from 2 December. Subsequent
+> 3.5.4 work tested KServe-managed pools/EPPs, Praxis and MaaS. See the
+> [later endpoint findings](../validation/omni-endpoint-results-2026-12.md)
+> and [serving references](../../manifests/maas/omni-3.5-reference/README.md).
+> Those later results do not establish a fresh 3.6 installation.
+
 Status as observed on 2 December 2026. This is a handover and review guide,
 not an automated installation procedure. The model namespace, node names and
 PVC paths are sanitized in public examples; obtain target values from the

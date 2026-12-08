@@ -29,6 +29,9 @@ operations history may require access to the source repository.
 | [MaaS and KServe redeployment guide](docs/recovery/maas-kserve-multimodal.md) | Architecture, prerequisites, ordered commands and security limitations. |
 | [Functional validation results](docs/validation/maas-kserve-multimodal-2026-11.md) | Successful tests, multipart ASR failure and untested behavior. |
 | [Multipart ASR findings](docs/validation/asr-multipart-findings.md) | Failure evidence, reproduction and upstream handoff. |
+| [December multimodal endpoint results](docs/validation/omni-endpoint-results-2026-12.md) | Six MaaS-path passes, two multipart bypass checks and their limitations. |
+| [3.5.4 serving references](manifests/maas/omni-3.5-reference/README.md) | Sanitized, review-only KServe, Praxis and MaaS configuration examples. |
+| [Endpoint validation kit](endpoint-validation/README.md) | Repeatable MaaS-path and internal Praxis/EPP diagnostics. |
 | [Shared-EPP KServe handover](docs/recovery/kserve-llmd.md) | Earlier router-free workload integrated with independently managed Gateway, Praxis, pool and EPP. |
 | [KServe workload templates](manifests/kserve/README.md) | Router-free workload and OpenShift AI component examples. |
 | [Model-cache examples](manifests/model-cache/README.md) | Static node-local storage examples; model data is not included. |

@@ -1,0 +1,195 @@
+{
+  "speech": {
+    "timestamp_utc": "2026-12-07T15:51:28.597106+00:00",
+    "gateway_log_evidence": {
+      "route": "tts-praxis-epp-preview",
+      "gateway_request_id": "78d981a3-4857-4fc4-a5e4-72c4ecf442f7",
+      "matching_epp_request_id": "78d981a3-4857-4fc4-a5e4-72c4ecf442f7",
+      "note": "Gateway changed the client request ID; the gateway ID matches the EPP log."
+    },
+    "results": [
+      {
+        "id": "speech",
+        "endpoint": "/v1/audio/speech",
+        "model": "bm-003",
+        "http_status": 200,
+        "content_type": "audio/wav",
+        "response_bytes": 65324,
+        "duration_seconds": 0.865,
+        "client_request_id": "voli-eb73d450fb744600ba46c6005db7b907",
+        "status": "pass"
+      }
+    ]
+  },
+  "voices": {
+    "timestamp_utc": "2026-12-07T16:37:51.813478+00:00",
+    "results": [
+      {
+        "id": "voices",
+        "endpoint": "/v1/audio/voices",
+        "model": "bm-003",
+        "http_status": 200,
+        "content_type": "application/json",
+        "response_bytes": 121,
+        "duration_seconds": 0.481,
+        "client_request_id": "voli-a1fbbfa1dc1b4c10bc3a5e3afb813ded",
+        "status": "pass"
+      }
+    ]
+  },
+  "completions": {
+    "date_utc": "2026-12-07",
+    "endpoint": "/v1/completions",
+    "method": "POST",
+    "model": "qwen3-chat-8b",
+    "status": "pass",
+    "http_status": 200,
+    "content_type": "application/json",
+    "choice_count": 1,
+    "nonempty_text": true,
+    "gateway_request_id": "ed680dd3-402a-4046-9f45-5be797c08566",
+    "evidence": "MaaS Gateway routed the request to the chat Praxis router; the KServe-managed chat EPP logged the same request ID and model name.",
+    "limitations": [
+      "Single successful request; invalid-key and quota denial not tested for completions.",
+      "One model replica; load balancing and token-load scoring were not validated.",
+      "Embeddings and TTS models are scaled to zero and cannot currently serve their endpoints."
+    ]
+  },
+  "embeddings": {
+    "date_utc": "2026-12-07",
+    "endpoint": "/v1/embeddings",
+    "method": "POST",
+    "model": "qwen3-embedding-0.6b",
+    "status": "pass",
+    "http_status": 200,
+    "content_type": "application/json",
+    "result_count": 1,
+    "dimensions": 1024,
+    "gateway_request_id": "440365fe-082c-4554-a793-42247e607ee7",
+    "evidence": "MaaS Gateway routed the request to the embeddings Praxis router; the KServe-managed embeddings EPP logged the same request ID and model name.",
+    "earlier_attempt": "HTTP 404 because Praxis rejected invalid YAML in the initial frontend patch; corrected configuration was loaded before the successful retry.",
+    "limitations": [
+      "Single successful request; invalid-key and quota denial not tested for embeddings.",
+      "One model replica; load balancing and token-load scoring were not validated.",
+      "TTS model was scaled to zero for the test and cannot currently serve speech or voices."
+    ]
+  },
+  "rerank": {
+    "date_utc": "2026-12-07",
+    "endpoint": "/v1/rerank",
+    "method": "POST",
+    "model": "bge-reranker-v2-m3",
+    "status": "pass",
+    "http_status": 200,
+    "content_type": "application/json",
+    "result_count": 2,
+    "first_result_index": 0,
+    "gateway_request_id": "05d68d05-0935-4ddd-aec1-9f6b30b26848",
+    "evidence": "MaaS Gateway routed the request to the BGE Praxis router; the KServe-managed BGE EPP logged the same request ID.",
+    "limitations": [
+      "Single successful request; invalid-key and quota denial not tested in this run.",
+      "One model replica; load balancing and meaningful token-load scoring not validated.",
+      "TTS regression after the frontend change not tested in this run."
+    ]
+  },
+  "image-generation": {
+    "date_utc": "2026-12-07",
+    "endpoint": "/v1/images/generations",
+    "method": "POST",
+    "model": "flux2-klein-4b",
+    "status": "pass",
+    "http_status": 200,
+    "content_type": "application/json",
+    "result_count": 1,
+    "decoded_image_bytes": 787271,
+    "recognized_image_signature": true,
+    "gateway_request_id": "c92ef4cf-fe08-4afe-8b52-c2901e79ba16",
+    "evidence": "MaaS Gateway routed the request to the FLUX Praxis router; the KServe-managed FLUX EPP logged the same request ID and model name.",
+    "earlier_attempt": "The first request disconnected after the client socket timed out at 10 seconds; the retry used a 180-second socket timeout and succeeded.",
+    "limitations": [
+      "Image signature checked; output image was not retained or visually inspected.",
+      "Invalid-key and quota denial not tested for image generation.",
+      "One model replica; load balancing and token-load scoring were not validated.",
+      "Chat, embeddings and TTS models are scaled to zero and cannot currently serve their endpoints."
+    ]
+  },
+  "image-edit": {
+    "date_utc": "2026-12-07",
+    "endpoint": "/v1/images/edits",
+    "method": "POST",
+    "model": "flux2-klein-4b",
+    "integrated_status": "blocked",
+    "integrated_http_status": 400,
+    "gateway_request_id": "c603c61f-4c7f-4720-ba93-059740219b74",
+    "integrated_evidence": "The Gateway selected flux-edit-praxis-epp-preview. The MaaS payload-pre-processing logs show the same request ID and report a JSON parse error on the multipart body; the request did not reach the FLUX Praxis router or EPP.",
+    "direct_model_control": {
+      "http_status": 200,
+      "result_count": 1,
+      "decoded_image_bytes": 787271,
+      "recognized_image_signature": true
+    },
+    "limitations": [
+      "The direct model control bypasses Praxis, MaaS authorization, gateway policies and the EPP; it does not establish an integrated pass.",
+      "The image signature was checked; output image was not retained or visually inspected.",
+      "The full-stack request was rejected in pre-processing; it does not establish successful model entitlement enforcement for this endpoint.",
+      "This is evidence for the installed payload processor and deployment, not all MaaS versions."
+    ]
+  },
+  "image-edit-praxis-bypass": {
+    "date_utc": "2026-12-07",
+    "endpoint": "/v1/images/edits",
+    "model": "flux2-klein-4b",
+    "status": "pass",
+    "path": "local port-forward to internal Praxis router -> KServe-managed EPP selection -> FLUX model",
+    "http_status": 200,
+    "result_count": 1,
+    "decoded_image_bytes": 787271,
+    "recognized_image_signature": true,
+    "request_id": "voli-edit-no-maas-1a307c432c71",
+    "evidence": "The FLUX EPP logged the same request ID and model name; the client received an image with a recognized signature.",
+    "limitations": [
+      "The diagnostic bypassed the frontend Gateway and MaaS and used no MaaS key; it does not demonstrate authentication, authorization, entitlement, or a governed end-to-end pass.",
+      "The image was not retained or visually inspected; signature checking alone does not establish edit quality.",
+      "The EPP logged that model rewriting was skipped; the request and target model names matched in this test.",
+      "One replica and one small synthetic image; load balancing and larger inputs were not validated."
+    ]
+  },
+  "transcriptions": {
+    "date_utc": "2026-12-07",
+    "endpoint": "/v1/audio/transcriptions",
+    "method": "POST",
+    "model": "qwen3-asr-0.6b",
+    "integrated_status": "blocked",
+    "gateway_probe_http_status": 400,
+    "gateway_request_id": "e3d757f0-db35-46da-bdd9-9a283823797e",
+    "gateway_evidence": "The Gateway selected asr-praxis-epp-preview. MaaS payload-pre-processing logged the same request ID and a JSON parse error on the multipart body; the request did not reach the ASR EPP.",
+    "direct_model_control": {
+      "http_status": 200,
+      "nonempty_transcript": true,
+      "mentions_expected_word_transcription": true
+    },
+    "limitations": [
+      "The diagnostic key was issued for the FLUX subscription, not ASR; it does not demonstrate ASR authentication or entitlement.",
+      "No ASR MaaS model reference, subscription or authorization policy was created; a fully governed ASR request remains untested.",
+      "The direct model control bypasses Praxis, MaaS and EPP; it does not establish an integrated pass.",
+      "This finding concerns the installed payload processor, not every MaaS version."
+    ]
+  },
+  "transcriptions-praxis-bypass": {
+    "date_utc": "2026-12-07",
+    "endpoint": "/v1/audio/transcriptions",
+    "model": "qwen3-asr-0.6b",
+    "status": "pass",
+    "path": "local port-forward to internal Praxis router -> KServe-managed EPP selection -> ASR model",
+    "http_status": 200,
+    "nonempty_transcript": true,
+    "mentions_expected_word_transcription": true,
+    "request_id": "voli-asr-e293df047732",
+    "evidence": "The ASR EPP logged the same request ID and model name; the client received a nonempty transcript.",
+    "limitations": [
+      "The diagnostic bypassed the frontend Gateway and MaaS and used no MaaS key; it does not demonstrate authentication, authorization, entitlement, or a governed end-to-end pass.",
+      "The EPP logged that model rewriting was skipped; the request and target model names matched in this test.",
+      "One replica and one short audio fixture; load balancing, large files and streaming were not validated."
+    ]
+  }
+}

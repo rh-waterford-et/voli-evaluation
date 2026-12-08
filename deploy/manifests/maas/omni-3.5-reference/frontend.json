@@ -1,0 +1,105 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {"name": "voli-praxis-ingress-egress", "namespace": "__NAMESPACE__"},
+      "spec": {
+        "podSelector": {"matchLabels": {"app.kubernetes.io/name": "voli-praxis"}},
+        "policyTypes": ["Ingress", "Egress"],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {"matchLabels": {"gateway.networking.k8s.io/gateway-name": "voli-praxis-ingress"}}
+              }
+            ],
+            "ports": [{"protocol": "TCP", "port": 8080}]
+          }
+        ],
+        "egress": [
+          {
+            "to": [{"namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": "openshift-dns"}}}],
+            "ports": [
+              {"protocol": "UDP", "port": 53},
+              {"protocol": "TCP", "port": 53},
+              {"protocol": "UDP", "port": 5353},
+              {"protocol": "TCP", "port": 5353}
+            ]
+          },
+          {
+            "to": [
+              {
+                "namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": "openshift-ingress"}},
+                "podSelector": {"matchLabels": {"gateway.networking.k8s.io/gateway-name": "maas-default-gateway"}}
+              }
+            ],
+            "ports": [{"protocol": "TCP", "port": 443}]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {"name": "voli-praxis-config", "namespace": "__NAMESPACE__"},
+      "data": {
+        "praxis.yaml": "insecure_options:\n  allow_private_endpoints: true\n  allow_private_upstreams: true\nruntime:\n  upstream_ca_file: /etc/odh-trust/ca-bundle.crt\nlisteners:\n  - name: maas\n    address: 0.0.0.0:8080\n    filter_chains: [maas]\nfilter_chains:\n  - name: maas\n    filters:\n      - filter: path_rewrite\n        replace:\n          pattern: '^/v1/audio/(speech|voices)$'\n          replacement: '/__NAMESPACE__/bm-003/v1/audio/$1'\n      - filter: path_rewrite\n        allow_rewrite_override: true\n        replace:\n          pattern: '^/v1/rerank$'\n          replacement: '/__NAMESPACE__/bge-reranker-v2-m3/v1/rerank'\n      - filter: path_rewrite\n        allow_rewrite_override: true\n        replace:\n          pattern: '^/v1/embeddings$'\n          replacement: '/__NAMESPACE__/qwen3-embedding-0.6b/v1/embeddings'\n      - filter: path_rewrite\n        allow_rewrite_override: true\n        replace:\n          pattern: '^/v1/completions$'\n          replacement: '/__NAMESPACE__/qwen3-chat-8b/v1/completions'\n      - filter: path_rewrite\n        allow_rewrite_override: true\n        replace:\n          pattern: '^/v1/images/generations$'\n          replacement: '/__NAMESPACE__/flux2-klein-4b/v1/images/generations'\n      - filter: path_rewrite\n        allow_rewrite_override: true\n        replace:\n          pattern: '^/v1/images/edits$'\n          replacement: '/__NAMESPACE__/flux2-klein-4b/v1/images/edits'\n      - filter: path_rewrite\n        allow_rewrite_override: true\n        replace:\n          pattern: '^/v1/audio/transcriptions$'\n          replacement: '/__NAMESPACE__/qwen3-asr-0.6b/v1/audio/transcriptions'\n      - filter: router\n        routes:\n          - path_prefix: /\n            cluster: maas-gateway\n      - filter: headers\n        request_set:\n          - name: Host\n            value: __MAAS_HOST__\n      - filter: load_balancer\n        clusters:\n          - name: maas-gateway\n            endpoints:\n              - maas-default-gateway-data-science-gateway-class.openshift-ingress.svc.cluster.local:443\n            tls:\n              sni: __MAAS_HOST__\n"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {"name": "voli-praxis", "namespace": "__NAMESPACE__"},
+      "spec": {
+        "type": "ClusterIP",
+        "selector": {"app.kubernetes.io/name": "voli-praxis"},
+        "ports": [{"name": "http", "port": 8080, "targetPort": "http", "protocol": "TCP"}]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {"name": "voli-praxis", "namespace": "__NAMESPACE__"},
+      "spec": {
+        "replicas": 1,
+        "strategy": {"type": "Recreate"},
+        "selector": {"matchLabels": {"app.kubernetes.io/name": "voli-praxis"}},
+        "template": {
+          "metadata": {"labels": {"app.kubernetes.io/name": "voli-praxis"}},
+          "spec": {
+            "automountServiceAccountToken": false,
+            "imagePullSecrets": [{"name": "praxis-quay-pull"}],
+            "nodeSelector": {"kubernetes.io/hostname": "__FRONTEND_NODE__"},
+            "securityContext": {"runAsNonRoot": true, "seccompProfile": {"type": "RuntimeDefault"}},
+            "containers": [
+              {
+                "name": "praxis",
+                "image": "__PRAXIS_IMAGE__",
+                "imagePullPolicy": "IfNotPresent",
+                "args": ["--config", "/etc/praxis/praxis.yaml"],
+                "ports": [{"name": "http", "containerPort": 8080, "protocol": "TCP"}],
+                "readinessProbe": {"tcpSocket": {"port": "http"}, "periodSeconds": 5},
+                "resources": {
+                  "requests": {"cpu": "100m", "memory": "128Mi"},
+                  "limits": {"cpu": "500m", "memory": "512Mi"}
+                },
+                "securityContext": {"allowPrivilegeEscalation": false, "capabilities": {"drop": ["ALL"]}},
+                "volumeMounts": [
+                  {"name": "config", "mountPath": "/etc/praxis", "readOnly": true},
+                  {"name": "ca", "mountPath": "/etc/odh-trust", "readOnly": true}
+                ]
+              }
+            ],
+            "volumes": [
+              {"name": "config", "configMap": {"name": "voli-praxis-config"}},
+              {"name": "ca", "configMap": {"name": "odh-trusted-ca-bundle"}}
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

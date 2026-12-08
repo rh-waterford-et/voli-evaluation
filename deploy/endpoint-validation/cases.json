@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "completions",
+      "method": "POST",
+      "endpoint": "/v1/completions",
+      "client_path": "/v1/completions",
+      "model": "qwen3-chat-8b",
+      "format": "json",
+      "check": "completions",
+      "payload": {
+        "prompt": "Say hello in one short sentence.",
+        "max_tokens": 24
+      },
+      "headers": {
+        "x-voli-praxis-preview": "epp"
+      }
+    },
+    {
+      "id": "embeddings",
+      "method": "POST",
+      "endpoint": "/v1/embeddings",
+      "client_path": "/v1/embeddings",
+      "model": "qwen3-embedding-0.6b",
+      "format": "json",
+      "check": "embeddings",
+      "payload": {
+        "input": "A short validation sentence."
+      },
+      "headers": {
+        "x-voli-praxis-preview": "epp"
+      }
+    },
+    {
+      "id": "transcriptions",
+      "method": "POST",
+      "endpoint": "/v1/audio/transcriptions",
+      "client_path": null,
+      "model": "qwen3-asr-0.6b",
+      "format": "audio-file",
+      "check": "transcriptions",
+      "payload": {}
+    },
+    {
+      "id": "speech",
+      "method": "POST",
+      "endpoint": "/v1/audio/speech",
+      "client_path": "/v1/audio/speech",
+      "model": "bm-003",
+      "format": "json",
+      "check": "speech",
+      "headers": {
+        "x-voli-praxis-preview": "epp"
+      },
+      "payload": {
+        "input": "Hello from Voli.",
+        "voice": "Vivian",
+        "response_format": "wav"
+      }
+    },
+    {
+      "id": "voices",
+      "method": "GET",
+      "endpoint": "/v1/audio/voices",
+      "client_path": "/v1/audio/voices",
+      "model": "bm-003",
+      "format": "none",
+      "check": "voices",
+      "headers": {
+        "x-voli-praxis-preview": "epp"
+      },
+      "payload": {}
+    },
+    {
+      "id": "image-generations",
+      "method": "POST",
+      "endpoint": "/v1/images/generations",
+      "client_path": "/v1/images/generations",
+      "model": "flux2-klein-4b",
+      "format": "json",
+      "check": "images",
+      "payload": {
+        "prompt": "A simple red circle on a white background.",
+        "size": "512x512",
+        "n": 1,
+        "response_format": "b64_json"
+      },
+      "headers": {
+        "x-voli-praxis-preview": "epp"
+      }
+    },
+    {
+      "id": "image-edits",
+      "method": "POST",
+      "endpoint": "/v1/images/edits",
+      "client_path": null,
+      "model": "flux2-klein-4b",
+      "format": "image-file",
+      "check": "images",
+      "payload": {
+        "prompt": "Add a small blue square.",
+        "size": "512x512",
+        "n": "1"
+      }
+    },
+    {
+      "id": "rerank",
+      "method": "POST",
+      "endpoint": "/v1/rerank",
+      "client_path": "/v1/rerank",
+      "model": "bge-reranker-v2-m3",
+      "format": "json",
+      "check": "rerank",
+      "payload": {
+        "query": "What is the capital of Ireland?",
+        "documents": [
+          "Dublin is the capital of Ireland.",
+          "The sky is blue."
+        ]
+      },
+      "headers": {
+        "x-voli-praxis-preview": "epp"
+      }
+    }
+  ]
+}
