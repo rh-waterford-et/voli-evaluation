@@ -1,0 +1,44 @@
+  noScorersProfile (no scorers): 30 requests, concurrency 1...
+
+Text completion results
+=======================
+  Model:        qwen3-chat-8b
+  Endpoint:     http://localhost:8080/v1/completions
+  EPP profile:  noScorersProfile
+  Scorer:       no scorers
+  Output:       text
+  Requests:     30 total, up to 1 concurrent
+  Responses:    30 valid, 0 failed, 0 missing requested output
+  Duration:     54.47 s  (0.55 requests/s)
+
+Latency (valid responses)
+-------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  TTFT (first text)                     30     446.93     454.70     472.94  ms
+  Text TPOT estimate                    30      21.72      21.72      21.87  ms/token
+  Text chunk gap (ITL proxy)          1888      21.74      21.69      27.39  ms
+  End-to-end                            30    1815.57    1823.27    1842.57  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                         30 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 30 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: no scorers (qwen3-chat-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  Text completions are streaming; TTFT and text chunk gaps are client-observed.
+  Text chunk gaps approximate ITL; TPOT is an estimate because streamed chunks
+  may contain multiple tokens (server usage when present, else the optional
+  --tokenizer, else unavailable). The max_tokens cap is sent with every request
+  and recorded with the run.
+  P99 with fewer than 100 valid requests is a rough tail indicator.
+
+Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261208-230017-6e8cfd/profiles/01-noScorersProfile.json

@@ -13,6 +13,7 @@ Each test uses the following labels for easier access and comparison.
   - EMB (embeddings)
   - IMG-G (image generation)
   - IMG-E (image editing)
+  - CHAT-C (chat via `/v1/completions`, streaming text output)
   - CHAT-T (chat, streaming text output)
   - CHAT-TA (chat, streaming text and audio output)
 
@@ -51,6 +52,7 @@ Viewing and comparing saved results does not require cluster access or an `oc lo
    mkdir -p ../voli-scorer-evaluation/dashboard/data/runs/
    cp -Rn results/lab-cluster/tts-istio-rr-l1/20261123-111615-76f8e0 ../voli-scorer-evaluation/dashboard/data/runs/
    cp -Rn results/ocp/tts/tts-praxis-rr-l1/20261208-205625-4418c0 ../voli-scorer-evaluation/dashboard/data/runs/
+   cp -Rn results/ocp/chat-c/chat-c-praxis-rr-l1/20261208-230017-6e8cfd ../voli-scorer-evaluation/dashboard/data/runs/
    ```
 
    The dashboard reads the copied runs from its own directory; it does not scan this repository's `results/` directory.
