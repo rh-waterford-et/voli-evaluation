@@ -9,6 +9,7 @@ these files were prepared, so they are not a fresh live export.
 | Files | Purpose |
 | --- | --- |
 | `models/*.json` | Six model-specific `LLMInferenceService` references, including managed EPP, InferencePool and HTTPRoute configuration. The FLUX reference includes generation and edit routes. |
+| `epp-configs/*.json` | Matching namespace ConfigMaps with the saved model-specific EPP configurations. Render and create the matching ConfigMap before its model reference. |
 | `routers/*.json` | Model-specific post-MaaS Praxis policies, TLS bridge, Service and NetworkPolicies; TTS and FLUX edit have separate references. |
 | `frontend.json`, `ingress.json` | Namespace-owned Praxis frontend, internal ingress Gateway and endpoint rewrites. |
 | `maas-access.json` | A parameterized MaaS model reference, subscription and authorization policy **example**. The subscription and policy target a MaaS access namespace and can cause shared policy reconciliation. |
@@ -22,12 +23,39 @@ a 300m EPP CPU request: this was later set in the live 3.5.4 scheduler template
 and the replacement became ready, but the reference itself has not been
 redeployed or load-tested. Its suitability for another cluster is unverified.
 
-Later 3.5.4 scheduler changes enabled the experimental header-profile handler
-and file-based EPP configuration; those changes are **not included** in these
-reference manifests and do not establish profile switching or load balancing.
-Neither those settings nor these references have been verified on OpenShift AI
-3.6. Older platform manifests are not a new-cluster installation or a
-replacement for platform-owner review.
+The EPP ConfigMaps and scheduler templates capture the later live 3.5.4
+configuration. Each ConfigMap has a single `default` token-load profile and
+the experimental header-profile handler. All six schedulers became ready after
+the change; one internal Praxis-to-BGE request returned 200 and logged a
+scorer result. Multiple-profile switching, meaningful token-load balancing and
+redeploying these references remain unverified. Neither these settings nor
+these references have been verified on OpenShift AI 3.6. Older platform
+manifests are not a new-cluster installation or a replacement for
+platform-owner review.
+
+## EPP configuration
+
+For each model, render the matching `epp-configs/<model>.json` and
+`models/<model>.json` with the same namespace. The scheduler mounts the
+ConfigMap as `/config/config.yaml`, starts EPP with `--config-file` and
+`--watch-config-file`, and retains JSON logging with `--v=4`. KServe's
+`scheduler.config` is intentionally omitted: in this version it would take
+precedence and supply inline configuration instead of the mounted file. The
+ConfigMap is a separate resource and must be retained for redeployment.
+
+The pinned EPP image needs `--allow-experimental-plugins=true` to load
+`header-profile-handler`; this enables experimental plugins in that process.
+The profile header is `x-llm-d-epp-profile`, and requests without it use
+`default`. With only one profile, selecting between profiles has not been
+tested. This EPP version can watch changes to existing profile contents;
+adding, removing or renaming profiles, or changing plugin definitions,
+requires a scheduler restart. Updating a scheduler template replaces its pod
+and may interrupt routing. Verbose logs can contain request metadata, so
+review access, retention and sanitization before collecting or sharing them.
+
+The TTS EPP config preserves the saved live configuration and has no explicit
+`token-producer`. Verify token estimation with representative requests before
+using its token-load scores for a balancing comparison.
 
 ## Before using a reference
 
@@ -110,12 +138,30 @@ From the repository root, render a single example to a new temporary file:
 python3 deploy/manifests/maas/omni-3.5-reference/render.py \
   deploy/manifests/maas/omni-3.5-reference/models/completions.json \
   --values /tmp/voli-values.json --output /tmp/voli-completions.json
+
+python3 deploy/manifests/maas/omni-3.5-reference/render.py \
+  deploy/manifests/maas/omni-3.5-reference/epp-configs/completions.json \
+  --values /tmp/voli-values.json --output /tmp/voli-completions-epp.json
 ```
 
-The command fails if a needed placeholder is missing and refuses to overwrite
-the output. It does not validate Kubernetes admission, start a model or
+Each command fails if a needed placeholder is missing and refuses to overwrite
+the output. They do not validate Kubernetes admission, start a model or
 establish that a route is safe. Render and review the matching model, router,
 frontend, ingress and access resources together; do not bulk-apply this folder.
+After target-cluster review and server-side validation, create the matching EPP
+ConfigMap before applying the model reference. Applying an LLMInferenceService
+to an existing deployment can trigger reconciliation and scheduler replacement.
+For example, after checking the namespace and access permissions:
+
+```sh
+oc apply --dry-run=server -f /tmp/voli-completions-epp.json
+oc apply --dry-run=server -f /tmp/voli-completions.json
+oc apply -f /tmp/voli-completions-epp.json
+oc apply -f /tmp/voli-completions.json
+```
+
+Server-side dry-run validates admission; it does not demonstrate that
+reconciliation, routing, EPP startup or inference will succeed.
 The [endpoint findings](../../../docs/validation/omni-endpoint-results-2026-12.md)
 and [test instructions](../../../endpoint-validation/README.md) describe what
 was and was not verified.

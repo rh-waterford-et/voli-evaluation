@@ -70,28 +70,6 @@
         }
       },
       "scheduler": {
-        "config": {
-          "inline": {
-            "apiVersion": "llm-d.ai/v1alpha1",
-            "kind": "EndpointPickerConfig",
-            "plugins": [
-              {"type": "single-profile-handler"},
-              {"type": "inflight-load-producer"},
-              {"parameters": {"queueThresholdTokens": 8192}, "type": "token-load-scorer"},
-              {"type": "max-score-picker"},
-              {"name": "openai", "type": "openai-parser"},
-              {"name": "rerank-passthrough", "type": "passthrough-parser"},
-              {"parameters": {"scheme": "https"}, "type": "metrics-data-source"}
-            ],
-            "requestHandler": {"parsers": [{"pluginRef": "openai"}, {"pluginRef": "rerank-passthrough"}]},
-            "schedulingProfiles": [
-              {
-                "name": "default",
-                "plugins": [{"pluginRef": "token-load-scorer", "weight": 1}, {"pluginRef": "max-score-picker"}]
-              }
-            ]
-          }
-        },
         "pool": {
           "spec": {
             "appProtocol": "http",
@@ -130,8 +108,12 @@
                 "9003",
                 "--enable-cert-reload=true",
                 "--secure-serving=true",
-                "--cert-path=/var/run/kserve/tls"
+                "--cert-path=/var/run/kserve/tls",
+                "--v=4",
+                "--allow-experimental-plugins=true"
               ],
+              "args": ["--config-file", "/config/config.yaml", "--watch-config-file"],
+              "volumeMounts": [{"name": "epp-config", "mountPath": "/config", "readOnly": true}],
               "image": "ghcr.io/llm-d/llm-d-router-endpoint-picker@sha256:9eba174d55ef115993769dfe969ed06306ace7f32f727d507431d706c09915ec",
               "imagePullPolicy": "Never",
               "name": "main",
@@ -139,7 +121,8 @@
               "startupProbe": {"failureThreshold": 60, "grpc": {"port": 9003, "service": "liveness"}, "periodSeconds": 5}
             }
           ],
-          "nodeSelector": {"kubernetes.io/hostname": "__EPP_NODE__"}
+          "nodeSelector": {"kubernetes.io/hostname": "__EPP_NODE__"},
+          "volumes": [{"name": "epp-config", "configMap": {"name": "bge-reranker-epp-config", "items": [{"key": "config.yaml", "path": "config.yaml"}]}}]
         }
       }
     },
