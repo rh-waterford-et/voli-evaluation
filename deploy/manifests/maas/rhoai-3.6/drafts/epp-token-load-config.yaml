@@ -1,14 +1,32 @@
 # REVIEW ONLY: EndpointPickerConfig fragment, not a Kubernetes resource.
 # Do not apply directly. Verify version/plugin/parser compatibility and token
 # estimates before embedding in LLMInferenceService.spec.router.scheduler.config.inline.
-# The old Wetlab TTS passthrough parser does not establish token-load scoring.
+# Review the target image first. The original RHOAI 3.5.4 EPP image's OpenAI
+# parser does not claim /v1/audio/speech and rejects the backend parameter.
+# Passthrough accepts the path but does not produce a TTS prompt. This is not
+# yet a working TTS solution; verify a compatible newer image before use.
+# Do not explicitly list token-producer on RHOAI 3.5.4: its controller injects
+# a vLLM tokenizer configuration that conflicts with backend: estimate. The
+# tested upstream v1.1.0 image auto-creates its default estimate producer.
+# Omit file-discovery: KServe's EPP discovers pods through the InferencePool.
 apiVersion: llm-d.ai/v1alpha1
 kind: EndpointPickerConfig
 plugins:
   - type: single-profile-handler
   - type: inflight-load-producer
   - type: token-load-scorer
+    parameters:
+      queueThresholdTokens: 8192 # Candidate to benchmark, not a proven value.
   - type: max-score-picker
+  - name: openai
+    type: openai-parser
+  - name: tts-passthrough
+    type: passthrough-parser
+# Preserve the target deployment's metrics data source and HTTPS settings.
+requestHandler:
+  parsers:
+    - pluginRef: openai
+    - pluginRef: tts-passthrough # Catch-all must be last.
 schedulingProfiles:
   - name: default
     plugins:

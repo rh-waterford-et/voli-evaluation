@@ -1,0 +1,14 @@
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "qwen3-asr-epp-config",
+    "namespace": "__NAMESPACE__",
+    "labels": {
+      "app.kubernetes.io/part-of": "voli-epp-scoring"
+    }
+  },
+  "data": {
+    "config.yaml": "---\napiVersion: llm-d.ai/v1alpha1\nkind: EndpointPickerConfig\nplugins:\n- type: header-profile-handler\n  parameters:\n    headerName: x-llm-d-epp-profile\n    defaultProfile: default\n- type: inflight-load-producer\n- parameters:\n    queueThresholdTokens: 8192\n  type: token-load-scorer\n- type: max-score-picker\n- name: openai\n  type: openai-parser\n- name: transcriptions-passthrough\n  type: passthrough-parser\n- parameters:\n    scheme: https\n  type: metrics-data-source\nrequestHandler:\n  parsers:\n  - pluginRef: openai\n  - pluginRef: transcriptions-passthrough\nschedulingProfiles:\n- name: default\n  plugins:\n  - pluginRef: token-load-scorer\n    weight: 1\n  - pluginRef: max-score-picker\n"
+  }
+}

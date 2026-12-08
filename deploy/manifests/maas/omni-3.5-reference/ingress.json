@@ -1,0 +1,67 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {"name": "voli-praxis-ingress-restrict", "namespace": "__NAMESPACE__"},
+      "spec": {
+        "podSelector": {"matchLabels": {"gateway.networking.k8s.io/gateway-name": "voli-praxis-ingress"}},
+        "policyTypes": ["Ingress"],
+        "ingress": [{"from": [{"podSelector": {}}], "ports": [{"protocol": "TCP", "port": 443}]}]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {"name": "voli-praxis-ingress-options", "namespace": "__NAMESPACE__"},
+      "data": {
+        "service": "metadata:\n  annotations:\n    service.beta.openshift.io/serving-cert-secret-name: voli-praxis-ingress-tls\nspec:\n  type: ClusterIP\n",
+        "deployment": "spec:\n  replicas: 1\n  template:\n    spec:\n      nodeSelector:\n        kubernetes.io/hostname: __INGRESS_NODE__\n      containers:\n        - name: istio-proxy\n          imagePullPolicy: Never\n          resources:\n            requests: {cpu: 100m, memory: 128Mi}\n            limits: {cpu: 500m, memory: 512Mi}\n",
+        "horizontalPodAutoscaler": "spec:\n  minReplicas: 1\n  maxReplicas: 1\n"
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "Gateway",
+      "metadata": {
+        "name": "voli-praxis-ingress",
+        "namespace": "__NAMESPACE__",
+        "labels": {"istio.io/rev": "openshift-gateway"}
+      },
+      "spec": {
+        "gatewayClassName": "data-science-gateway-class",
+        "infrastructure": {"parametersRef": {"group": "", "kind": "ConfigMap", "name": "voli-praxis-ingress-options"}},
+        "listeners": [
+          {
+            "name": "https",
+            "hostname": "voli-praxis-ingress-data-science-gateway-class.__NAMESPACE__.svc",
+            "port": 443,
+            "protocol": "HTTPS",
+            "allowedRoutes": {"namespaces": {"from": "Same"}},
+            "tls": {
+              "mode": "Terminate",
+              "certificateRefs": [{"group": "", "kind": "Secret", "name": "voli-praxis-ingress-tls"}]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "gateway.networking.k8s.io/v1",
+      "kind": "HTTPRoute",
+      "metadata": {"name": "voli-praxis", "namespace": "__NAMESPACE__"},
+      "spec": {
+        "parentRefs": [{"name": "voli-praxis-ingress", "sectionName": "https"}],
+        "hostnames": ["voli-praxis-ingress-data-science-gateway-class.__NAMESPACE__.svc"],
+        "rules": [
+          {
+            "matches": [{"path": {"type": "PathPrefix", "value": "/"}}],
+            "backendRefs": [{"name": "voli-praxis", "port": 8080}]
+          }
+        ]
+      }
+    }
+  ]
+}
