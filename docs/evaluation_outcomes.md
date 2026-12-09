@@ -1,94 +1,102 @@
 # VOLI Multimodal Evaluation - Outcomes and OpenShift AI 3.7 Readiness Gaps
 
 **Status:** Initial consolidated assessment, 9 December 2026
-**Evidence baseline:** Tests recorded on OpenShift 4.22.6 / OpenShift AI 3.5.4 and separate ROSA vLLM 0.32.0 validation
+**Test environment:** Shared OpenShift 4.22.6 / OpenShift AI 3.5.4 cluster, with ROSA model and scorer validation
 **Target:** OpenShift AI 3.7 multimodal reference deployment
-**Overall assessment:** Functional and routing feasibility demonstrated for selected paths; **3.7 end-to-end readiness is not yet demonstrated**.
+**Overall assessment:** Functional inference and EPP routing demonstrated on the tested paths; a complete 3.7 deployment is not yet validated.
 
-## Executive summary
+## 1. Results at a glance
 
-The evaluation established that several text, speech, image and ranking endpoints can be served through a KServe-managed inference stack, standalone Praxis and llm-d Endpoint Picker (EPP), with selected requests additionally passing through MaaS governance. Six endpoint checks succeeded through the tested MaaS path. Audio transcription and image editing succeeded via an **internal Praxis → EPP → model** diagnostic path, but the MaaS-governed multipart requests returned HTTP 400 at the installed payload pre-processor. These two bypass passes are not evidence of MaaS authentication or authorization for those endpoints.
+### RR versus token-load - OCP benchmark results
 
-Separate round-robin (RR) versus token-load (TL) benchmark runs were collected for TTS, text completions, embeddings, image generation and image editing. The EPP selected the lower-scored candidate whenever unequal scores were observed in the reported runs. However, the token-load signal was frequently tied or reflected short request-dispatch overlap rather than ongoing multimodal generation. None of the recorded single-repeat comparisons establishes a latency improvement over RR.
+These are the team's recorded **direct Praxis -> EPP -> model** benchmarks on the ROSA `omni-validation` environment, with MaaS bypassed. For each workload, a KServe-managed serving pod and a temporary second pod shared an EPP pool. RR used `noScorersProfile`; TL used `tokenLoadProfile` with the in-flight producer and `token-load-scorer` (`queueThresholdTokens: 8192`). All recorded runs used **one measured repeat per configuration**. The table shows the highest tested load (L3); each linked folder contains L1, L2 and L3 evidence for both profiles.
 
-The recorded work is valuable **engineering validation and a baseline for follow-up**, not an OpenShift AI 3.7 reference installation, production-ready governed topology, or completed performance qualification.
+| Workload and evidence | L3 requests / concurrency | Valid RR / TL | L3 p50 E2E RR / TL | TL unequal-score decisions | Outcome |
+| --- | --- | --- | --- | --- | --- |
+| [TTS](../results/ocp/tts/) | 100 / 8 | 100/100 / 100/100 | 1,157 / 1,132 ms | 4 / 190 across L1-L3 | Nearly all scores tied; no TL latency benefit established. |
+| [Chat completions](../results/ocp/chat-c/) | 100 / 8 | 100/100 / 100/100 | 1,868 / 1,836 ms | 19 / 190 across L1-L3 | Some differentiated prompt-load estimates; no established latency benefit. |
+| [Embeddings](../results/ocp/emb/) | 100 / 8 | 100/100 / 100/100 | 337 / 347 ms | 36 / 100 at L3 | Most visible differentiated load signal; TL picks shifted to 48/52, without faster responses. |
+| [Image generation](../results/ocp/img-g/) | 20 / 4 | 20/20 / 20/20 | ~26 / ~26 s | 1 / 40 across L1-L3 | Long generation was not persistently represented in token-load scores. |
+| [Image editing](../results/ocp/img-e/) | 20 / 4 | 20/20 / 20/20 | ~16 / ~16 s | 1 / 40 across L1-L3 | Same load-accounting limitation as image generation. |
+| [ASR batch](../results/ocp/asr-b/) | 100 / 8 | 100/100 / 100/100 | 532 / 517 ms | 6 / 100 at L3 | Small signal at highest concurrency; no meaningful latency difference established. |
+| [ASR streaming](../results/ocp/asr-s/) | 100 / 8 | 100/100 / 100/100 | 520 / 524 ms | 14 / 190 across L1-L3 | Small signal; L3 TL picks shifted to 51/49, without latency improvement. |
 
-## 1. Environments and scope
+**How to read this table:** The differing-score counts span all loads except where marked L3. In the recorded cases with unequal candidate scores, the picker chose the lower-scored candidate. This verifies selection against the **reported scores**, not that those scores measured actual GPU work or that TL improved performance. L3 latency values are descriptive single-run observations, not statistically conclusive comparisons. For ASR, both modes used the same seven-second WAV input; streaming here means `stream=true` in the transcription **response**, not live microphone streaming.
 
-| Evidence set | Environment / path | What it establishes |
-| --- | --- | --- |
-| December integrated endpoint checks | OpenShift 4.22.6 / OpenShift AI 3.5.4; local port-forward to a namespace ingress; Praxis, MaaS and KServe-managed EPP | Functional checks and request-path correlation for the tested configuration. |
-| Multipart diagnostics | Local port-forward to internal post-MaaS Praxis → EPP → model | Model-facing multipart handling without the MaaS Gateway or its access controls. |
-| OCP RR/TL benchmarking | ROSA `omni-validation`; direct port-forward to model-specific Praxis/EPP routers; llm-d-router v1.1.0; KServe-managed pod plus a temporary second pod | Initial two-candidate picker and latency comparisons, **with MaaS bypassed**. |
-| Earlier ROSA endpoint validation | vLLM/vLLM-Omni 0.32.0 manifests and archived responses/media | Supplementary endpoint/model compatibility evidence; not the same integrated deployment as the December MaaS tests. |
+### Functional endpoint results - tested MaaS path versus internal diagnostic
 
-Do not combine these into a claim that one complete path, model fleet or operator version passed every test. In the 3.5.4 integrated checks, BGE reranking used vLLM; the other recorded model tests used vLLM-Omni. Version- and image-specific behaviour must be rechecked for 3.7.
+These are separate **7 December 2026 functional checks** on the OpenShift AI 3.5.4 integration. They must not be conflated with the direct Praxis RR/TL benchmarks above.
 
-## 2. Functional endpoint outcomes
-
-| Endpoint | Recorded observation | Conclusion |
-| --- | --- | --- |
-| `POST /v1/completions` | HTTP 200, nonempty completion, MaaS Gateway/EPP request-ID correlation | **Validated on the tested MaaS path**. |
-| `POST /v1/embeddings` | HTTP 200, 1,024-dimensional embedding, correlated routing | **Validated on the tested MaaS path**. |
-| `POST /v1/audio/speech` | HTTP 200, WAV output | **Validated on the tested MaaS path**; not audio-quality certification. |
-| `GET /v1/audio/voices` | HTTP 200, voice list; no-key/invalid-key checks recorded | **Validated as metadata listing**, not inference. |
-| `POST /v1/images/generations` | HTTP 200; decoded image signature recognized | **Validated as functional response**; visual quality not established. |
-| `POST /v1/rerank` | HTTP 200; two results with relevant document first | **Validated on the tested MaaS path**. |
-| `POST /v1/images/edits` | HTTP 400 at MaaS multipart pre-processing; HTTP 200 with recognized image via internal Praxis/EPP | **Blocked on tested MaaS path; internal diagnostic passed**. |
-| `POST /v1/audio/transcriptions` | HTTP 400 at MaaS multipart pre-processing; HTTP 200 with transcript via internal Praxis/EPP | **Blocked on tested MaaS path; internal diagnostic passed**. ASR-specific MaaS entitlement was not tested. |
-
-**Important boundary:** The multipart failures were observed with the installed MaaS `payload-pre-processing` service, not proved for every MaaS release. The transcription MaaS probe used a FLUX-entitled key and no ASR-specific MaaS model access was created. Retests need both a multipart-handling resolution and the correct access policy.
-
-Evidence: [Integrated endpoint findings](../deploy/docs/validation/omni-endpoint-results-2026-12.md), [sanitized request records](../deploy/endpoint-validation/results/2026-12-07.json), [endpoint validation client](../deploy/endpoint-validation/README.md).
-
-## 3. RR versus token-load: benchmark findings
-
-The five newer OCP workload comparisons used RR (`noScorersProfile`) and TL (`tokenLoadProfile`, `token-load-scorer` with in-flight producer and `queueThresholdTokens: 8192`) at L1/L2/L3 loads. The benchmark path was **direct Praxis → EPP → model**, with MaaS bypassed. All these recorded comparisons used one measured repeat per configuration, despite the matrix prescribing three.
-
-| Workload | Observed unequal-score TL decisions | Interpretation | Latency conclusion |
+| Endpoint | Model | MaaS-governed result | Internal diagnostic / limitation |
 | --- | --- | --- | --- |
-| TTS | 4 of 190 | Most decisions tied; long streaming generation was not reflected as persistent in-flight token load in these observations. | No demonstrated TL improvement. |
-| Chat completions | 19 of 190 | Mixed prompt lengths produced occasional differentiated estimates; the picker chose the lower-scored candidate in all 19. | No demonstrated TL improvement. |
-| Embeddings | 36 of 100 at L3 (36%; L1/L2 tied) | Overlapping short requests produced sustained-enough unequal estimates to shift the aggregate pick distribution from 50/50 to 48/52. | L3 p50: RR 337 ms, TL 347 ms; no benefit demonstrated. |
-| Image generation | 1 of 40 | Estimated prompt load was briefly visible; a 15–27 s image generation did not remain visibly counted by the scorer. | No demonstrated TL improvement. |
-| Image editing | 1 of 40 | Similarly, image-editing work lasting roughly 9–16 s was not persistently represented in the observed token-load scores. | No demonstrated TL improvement. |
+| `POST /v1/completions` | Qwen3-8B | **Pass**, HTTP 200; nonempty text | [Endpoint evidence](../deploy/docs/validation/omni-endpoint-results-2026-12.md) |
+| `POST /v1/embeddings` | Qwen3-Embedding-0.6B | **Pass**, HTTP 200; 1,024-dimensional vector | [Endpoint evidence](../deploy/docs/validation/omni-endpoint-results-2026-12.md) |
+| `POST /v1/audio/speech` | Qwen3-TTS | **Pass**, HTTP 200; WAV output | Functional format check, not audio-quality certification. |
+| `GET /v1/audio/voices` | Qwen3-TTS | **Pass**, HTTP 200; voice list | Metadata endpoint; missing and invalid credentials were also checked. |
+| `POST /v1/images/generations` | FLUX.2-klein-4B | **Pass**, HTTP 200; recognized image signature | Output was not retained for visual-quality review. |
+| `POST /v1/rerank` | BGE-reranker-v2-m3 | **Pass**, HTTP 200; relevant document ranked first | Used vLLM; other integrated model tests used vLLM-Omni. |
+| `POST /v1/audio/transcriptions` | Qwen3-ASR-0.6B | **Blocked**, HTTP 400 at MaaS multipart pre-processing | **Pass internally:** Praxis/EPP returned 200 with transcript. MaaS test did not use an ASR-entitled key. See [ASR findings](../deploy/docs/validation/asr-multipart-findings.md) and [ASR benchmark folders](../results/ocp/asr-b/). |
+| `POST /v1/images/edits` | FLUX.2-klein-4B | **Blocked**, HTTP 400 at MaaS multipart pre-processing | **Pass internally:** Praxis/EPP returned 200 with recognized image. See [image-edit benchmarks](../results/ocp/img-e/). |
 
-**What is supported:** Given the **reported scores**, the picker selected the lower-scored candidate in the observed unequal-score decisions. **What is not established:** that those scores faithfully measured active GPU work, that a selected backend independently served every request, or that TL improves tail latency, throughput or capacity. An exact 50/50 split may be consistent with tie-breaking; it is not evidence that the load signal is useful.
+Source: [Functional endpoint findings](../deploy/docs/validation/omni-endpoint-results-2026-12.md) and [sanitized request records](../deploy/endpoint-validation/results/2026-12-07.json). The direct ASR benchmark successes **do not** resolve the MaaS-governed multipart failure, because MaaS, its authentication, subscriptions and payload processors were not on the benchmark path.
 
-The results point to a **request-lifecycle/load-accounting investigation**: when does EPP start, update and release its in-flight estimate, and does Praxis's response-processing configuration preserve the events required for long streaming or non-streaming multimodal operations? Earlier TTS experiments with a different response-header mode observed nonzero estimates but produced an incorrect audio Content-Type and were rolled back. That hypothesis requires tracing and controlled retesting, not an assumed fix.
+## 2. Why we tested on OpenShift AI 3.5.4 rather than 3.6
 
-Evidence: [TTS](../results/ocp/tts/README.md), [chat](../results/ocp/chat-c/README.md), [embeddings](../results/ocp/emb/README.md), [image generation](../results/ocp/img-g/README.md), [image editing](../results/ocp/img-e/README.md), [EPP observations](../deploy/docs/validation/omni-epp-findings-2026-12.md).
+The original request was to validate on **OpenShift AI 3.6**. The available environment was a **multi-tenant OpenShift 4.22.6 cluster running OpenShift AI 3.5.4**, shared with other teams. We did not have the authority to upgrade its OpenShift AI installation or change cluster-wide operators independently; doing so could affect other teams' deployments and ongoing work. Rather than introduce that risk, the team proceeded with the existing 3.5.4 environment after agreement to use it for initial validation, explicitly carrying the version difference as a limitation.
+
+This let us validate model endpoints, Praxis/MaaS/KServe integration and EPP scorer behaviour using the infrastructure available, without representing those observations as a successful 3.6 installation. **The 3.6 request was not fulfilled as a version-specific validation**, and neither 3.6 nor the eventual **3.7 target** inherits the results automatically. Version-specific component support, configuration and end-to-end behaviour must be checked on the actual target deployment.
+
+See the [historical 3.6 target plan](../deploy/docs/recovery/rhoai-3.6-target.md) and [administrator handover](../deploy/docs/recovery/admin-handover.md) for the original deployment constraints and design decisions.
+
+## 3. What we demonstrated and what remains uncertain
+
+### Demonstrated on the tested paths
+
+- KServe-managed inference endpoints were reachable through the recorded 3.5.4 integrated routing configuration for the six successful MaaS-governed checks.
+- Direct internal Praxis/EPP diagnostic requests succeeded for multipart ASR and image editing even where the installed MaaS pre-processor rejected the corresponding governed requests.
+- Direct Praxis/EPP RR and TL benchmarks completed across **seven** OCP workload variants: TTS, chat completions, embeddings, image generation, image editing, ASR batch and ASR streaming.
+- EPP decision records captured candidate scoring and intended selection; the picker consistently chose the lower-scored candidate when reported token-load scores differed.
+- Preserved benchmark runs include request counts, latencies, profile records, logs and offline HTML exports. See the [results index](../results/README.md).
+
+### Important limitations
+
+- **No consistent TL performance advantage over RR was demonstrated.** The token-load signal was frequently tied or tracked short dispatch overlap rather than ongoing multimodal generation. Embeddings showed the clearest differentiation, but not faster measured latency.
+- **A picker decision is not independent serving-pod attribution.** The detailed benchmarks principally establish the EPP's intended target, not independent proof of which backend served each request.
+- **Only one measured repeat per configuration** is archived for the newer OCP comparisons. The [test matrix](test_matrix.md) requests three alternating repeats; current figures remain an initial baseline.
+- **Two-pod tests were not a fully managed two-replica deployment.** They used a KServe-managed pod paired with a temporary second pod.
+- **MaaS was bypassed in the RR/TL benchmarks.** Benchmark outcomes cannot be presented as governed, full-stack performance results.
+- **Multipart support is still blocked on the tested MaaS path.** ASR requires a retest with appropriate model-specific MaaS entitlement as well as a supported multipart handling path.
+- **An earlier TTS response-header experiment was rolled back** after an incorrect audio Content-Type; the exact relationship between response lifecycle signals and in-flight estimate release remains unconfirmed. See [EPP observations](../deploy/docs/validation/omni-epp-findings-2026-12.md).
 
 ## 4. Outstanding 3.7 readiness gaps and acceptance evidence
 
-| Priority | Gap / current status | Evidence required to close |
+These are proposed engineering priorities, **not formally agreed 3.7 EA or GA release blockers**. The team and component owners should confirm which are required for each milestone.
+
+| Priority | Gap / current state | Evidence required to close |
 | --- | --- | --- |
-| **P0** | **Target-platform compatibility - not validated.** Recorded integrated tests used 3.5.4; the repo does not contain a verified 3.7 installation. | Approved 3.7 component versions and supported image digests; installation prerequisites; clean-cluster deploy and successful test record. |
-| **P0** | **Governed request ownership and EPP selection - incomplete.** The proposed ingress/Praxis/MaaS/EPP order and handoff remain version-specific design questions. | One agreed request path with exactly one endpoint selection; trace an authorized request from ingress through governance and EPP to the actual model pod; verify the selected target cannot be forged. |
-| **P0** | **Multipart MaaS support - blocked in tested 3.5.4 path.** ASR and image edits returned pre-processing 400. | Authorized ASR and image-edit requests with correct model-specific keys succeed through the full chosen 3.7 governed path; negative entitlement checks also pass. |
-| **P0** | **Governance and security coverage - partial.** Selected key-denial checks exist, but revoked keys, wrong-model access, rate limits/quotas, request-header trust, production TLS/ingress and policy failure handling are not comprehensively demonstrated. | Reproducible positive and negative authorization matrix, quota/rate-limit tests, trusted identity propagation and end-to-end TLS evidence; denial must not reach a model. |
-| **P1** | **Durable multi-replica deployment - not validated.** Benchmark pools paired a managed pod with a temporary second pod. | Two KServe-managed healthy model replicas in an InferencePool; stable scheduling, recovery and endpoint attribution throughout repeated tests. |
-| **P1** | **Meaningful token-load accounting - partial.** Picker decisions matched observed score ordering, but multimodal generation load was largely invisible. | Correlated EPP score/request lifecycle and actual in-flight work during overlapping requests; validate start, updates, completion and failures for TTS, image, chat and embeddings. |
-| **P1** | **Repeatable benchmark comparisons - initial data only.** One measured repeat per combination, direct Praxis path and limited loads. | Three alternating matched RR/TL repeats per required matrix cell; comparable inputs/pools; p50/p99, throughput and failure-rate variation; both gateways or a documented reason each path is blocked. |
-| **P1** | **Streaming, response integrity and failure recovery - incomplete.** Particular TTS and text flows passed; experimental header handling caused incorrect Content-Type. | Verify response types, partial/final events, cancellation, timeout, backend failure and EPP failure for supported text/audio flows without header corruption or stale in-flight counts. |
-| **P2** | **Broader 3.7 scope - not established by this evaluation.** Batch/async multimodal handling, metering, BBR, multimodal in/out quality, and production-scale behaviour remain scope-dependent. | Owners decide release criteria; create bounded scenarios and archived results for each accepted feature, or explicitly defer it. |
+| **P0** | **Target-version validation.** Integrated evidence was gathered on 3.5.4, not a supported 3.6 or 3.7 reference installation. | Confirm target-version prerequisites, component/image compatibility, approved configuration and successful deployment with archived results. |
+| **P0** | **Governed routing and endpoint ownership.** The target order and handoff among ingress, Praxis, MaaS and EPP are not fully proven. | Agree one supported request path and exactly one endpoint-selection owner; correlate an end-to-end request through governance, EPP and the serving pod, including trust-boundary checks. |
+| **P0** | **MaaS multipart ASR and image editing.** The tested MaaS payload processor rejected both. | Correctly entitled multipart requests succeed through the full chosen governed path; invalid credentials and wrong-model access remain denied. |
+| **P0** | **Governance and security coverage.** Key-denial checks exist, but revoked keys, quota/rate limits, production TLS/ingress and policy failure paths have not been comprehensively shown. | Repeatable positive/negative authorization tests, trusted identity propagation, TLS and governance enforcement; denied requests must not reach models. |
+| **P1** | **Durable model replicas and attribution.** The benchmark's second serving pod was temporary. | Two KServe-managed replicas in one healthy pool, with scheduling/recovery tests and independent backend-attribution evidence. |
+| **P1** | **Meaningful token-load accounting.** Picker order matched reported scores, but long-running multimodal work was often not visible in scores. | Correlate candidate scores with actual in-flight work and start/completion/failure/cancellation signals across representative workloads, including ASR. |
+| **P1** | **Performance repeatability.** New OCP results comprise single measured repeats via direct Praxis. | Matched, alternating RR/TL repetitions with latency and throughput variation; add other requested gateway paths or document why unavailable. |
+| **P1** | **Streaming integrity and failure recovery.** Basic text/audio and ASR response streaming were observed, but lifecycle/error/header cases are incomplete. | Validate headers, response events, timeouts, cancellation and error handling without corrupting outputs or leaving stale EPP load. |
 
-Priorities here are proposed **engineering sequencing**, not an assertion of formal release blockers. Platform and feature owners should decide which items gate 3.7 EA versus GA.
+## 5. Recommended next steps
 
-## 5. Recommended sequence
+1. **Agree the supported 3.7 topology** with the Gateway, Praxis, MaaS and KServe owners, including routing selection, identity trust and access policy boundaries.
+2. **Demonstrate one complete governed request** with independent backend attribution, then extend that path to entitled ASR and image-edit multipart requests.
+3. **Investigate token-load lifecycle** under overlapping multimodal work, distinguishing prompt/duration estimates from actual active processing.
+4. **Validate two managed serving replicas** and their recovery, pool membership and EPP selection.
+5. **Repeat matched comparisons** and report variation before making performance claims for TL versus RR.
+6. **Record each 3.7 closure** against an accepted criterion with linked deployment version, configuration, commands, results and any remaining caveats.
 
-1. **Agree the supported 3.7 architecture.** Identify Gateway and policy ownership, the single EPP selection point, and the trusted routing/identity handoff. Confirm version compatibility before reusing 3.5.4 examples.
-2. **Demonstrate the smallest fully governed flow.** Trace one authorized and one denied request with correlated ingress, MaaS, Praxis, EPP and model evidence. Then extend to multipart ASR and image editing using valid subscriptions.
-3. **Fix or characterize load-accounting lifecycle.** Compare EPP estimates against real overlapping requests, active work and completion signals. Do not equate prompt tokens alone with multimodal processing cost.
-4. **Replace temporary second pods with managed replicas.** Confirm selection, readiness, failover and actual backend attribution.
-5. **Repeat the matrix under controlled conditions.** Retain matched runs and uncertainty, then publish performance conclusions only where supported.
-6. **Record target-specific closure.** For each accepted 3.7 criterion, link to deployment revision, test commands, correlated evidence, observed result and remaining limitation.
+## 6. Handover conclusion
 
-## 6. Decision / handover
+The work provides a concrete experimental baseline for functional multimodal inference, governed endpoint checks and direct Praxis/EPP scorer comparisons. It also identifies specific issues for the 3.7 reference: MaaS multipart handling, governed request handoff, durable replica management, scorer accounting and reliable performance comparison.
 
-**Current decision:** Preserve the 3.5.4 and ROSA results as a validated *experimental baseline* for the paths they exercised, but do **not** classify the integrated architecture, MaaS multipart support, multimodal load-aware performance or OpenShift AI 3.7 deployment as complete.
-
-This document is a snapshot of repository evidence through **9 December 2026**. It is not a substitute for cluster inspection or a release sign-off. Update each gap with a linked 3.7 validation record as work progresses; avoid overwriting the earlier observations with an unqualified “pass.”
+**Do not represent the evaluation as completion of the requested 3.6 installation, a validated 3.7 reference deployment, or a production-ready governed topology.** Keep the successful 3.5.4 and ROSA evidence as version- and path-specific results, and update readiness statuses only when target-version tests provide new proof.
 
 ### Related documentation
 
@@ -96,6 +104,6 @@ This document is a snapshot of repository evidence through **9 December 2026**. 
 - [Evaluation plan](evaluation_plan.md)
 - [Test matrix](test_matrix.md)
 - [Results index](../results/README.md)
-- [3.5.4 serving references and operational safeguards](../deploy/manifests/maas/omni-3.5-reference/README.md)
-- [Historical 3.6 target architecture and open integration questions](../deploy/docs/recovery/rhoai-3.6-target.md)
-- [Prior ROSA model and endpoint validation](../rosa-omni-validation/README.md)
+- [3.5.4 serving references](../deploy/manifests/maas/omni-3.5-reference/README.md)
+- [Historical 3.6 target design and constraints](../deploy/docs/recovery/rhoai-3.6-target.md)
+- [Prior ROSA endpoint validation](../rosa-omni-validation/README.md)
