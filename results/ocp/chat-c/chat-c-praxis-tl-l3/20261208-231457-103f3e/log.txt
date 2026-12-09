@@ -40,4 +40,4 @@ Notes
   --tokenizer, else unavailable). The max_tokens cap is sent with every request
   and recorded with the run.
 
-Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261208-231457-103f3e/profiles/01-tokenLoadProfile.json
+Saved detailed JSON: voli-scorer-evaluation/dashboard/data/runs/20261208-231457-103f3e/profiles/01-tokenLoadProfile.json

@@ -34,4 +34,4 @@ Notes
   Embeddings are non-streaming; latency covers the complete response.
   P99 with fewer than 100 valid requests is a rough tail indicator.
 
-Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-112101-78b6ea/profiles/01-tokenLoadProfile.json
+Saved detailed JSON: voli-scorer-evaluation/dashboard/data/runs/20261209-112101-78b6ea/profiles/01-tokenLoadProfile.json

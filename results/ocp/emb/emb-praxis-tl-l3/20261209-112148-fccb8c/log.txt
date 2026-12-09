@@ -33,4 +33,4 @@ Notes
 -----
   Embeddings are non-streaming; latency covers the complete response.
 
-Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-112148-fccb8c/profiles/01-tokenLoadProfile.json
+Saved detailed JSON: voli-scorer-evaluation/dashboard/data/runs/20261209-112148-fccb8c/profiles/01-tokenLoadProfile.json

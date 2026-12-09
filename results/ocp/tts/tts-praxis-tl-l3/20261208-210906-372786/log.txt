@@ -37,4 +37,4 @@ Notes
   TTFA and audio chunk gaps are client-observed from streamed SSE events.
   Audio chunk gaps are a streaming proxy, not token-level ITL.
 
-Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261208-210906-372786/profiles/01-tokenLoadProfile.json
+Saved detailed JSON: voli-scorer-evaluation/dashboard/data/runs/20261208-210906-372786/profiles/01-tokenLoadProfile.json

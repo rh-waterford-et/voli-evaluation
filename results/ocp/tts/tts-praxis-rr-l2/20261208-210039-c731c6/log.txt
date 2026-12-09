@@ -38,4 +38,4 @@ Notes
   Audio chunk gaps are a streaming proxy, not token-level ITL.
   P99 with fewer than 100 valid requests is a rough tail indicator.
 
-Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261208-210039-c731c6/profiles/01-noScorersProfile.json
+Saved detailed JSON: voli-scorer-evaluation/dashboard/data/runs/20261208-210039-c731c6/profiles/01-noScorersProfile.json

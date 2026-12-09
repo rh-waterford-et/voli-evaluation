@@ -37,4 +37,4 @@ Notes
   it does not prove the image is complete or decodable.
   P99 with fewer than 100 valid requests is a rough tail indicator.
 
-Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-003820-4e13c8/profiles/01-tokenLoadProfile.json
+Saved detailed JSON: voli-scorer-evaluation/dashboard/data/runs/20261209-003820-4e13c8/profiles/01-tokenLoadProfile.json
