@@ -1,0 +1,773 @@
+{
+  "run_id": "00c4e7f3207442c9851d6ff966a20986",
+  "profile": "tokenLoadProfile",
+  "scorer": "token-load-scorer (weight 1)",
+  "iterations": 8,
+  "concurrency": 1,
+  "duration_seconds": 71.58810462600377,
+  "valid_responses": 8,
+  "failed_responses": 0,
+  "missing_output_responses": 0,
+  "routing": {
+    "unknown": 8
+  },
+  "metrics": {
+    "ttft_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "ttfo_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "ttfa_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "tpot_estimate_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "text_gap_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "audio_gap_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "e2e_ms": {
+      "n": 8,
+      "mean": 8948.018656872591,
+      "p50": 8926.041566002823,
+      "p99": 9108.996045143285
+    }
+  },
+  "results": [
+    {
+      "iteration": 1,
+      "request_id_sent": "f4140b92-2487-4cb1-bbc0-ffd3c533b010",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/00c4e7f3207442c9851d6ff966a20986/1",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": null,
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 8856.13108499092,
+      "response_pod_header": null,
+      "image_content": "b64-validated",
+      "image_format": "png",
+      "image_bytes": 787271,
+      "image_dimensions": [
+        512,
+        512
+      ],
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "flux2-klein-kserve-kserve-router-scheduler-d9c78b484-69rvm",
+            "request_id": "f4140b92-2487-4cb1-bbc0-ffd3c533b010",
+            "timestamp": "2026-12-09T12:20:10.735369598Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.968017578125,
+                    "weight": 1.0,
+                    "weighted": 0.968017578125
+                  }
+                },
+                "weighted_total": 0.968017578125,
+                "selected": true,
+                "pod": "flux2-klein-kserve-kserve-855f64497d-p8tz7",
+                "endpoint_id": "omni-validation/flux2-klein-kserve-kserve-855f64497d-p8tz7-rank-0",
+                "computed_total": 0.968017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.968017578125,
+                    "weight": 1.0,
+                    "weighted": 0.968017578125
+                  }
+                },
+                "weighted_total": 0.968017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-flux-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0.968017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 2,
+      "request_id_sent": "5b4c1826-81fd-408d-abc4-1d7e7d3955ad",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/00c4e7f3207442c9851d6ff966a20986/2",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": null,
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 8913.92551199533,
+      "response_pod_header": null,
+      "image_content": "b64-validated",
+      "image_format": "png",
+      "image_bytes": 787271,
+      "image_dimensions": [
+        512,
+        512
+      ],
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "flux2-klein-kserve-kserve-router-scheduler-d9c78b484-69rvm",
+            "request_id": "5b4c1826-81fd-408d-abc4-1d7e7d3955ad",
+            "timestamp": "2026-12-09T12:20:19.680279862Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.96728515625,
+                    "weight": 1.0,
+                    "weighted": 0.96728515625
+                  }
+                },
+                "weighted_total": 0.96728515625,
+                "selected": false,
+                "endpoint_id": "omni-validation/flux2-klein-kserve-kserve-855f64497d-p8tz7-rank-0",
+                "pod": null,
+                "computed_total": 0.96728515625
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.96728515625,
+                    "weight": 1.0,
+                    "weighted": 0.96728515625
+                  }
+                },
+                "weighted_total": 0.96728515625,
+                "selected": true,
+                "pod": "voli-flux-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-flux-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0.96728515625
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 3,
+      "request_id_sent": "43e76a22-e4f8-4475-83cc-d4733305f808",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/00c4e7f3207442c9851d6ff966a20986/3",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": null,
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 8973.44970300037,
+      "response_pod_header": null,
+      "image_content": "b64-validated",
+      "image_format": "png",
+      "image_bytes": 787271,
+      "image_dimensions": [
+        512,
+        512
+      ],
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "flux2-klein-kserve-kserve-router-scheduler-d9c78b484-69rvm",
+            "request_id": "43e76a22-e4f8-4475-83cc-d4733305f808",
+            "timestamp": "2026-12-09T12:20:28.595534179Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.96630859375,
+                    "weight": 1.0,
+                    "weighted": 0.96630859375
+                  }
+                },
+                "weighted_total": 0.96630859375,
+                "selected": true,
+                "pod": "flux2-klein-kserve-kserve-855f64497d-p8tz7",
+                "endpoint_id": "omni-validation/flux2-klein-kserve-kserve-855f64497d-p8tz7-rank-0",
+                "computed_total": 0.96630859375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.96630859375,
+                    "weight": 1.0,
+                    "weighted": 0.96630859375
+                  }
+                },
+                "weighted_total": 0.96630859375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-flux-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0.96630859375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 4,
+      "request_id_sent": "fe893350-735c-46b7-8ddd-2b860809048b",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/00c4e7f3207442c9851d6ff966a20986/4",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": null,
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 8922.580853002728,
+      "response_pod_header": null,
+      "image_content": "b64-validated",
+      "image_format": "png",
+      "image_bytes": 787271,
+      "image_dimensions": [
+        512,
+        512
+      ],
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "flux2-klein-kserve-kserve-router-scheduler-d9c78b484-69rvm",
+            "request_id": "fe893350-735c-46b7-8ddd-2b860809048b",
+            "timestamp": "2026-12-09T12:20:37.564880968Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.96240234375,
+                    "weight": 1.0,
+                    "weighted": 0.96240234375
+                  }
+                },
+                "weighted_total": 0.96240234375,
+                "selected": false,
+                "endpoint_id": "omni-validation/flux2-klein-kserve-kserve-855f64497d-p8tz7-rank-0",
+                "pod": null,
+                "computed_total": 0.96240234375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.96240234375,
+                    "weight": 1.0,
+                    "weighted": 0.96240234375
+                  }
+                },
+                "weighted_total": 0.96240234375,
+                "selected": true,
+                "pod": "voli-flux-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-flux-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0.96240234375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 5,
+      "request_id_sent": "f9653b24-0a69-4974-b7bd-59f4e372b473",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/00c4e7f3207442c9851d6ff966a20986/5",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": null,
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 9119.198457992752,
+      "response_pod_header": null,
+      "image_content": "b64-validated",
+      "image_format": "png",
+      "image_bytes": 787271,
+      "image_dimensions": [
+        512,
+        512
+      ],
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "flux2-klein-kserve-kserve-router-scheduler-d9c78b484-69rvm",
+            "request_id": "f9653b24-0a69-4974-b7bd-59f4e372b473",
+            "timestamp": "2026-12-09T12:20:46.483383395Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9560546875,
+                    "weight": 1.0,
+                    "weighted": 0.9560546875
+                  }
+                },
+                "weighted_total": 0.9560546875,
+                "selected": true,
+                "pod": "flux2-klein-kserve-kserve-855f64497d-p8tz7",
+                "endpoint_id": "omni-validation/flux2-klein-kserve-kserve-855f64497d-p8tz7-rank-0",
+                "computed_total": 0.9560546875
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9560546875,
+                    "weight": 1.0,
+                    "weighted": 0.9560546875
+                  }
+                },
+                "weighted_total": 0.9560546875,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-flux-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0.9560546875
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 6,
+      "request_id_sent": "3da856b8-c592-4506-94c3-f63820d75647",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/00c4e7f3207442c9851d6ff966a20986/6",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": null,
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 8923.381194006652,
+      "response_pod_header": null,
+      "image_content": "b64-validated",
+      "image_format": "png",
+      "image_bytes": 787271,
+      "image_dimensions": [
+        512,
+        512
+      ],
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "flux2-klein-kserve-kserve-router-scheduler-d9c78b484-69rvm",
+            "request_id": "3da856b8-c592-4506-94c3-f63820d75647",
+            "timestamp": "2026-12-09T12:20:55.626478517Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.968017578125,
+                    "weight": 1.0,
+                    "weighted": 0.968017578125
+                  }
+                },
+                "weighted_total": 0.968017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/flux2-klein-kserve-kserve-855f64497d-p8tz7-rank-0",
+                "pod": null,
+                "computed_total": 0.968017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.968017578125,
+                    "weight": 1.0,
+                    "weighted": 0.968017578125
+                  }
+                },
+                "weighted_total": 0.968017578125,
+                "selected": true,
+                "pod": "voli-flux-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-flux-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0.968017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 7,
+      "request_id_sent": "297a788d-e95c-4387-a5a4-a6753e01b08a",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/00c4e7f3207442c9851d6ff966a20986/7",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": null,
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 8928.701937998994,
+      "response_pod_header": null,
+      "image_content": "b64-validated",
+      "image_format": "png",
+      "image_bytes": 787271,
+      "image_dimensions": [
+        512,
+        512
+      ],
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "flux2-klein-kserve-kserve-router-scheduler-d9c78b484-69rvm",
+            "request_id": "297a788d-e95c-4387-a5a4-a6753e01b08a",
+            "timestamp": "2026-12-09T12:21:04.529922146Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.96728515625,
+                    "weight": 1.0,
+                    "weighted": 0.96728515625
+                  }
+                },
+                "weighted_total": 0.96728515625,
+                "selected": true,
+                "pod": "flux2-klein-kserve-kserve-855f64497d-p8tz7",
+                "endpoint_id": "omni-validation/flux2-klein-kserve-kserve-855f64497d-p8tz7-rank-0",
+                "computed_total": 0.96728515625
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.96728515625,
+                    "weight": 1.0,
+                    "weighted": 0.96728515625
+                  }
+                },
+                "weighted_total": 0.96728515625,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-flux-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0.96728515625
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 8,
+      "request_id_sent": "96e62d88-da18-4875-adae-7807725bd89e",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/00c4e7f3207442c9851d6ff966a20986/8",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": null,
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 8946.780511992984,
+      "response_pod_header": null,
+      "image_content": "b64-validated",
+      "image_format": "png",
+      "image_bytes": 787271,
+      "image_dimensions": [
+        512,
+        512
+      ],
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "flux2-klein-kserve-kserve-router-scheduler-d9c78b484-69rvm",
+            "request_id": "96e62d88-da18-4875-adae-7807725bd89e",
+            "timestamp": "2026-12-09T12:21:13.462516785Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.96630859375,
+                    "weight": 1.0,
+                    "weighted": 0.96630859375
+                  }
+                },
+                "weighted_total": 0.96630859375,
+                "selected": false,
+                "endpoint_id": "omni-validation/flux2-klein-kserve-kserve-855f64497d-p8tz7-rank-0",
+                "pod": null,
+                "computed_total": 0.96630859375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.96630859375,
+                    "weight": 1.0,
+                    "weighted": 0.96630859375
+                  }
+                },
+                "weighted_total": 0.96630859375,
+                "selected": true,
+                "pod": "voli-flux-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-flux-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0.96630859375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    }
+  ],
+  "validated_responses": 8,
+  "unverified_responses": 0,
+  "epp_scores": {
+    "profile": "tokenLoadProfile",
+    "config": {
+      "configmap": "flux2-klein-epp-config",
+      "key": "config.yaml",
+      "resource_version": "651456883",
+      "profile": "tokenLoadProfile",
+      "scorers": {
+        "token-load-scorer": {
+          "type": "token-load-scorer",
+          "weight": 1.0
+        }
+      }
+    },
+    "coverage": {
+      "matched": 8,
+      "partial": 0,
+      "missing": 0,
+      "ambiguous": 0
+    },
+    "uncorrelated_records": 0,
+    "warnings": []
+  },
+  "model": "flux2-klein-4b",
+  "endpoint": "http://localhost:8080/v1/images/edits",
+  "modalities": [
+    "image"
+  ],
+  "prompts": [
+    "Remove the background.",
+    "Place a soft blue gradient behind the figure.",
+    "Fill the silhouette with a starry night sky pattern and keep the outline crisp.",
+    "Turn this into a minimalist poster: fill the figure with a warm sunset gradient from deep orange to soft pink, add a thin circle behind the head like a rising sun, and keep the background a clean off-white.",
+    "Transform this silhouette into an elegant editorial illustration by filling the figure with a detailed city skyline at dusk, with small warm windows glowing against deep blue buildings, and place a large pale moon high behind the head, while the background becomes a smooth twilight gradient from dusty lavender at the top to gentle cream at the bottom, keeping the silhouette's outline perfectly sharp throughout."
+  ],
+  "profile_header": "x-llm-d-epp-profile",
+  "image_size": null,
+  "edit_image": {
+    "name": "basic-silhouette-flat.png",
+    "bytes": 9600,
+    "sha256": "aa13a6e522c39e6bc4f196735b699da9926508d51ab64c1a0aba006b8632ede9",
+    "format": "png",
+    "dimensions": [
+      512,
+      512
+    ]
+  }
+}

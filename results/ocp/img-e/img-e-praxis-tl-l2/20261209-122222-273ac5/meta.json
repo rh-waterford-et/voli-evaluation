@@ -1,0 +1,118 @@
+{
+  "id": "20261209-122222-273ac5",
+  "name": "Img-E-Praxis-TL-L2",
+  "created_at": "2026-12-09T12:22:22Z",
+  "status": "completed",
+  "source": "dashboard",
+  "params": {
+    "endpoint": "/v1/images/edits",
+    "model": "flux2-klein-4b",
+    "url": "http://localhost:8080",
+    "profiles": [
+      "tokenLoadProfile"
+    ],
+    "profile_header": "x-llm-d-epp-profile",
+    "runs": [
+      {
+        "iterations": 12,
+        "concurrency": 2
+      }
+    ],
+    "prompt": null,
+    "prompts_text": "Remove the background.\nPlace a soft blue gradient behind the figure.\nFill the silhouette with a starry night sky pattern and keep the outline crisp.\nTurn this into a minimalist poster: fill the figure with a warm sunset gradient from deep orange to soft pink, add a thin circle behind the head like a rising sun, and keep the background a clean off-white.\nTransform this silhouette into an elegant editorial illustration by filling the figure with a detailed city skyline at dusk, with small warm windows glowing against deep blue buildings, and place a large pale moon high behind the head, while the background becomes a smooth twilight gradient from dusty lavender at the top to gentle cream at the bottom, keeping the silhouette's outline perfectly sharp throughout.",
+    "documents_text": null,
+    "workload": null,
+    "modalities": "text,audio",
+    "voice": null,
+    "audio_format": null,
+    "image_size": null,
+    "language": null,
+    "transcription_stream": false,
+    "speech_stream": true,
+    "max_tokens": null,
+    "input_file": "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-122222-273ac5/input/basic-silhouette-flat.png",
+    "input_info": {
+      "name": "basic-silhouette-flat.png",
+      "bytes": 9600,
+      "sha256": "aa13a6e522c39e6bc4f196735b699da9926508d51ab64c1a0aba006b8632ede9"
+    },
+    "tokenizer": null,
+    "api_key": null,
+    "session_length": 0,
+    "session_header": "x-session-token",
+    "epp_scores": true,
+    "no_backend_lookup": false,
+    "no_usage": false,
+    "namespace": "omni-validation",
+    "gateway_name": "inference-gateway",
+    "gateway_container": "istio-proxy",
+    "epp_deployment": "flux2-klein-kserve-kserve-router-scheduler",
+    "epp_container": "main",
+    "epp_configmap": null,
+    "epp_config_key": null,
+    "gateway_wait": 10.0,
+    "epp_wait": 5.0,
+    "timeout": 600.0
+  },
+  "profiles": [
+    {
+      "name": "tokenLoadProfile",
+      "status": "completed",
+      "argv": [
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/.venv/bin/python",
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/scripts/stream_metrics.py",
+        "--url",
+        "http://localhost:8080",
+        "--endpoint",
+        "/v1/images/edits",
+        "--model",
+        "flux2-klein-4b",
+        "--namespace",
+        "omni-validation",
+        "--gateway-name",
+        "inference-gateway",
+        "--gateway-container",
+        "istio-proxy",
+        "--epp-deployment",
+        "flux2-klein-kserve-kserve-router-scheduler",
+        "--epp-container",
+        "main",
+        "--gateway-wait",
+        "10.0",
+        "--epp-wait",
+        "5.0",
+        "--timeout",
+        "600.0",
+        "--output-json",
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-122222-273ac5/profiles/01-tokenLoadProfile.json",
+        "--profile-header",
+        "x-llm-d-epp-profile",
+        "--prompts-file",
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-122222-273ac5/prompts.txt",
+        "--run",
+        "12x2",
+        "--image",
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-122222-273ac5/input/basic-silhouette-flat.png",
+        "--epp-scores",
+        "--profile",
+        "tokenLoadProfile"
+      ],
+      "returncode": 0,
+      "result_file": "profiles/01-tokenLoadProfile.json",
+      "error": null
+    }
+  ],
+  "series": "Img-E/Praxis (model-arch cluster, L40s)",
+  "finished_at": "2026-12-09T12:23:17Z",
+  "summary": {
+    "profiles": [
+      "tokenLoadProfile"
+    ],
+    "run_count": 1,
+    "requests": 12,
+    "valid": 12,
+    "failed": 0,
+    "unverified": 0,
+    "empty_transcripts": 0
+  }
+}

@@ -1,0 +1,45 @@
+  noScorersProfile (no scorers): 20 requests, concurrency 4...
+
+Image edit results
+==================
+  Model:        flux2-klein-4b
+  Endpoint:     http://localhost:8080/v1/images/edits
+  EPP profile:  noScorersProfile
+  Scorer:       no scorers
+  Output:       image
+  Input image:  basic-silhouette-flat.png (png, 9600 bytes, 512x512 px, sha256 aa13a6e522c3…)
+  Requests:     20 total, up to 4 concurrent
+  Responses:    20 content-verified, 0 unverified, 0 failed, 0 missing requested output
+  Duration:     80.14 s  (0.25 requests/s)
+
+Latency (content-verified responses)
+------------------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  End-to-end                            20   15218.08   15791.81   16853.07  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                         20 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 20 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: no scorers (flux2-klein-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  Image edits are non-streaming; end-to-end latency covers the HTTP request
+  (including the multipart upload) and response validation, but not local
+  multipart construction.
+  Content verification checks the PNG signature and parses the IHDR header;
+  it does not prove an image is complete or decodable. The input image is
+  checked the same way (header check only).
+  All edit requests reuse the same input image; server-side caching of that
+  input may warm up across requests.
+  P99 with fewer than 100 valid requests is a rough tail indicator.
+
+Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-121625-068173/profiles/01-noScorersProfile.json
