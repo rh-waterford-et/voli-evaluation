@@ -1,0 +1,40 @@
+  noScorersProfile (no scorers): 12 requests, concurrency 2...
+
+Image generation results
+========================
+  Model:        flux2-klein-4b
+  Endpoint:     http://localhost:8080/v1/images/generations
+  EPP profile:  noScorersProfile
+  Scorer:       no scorers
+  Output:       image
+  Requests:     12 total, up to 2 concurrent
+  Responses:    12 content-verified, 0 unverified, 0 failed, 0 missing requested output
+  Duration:     89.88 s  (0.13 requests/s)
+
+Latency (content-verified responses)
+------------------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  End-to-end                            12   14930.67   14978.65   15118.39  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                         12 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 12 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: no scorers (flux2-klein-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  Image generation is non-streaming; end-to-end latency covers the complete
+  response including base64 decoding and the signature/header check.
+  Content verification checks the PNG signature and parses the IHDR header;
+  it does not prove the image is complete or decodable.
+  P99 with fewer than 100 valid requests is a rough tail indicator.
+
+Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-002149-247278/profiles/01-noScorersProfile.json
