@@ -7,6 +7,53 @@ support. This includes RR baseline routing, Load Aware EPP, GW Praxis,
 and Istio passthrough with Auth and BBR, with metering as a stretch
 goal.
 
+## Serving stack and validation
+
+These diagrams describe the **tested OpenShift AI 3.5.4 setup**, not a
+completed 3.7 reference deployment. The governed endpoint tests used a local
+port-forward to the namespace ingress and a preview header to select the
+Praxis-to-EPP path. The examples below contain no cluster addresses or keys.
+
+### Component overview
+
+The request flows through the centre; dotted lines show selection and
+management relationships. The response returns along the request path.
+
+![Overview of the client request path, endpoint selection and KServe control plane](deploy/docs/images/architecture-overview.png)
+
+### A request from start to finish
+
+![Sequence of a successful MaaS-governed inference request](deploy/docs/images/seq-diagram.png)
+
+The diagram shows the successful path: if MaaS denies access, it rejects the
+request instead of forwarding it. The EPP selects a pod; it does not run
+inference or carry the model response. Praxis forwards the request to the
+selected pod.
+
+### What KServe manages
+
+![KServe control plane and the serving resources it reconciles](deploy/docs/images/KServe-overview.png)
+
+KServe is a control-plane component, not a hop in each inference request. The
+`LLMInferenceService` declares the serving configuration; KServe reconciles
+the corresponding resources. The EPP ConfigMap is managed separately and is
+referenced by the scheduler template.
+
+### Evidence and limitations
+
+Six endpoint checks passed through the MaaS-governed path. Audio transcription
+and image editing passed through an **internal Praxis/EPP bypass**, while their
+multipart requests were rejected by the tested MaaS preprocessing path. The
+checks do not establish production ingress, multi-replica load balancing, or
+that the same setup works on OpenShift AI 3.6 or 3.7.
+
+- [Endpoint results and limitations](deploy/docs/validation/omni-endpoint-results-2026-12.md)
+- [Sanitized test records](deploy/endpoint-validation/results/2026-12-07.json)
+- [Endpoint validation kit](deploy/endpoint-validation/README.md)
+- [EPP and routing findings](deploy/docs/validation/omni-epp-findings-2026-12.md)
+- [3.5.4 deployment and EPP references](deploy/manifests/maas/omni-3.5-reference/README.md)
+- [OpenShift AI 3.6 target plan](deploy/docs/recovery/rhoai-3.6-target.md)
+
 ## Evaluation documents
 
 - [Test matrix](docs/test_matrix.md): workloads, gateways, profiles, loads and run naming.
