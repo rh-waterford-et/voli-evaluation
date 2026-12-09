@@ -56,6 +56,8 @@ that the same setup works on OpenShift AI 3.6 or 3.7.
 
 ## Evaluation documents
 
+- [Evaluation outcomes and 3.7 readiness gaps](docs/evaluation_outcomes.md): validated results, limitations and remaining evidence.
+
 - [Test matrix](docs/test_matrix.md): workloads, gateways, profiles, loads and run naming.
 - [Evaluation plan](docs/evaluation_plan.md): preparation, execution, routing evidence and result interpretation.
 - [Deployment references](deploy/README.md): sanitized KServe, MaaS and Praxis
