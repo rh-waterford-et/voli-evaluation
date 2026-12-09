@@ -1,0 +1,117 @@
+{
+  "id": "20261209-150948-525f0c",
+  "name": "Asr-S-Praxis-RR-L1",
+  "created_at": "2026-12-09T15:09:48Z",
+  "status": "completed",
+  "source": "dashboard",
+  "params": {
+    "endpoint": "/v1/audio/transcriptions",
+    "model": "qwen3-asr-0.6b",
+    "url": "http://localhost:8080",
+    "profiles": [
+      "noScorersProfile"
+    ],
+    "profile_header": "x-llm-d-epp-profile",
+    "runs": [
+      {
+        "iterations": 30,
+        "concurrency": 1
+      }
+    ],
+    "prompt": null,
+    "prompts_text": null,
+    "documents_text": null,
+    "workload": null,
+    "modalities": "text,audio",
+    "voice": null,
+    "audio_format": null,
+    "image_size": null,
+    "language": null,
+    "transcription_stream": true,
+    "speech_stream": true,
+    "max_tokens": null,
+    "input_file": "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-150948-525f0c/input/tts-response.wav",
+    "input_info": {
+      "name": "tts-response.wav",
+      "bytes": 352214,
+      "sha256": "96932dfbedf1a883a0b0c2c896d03edfcbd00a21d8033bde528f616bbf4be69d"
+    },
+    "tokenizer": null,
+    "api_key": null,
+    "session_length": 0,
+    "session_header": "x-session-token",
+    "epp_scores": true,
+    "no_backend_lookup": false,
+    "no_usage": false,
+    "namespace": "omni-validation",
+    "gateway_name": "inference-gateway",
+    "gateway_container": "istio-proxy",
+    "epp_deployment": "qwen3-asr-kserve-kserve-router-scheduler",
+    "epp_container": "main",
+    "epp_configmap": null,
+    "epp_config_key": null,
+    "gateway_wait": 10.0,
+    "epp_wait": 5.0,
+    "timeout": 600.0
+  },
+  "profiles": [
+    {
+      "name": "noScorersProfile",
+      "status": "completed",
+      "argv": [
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/.venv/bin/python",
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/scripts/stream_metrics.py",
+        "--url",
+        "http://localhost:8080",
+        "--endpoint",
+        "/v1/audio/transcriptions",
+        "--model",
+        "qwen3-asr-0.6b",
+        "--namespace",
+        "omni-validation",
+        "--gateway-name",
+        "inference-gateway",
+        "--gateway-container",
+        "istio-proxy",
+        "--epp-deployment",
+        "qwen3-asr-kserve-kserve-router-scheduler",
+        "--epp-container",
+        "main",
+        "--gateway-wait",
+        "10.0",
+        "--epp-wait",
+        "5.0",
+        "--timeout",
+        "600.0",
+        "--output-json",
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-150948-525f0c/profiles/01-noScorersProfile.json",
+        "--profile-header",
+        "x-llm-d-epp-profile",
+        "--run",
+        "30x1",
+        "--audio",
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-150948-525f0c/input/tts-response.wav",
+        "--transcription-stream",
+        "--epp-scores",
+        "--profile",
+        "noScorersProfile"
+      ],
+      "returncode": 0,
+      "result_file": "profiles/01-noScorersProfile.json",
+      "error": null
+    }
+  ],
+  "series": "Asr-S/Praxis (model-arch cluster, L40s)",
+  "finished_at": "2026-12-09T15:10:04Z",
+  "summary": {
+    "profiles": [
+      "noScorersProfile"
+    ],
+    "run_count": 1,
+    "requests": 30,
+    "valid": 30,
+    "failed": 0,
+    "unverified": 0,
+    "empty_transcripts": 0
+  }
+}
