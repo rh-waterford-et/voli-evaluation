@@ -1,0 +1,44 @@
+  tokenLoadProfile (token-load-scorer (weight 1)): 30 requests, concurrency 1...
+
+Text completion results
+=======================
+  Model:        qwen3-chat-8b
+  Endpoint:     http://localhost:8080/v1/completions
+  EPP profile:  tokenLoadProfile
+  Scorer:       token-load-scorer (weight 1)
+  Output:       text
+  Requests:     30 total, up to 1 concurrent
+  Responses:    30 valid, 0 failed, 0 missing requested output
+  Duration:     54.85 s  (0.55 requests/s)
+
+Latency (valid responses)
+-------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  TTFT (first text)                     30     459.46     453.89     677.81  ms
+  Text TPOT estimate                    30      21.72      21.71      21.94  ms/token
+  Text chunk gap (ITL proxy)          1890      21.72      21.71      29.83  ms
+  End-to-end                            30    1828.22    1822.81    2042.70  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                         30 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 30 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: token-load-scorer=1 (qwen3-chat-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  Text completions are streaming; TTFT and text chunk gaps are client-observed.
+  Text chunk gaps approximate ITL; TPOT is an estimate because streamed chunks
+  may contain multiple tokens (server usage when present, else the optional
+  --tokenizer, else unavailable). The max_tokens cap is sent with every request
+  and recorded with the run.
+  P99 with fewer than 100 valid requests is a rough tail indicator.
+
+Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261208-231007-7662f3/profiles/01-tokenLoadProfile.json

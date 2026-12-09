@@ -1,0 +1,40 @@
+  tokenLoadProfile (token-load-scorer (weight 1)): 8 requests, concurrency 1...
+
+Image generation results
+========================
+  Model:        flux2-klein-4b
+  Endpoint:     http://localhost:8080/v1/images/generations
+  EPP profile:  tokenLoadProfile
+  Scorer:       token-load-scorer (weight 1)
+  Output:       image
+  Requests:     8 total, up to 1 concurrent
+  Responses:    8 content-verified, 0 unverified, 0 failed, 0 missing requested output
+  Duration:     114.29 s  (0.07 requests/s)
+
+Latency (content-verified responses)
+------------------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  End-to-end                             8   14284.75   14329.03   14521.85  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                          8 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 8 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: token-load-scorer=1 (flux2-klein-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  Image generation is non-streaming; end-to-end latency covers the complete
+  response including base64 decoding and the signature/header check.
+  Content verification checks the PNG signature and parses the IHDR header;
+  it does not prove the image is complete or decodable.
+  P99 with fewer than 100 valid requests is a rough tail indicator.
+
+Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-003042-42be21/profiles/01-tokenLoadProfile.json

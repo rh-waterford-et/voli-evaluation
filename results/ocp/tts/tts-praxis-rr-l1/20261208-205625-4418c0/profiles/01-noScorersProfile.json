@@ -1,0 +1,2400 @@
+{
+  "run_id": "24669f3e04bd4915a277d3501dbd5239",
+  "profile": "noScorersProfile",
+  "scorer": "no scorers",
+  "iterations": 30,
+  "concurrency": 1,
+  "duration_seconds": 34.020346157994936,
+  "valid_responses": 30,
+  "failed_responses": 0,
+  "missing_output_responses": 0,
+  "routing": {
+    "unknown": 30
+  },
+  "metrics": {
+    "ttft_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "ttfo_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "ttfa_ms": {
+      "n": 30,
+      "mean": 436.27619419979357,
+      "p50": 446.80028650327586,
+      "p99": 476.9206911379297
+    },
+    "tpot_estimate_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "text_gap_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "audio_gap_ms": {
+      "n": 90,
+      "mean": 232.30125014476167,
+      "p50": 274.33857550204266,
+      "p99": 333.38751599745575
+    },
+    "e2e_ms": {
+      "n": 30,
+      "mean": 1133.805184999801,
+      "p50": 1094.8779845020908,
+      "p99": 1760.8885020109306
+    }
+  },
+  "results": [
+    {
+      "iteration": 1,
+      "request_id_sent": "cdffaac4-ffab-4558-91c0-429157c5d9bd",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/1",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 61,
+        "total_tokens": 70,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1057.8578310014564,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 364.74110100243706,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        588.9222690020688,
+        15.67776999581838,
+        88.24909800023306
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 61,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "cdffaac4-ffab-4558-91c0-429157c5d9bd",
+            "timestamp": "2026-12-08T20:56:28.178051631Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 2,
+      "request_id_sent": "a99dbaa4-e558-4de2-a53f-f1d4a88480c0",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/2",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 67,
+        "total_tokens": 76,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1196.4338319958188,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 463.84743199450895,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        290.9241140005179,
+        279.8906930038356,
+        161.55748099845368
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 67,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "a99dbaa4-e558-4de2-a53f-f1d4a88480c0",
+            "timestamp": "2026-12-08T20:56:29.331575838Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 3,
+      "request_id_sent": "47b16bc7-9866-46b4-bd8a-8160246536ca",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/3",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 77,
+        "total_tokens": 86,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1286.439107003389,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 444.297963003919,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        292.71948499808786,
+        270.30154199746903,
+        278.3359150053002
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 77,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "47b16bc7-9866-46b4-bd8a-8160246536ca",
+            "timestamp": "2026-12-08T20:56:30.526668626Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 4,
+      "request_id_sent": "4a963d7c-23eb-4db6-a6eb-91e51a1d1ee7",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/4",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 59,
+        "total_tokens": 68,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1100.8921739994548,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 447.1566709980834,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        291.75505400053225,
+        270.54985799622955,
+        91.10575199883897
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 59,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "4a963d7c-23eb-4db6-a6eb-91e51a1d1ee7",
+            "timestamp": "2026-12-08T20:56:31.815016193Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 5,
+      "request_id_sent": "12bed407-fa55-4cfc-97ed-78b93a2c48c9",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/5",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 46,
+        "total_tokens": 55,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 958.5850589937763,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 443.53058399428846,
+      "text_chunks": 0,
+      "audio_chunks": 3,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        296.1764830033644,
+        218.57365100004245
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 46,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "12bed407-fa55-4cfc-97ed-78b93a2c48c9",
+            "timestamp": "2026-12-08T20:56:32.91714717Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 6,
+      "request_id_sent": "584731f9-3e57-466d-b026-7adab75e27c2",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/6",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 58,
+        "total_tokens": 67,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1078.6560529959388,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 447.2150289948331,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        286.4561780006625,
+        274.96149000216974,
+        69.615350003005
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 58,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "584731f9-3e57-466d-b026-7adab75e27c2",
+            "timestamp": "2026-12-08T20:56:33.873308475Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 7,
+      "request_id_sent": "f2c893d6-f4fe-4e73-abb0-36c63658d6fb",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/7",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 55,
+        "total_tokens": 64,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1056.1349769996013,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 446.9039559990051,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        292.5617190048797,
+        277.9587759941933,
+        30.00205900025321
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 55,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "f2c893d6-f4fe-4e73-abb0-36c63658d6fb",
+            "timestamp": "2026-12-08T20:56:34.953629961Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 8,
+      "request_id_sent": "f3561202-ea2f-4dbe-a942-f7dbbc00f7a0",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/8",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 55,
+        "total_tokens": 64,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1052.9534949964727,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 451.37221299955854,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        290.5323189988849,
+        273.18819100037217,
+        37.73110800102586
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 55,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "f3561202-ea2f-4dbe-a942-f7dbbc00f7a0",
+            "timestamp": "2026-12-08T20:56:36.010860025Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 9,
+      "request_id_sent": "abdfe021-0c3d-4e51-a4f6-75c8cf8f0903",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/9",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 72,
+        "total_tokens": 81,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1240.490784002759,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 447.5588659988716,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        293.5432100057369,
+        277.39591999852564,
+        221.35195499868132
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 72,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "abdfe021-0c3d-4e51-a4f6-75c8cf8f0903",
+            "timestamp": "2026-12-08T20:56:37.063908597Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 10,
+      "request_id_sent": "10f62f74-0023-4ec7-be6b-3c241ec12a33",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/10",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 58,
+        "total_tokens": 67,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1085.7989210053347,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 446.99740200303495,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        296.8613990015001,
+        274.83319900056813,
+        66.8196819970035
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 58,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "10f62f74-0023-4ec7-be6b-3c241ec12a33",
+            "timestamp": "2026-12-08T20:56:38.305337803Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 11,
+      "request_id_sent": "4e062572-eacb-4e97-ab11-6ae9597f4649",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/11",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 69,
+        "total_tokens": 78,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1209.1700800010585,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 446.8303480025497,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        295.7419879967347,
+        271.2239140018937,
+        194.96403099765303
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 69,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "4e062572-eacb-4e97-ab11-6ae9597f4649",
+            "timestamp": "2026-12-08T20:56:39.391540651Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 12,
+      "request_id_sent": "9c6f7832-6f8b-48a6-8fac-611369ac65c7",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/12",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 64,
+        "total_tokens": 73,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1150.0008000002708,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 447.49621700611897,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        292.4878499979968,
+        268.7739050015807,
+        141.07483199768467
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 64,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "9c6f7832-6f8b-48a6-8fac-611369ac65c7",
+            "timestamp": "2026-12-08T20:56:40.600745463Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 13,
+      "request_id_sent": "3294a2ec-a7d3-4868-85ca-172c177d1b85",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/13",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 57,
+        "total_tokens": 66,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 978.2629070032272,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 342.5808130050427,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        301.8045689968858,
+        284.30675200070255,
+        49.27182199753588
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 57,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "3294a2ec-a7d3-4868-85ca-172c177d1b85",
+            "timestamp": "2026-12-08T20:56:41.649584413Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 14,
+      "request_id_sent": "dd60bc3d-c838-4ea3-99d2-66c37344d14b",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/14",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 63,
+        "total_tokens": 72,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1158.1094809953356,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 469.37727199838264,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        289.74811700027203,
+        272.1295739975176,
+        126.70447600248735
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 63,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "dd60bc3d-c838-4ea3-99d2-66c37344d14b",
+            "timestamp": "2026-12-08T20:56:42.748667555Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 15,
+      "request_id_sent": "89ee7590-53da-4eeb-94fa-a92b222dfb55",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/15",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 60,
+        "total_tokens": 69,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1109.3331489973934,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 451.13404499716125,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        291.79965799994534,
+        277.04161500150803,
+        89.19422300095903
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 60,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "89ee7590-53da-4eeb-94fa-a92b222dfb55",
+            "timestamp": "2026-12-08T20:56:43.88318918Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 16,
+      "request_id_sent": "2b4db4aa-54c7-4a20-8556-49701103f192",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/16",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 54,
+        "total_tokens": 63,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1032.689625993953,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 442.420889994537,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        295.764100002998,
+        270.3981439990457,
+        23.88938500371296
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 54,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "2b4db4aa-54c7-4a20-8556-49701103f192",
+            "timestamp": "2026-12-08T20:56:44.994707725Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 17,
+      "request_id_sent": "7c6759fb-cb4b-4198-9083-5935a262a78a",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/17",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 71,
+        "total_tokens": 80,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1224.6435669949278,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 441.72279999474995,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        295.5269450030755,
+        269.28911200229777,
+        217.61689399863826
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 71,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "7c6759fb-cb4b-4198-9083-5935a262a78a",
+            "timestamp": "2026-12-08T20:56:46.026170462Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 18,
+      "request_id_sent": "6f2bce52-3b2c-4647-b719-4065d6172e10",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/18",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 66,
+        "total_tokens": 75,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1165.547101998527,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 435.87418000242906,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        294.4001399955596,
+        271.0607879998861,
+        163.78744700341485
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 66,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "6f2bce52-3b2c-4647-b719-4065d6172e10",
+            "timestamp": "2026-12-08T20:56:47.245731155Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 19,
+      "request_id_sent": "55054f93-cf73-4571-9012-93876605ef48",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/19",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 55,
+        "total_tokens": 64,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1047.0226519973949,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 442.51978599641006,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        299.46844399819383,
+        274.1623990004882,
+        30.58184800465824
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 55,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "55054f93-cf73-4571-9012-93876605ef48",
+            "timestamp": "2026-12-08T20:56:48.418429829Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 20,
+      "request_id_sent": "1f66ae13-12ee-4607-ad38-5d06985b66cd",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/20",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 59,
+        "total_tokens": 68,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1102.2930230028578,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 445.0691210004152,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        292.12125099729747,
+        275.93493799940916,
+        88.80714600672945
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 59,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "1f66ae13-12ee-4607-ad38-5d06985b66cd",
+            "timestamp": "2026-12-08T20:56:49.463969448Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 21,
+      "request_id_sent": "fa7b24fd-ce29-4dc7-b0c4-7acee38916d2",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/21",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 132,
+        "total_tokens": 141,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1898.8321150027332,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 442.9586100013694,
+      "text_chunks": 0,
+      "audio_chunks": 7,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        297.1970899961889,
+        272.7812270022696,
+        269.68029599811416,
+        274.5147520035971,
+        273.18085699516814,
+        68.27971300663194
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 132,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "fa7b24fd-ce29-4dc7-b0c4-7acee38916d2",
+            "timestamp": "2026-12-08T20:56:50.569468438Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 22,
+      "request_id_sent": "4c08f11c-d7c1-4b8b-bf75-de52c6b0b793",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/22",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 67,
+        "total_tokens": 76,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1179.5834410004318,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 443.55383700167295,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        288.5056950035505,
+        281.7386409951723,
+        165.2833760017529
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 67,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "4c08f11c-d7c1-4b8b-bf75-de52c6b0b793",
+            "timestamp": "2026-12-08T20:56:52.465581861Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 23,
+      "request_id_sent": "0a4697d6-1388-4add-a3c0-14e2754bc141",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/23",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 89,
+        "total_tokens": 98,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1423.1644839965156,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 443.94101399666397,
+      "text_chunks": 0,
+      "audio_chunks": 5,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        297.14872900513,
+        275.6637479978963,
+        268.4139190023416,
+        137.6117109975894
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 89,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "0a4697d6-1388-4add-a3c0-14e2754bc141",
+            "timestamp": "2026-12-08T20:56:53.647611294Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 24,
+      "request_id_sent": "324da5fd-2d04-4110-9177-0dc414e56fd6",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/24",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 64,
+        "total_tokens": 73,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1069.4680450033047,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 364.4514879997587,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        293.50350700406125,
+        276.61009399889736,
+        134.73778600018704
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 64,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "324da5fd-2d04-4110-9177-0dc414e56fd6",
+            "timestamp": "2026-12-08T20:56:54.980470886Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 25,
+      "request_id_sent": "b424a597-8659-45ae-9576-66307bf2e679",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/25",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 47,
+        "total_tokens": 56,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 976.8006930025876,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 449.4414790024166,
+      "text_chunks": 0,
+      "audio_chunks": 3,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        295.8755189974909,
+        230.91580900654662
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 47,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "b424a597-8659-45ae-9576-66307bf2e679",
+            "timestamp": "2026-12-08T20:56:56.14694627Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 26,
+      "request_id_sent": "3b8e131c-37e2-43a6-a03e-8b9d60de6e36",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/26",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 57,
+        "total_tokens": 66,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1067.5669870033744,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 446.770225004002,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        291.5853259983123,
+        270.8425180026097,
+        58.099552996282
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 57,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "3b8e131c-37e2-43a6-a03e-8b9d60de6e36",
+            "timestamp": "2026-12-08T20:56:57.113366535Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 27,
+      "request_id_sent": "a8a0ea40-356e-42bf-9d33-fd702ef4bded",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/27",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 49,
+        "total_tokens": 58,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 998.0375680024736,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 448.56787900062045,
+      "text_chunks": 0,
+      "audio_chunks": 3,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        289.2856489997939,
+        259.59030500234803
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 49,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "a8a0ea40-356e-42bf-9d33-fd702ef4bded",
+            "timestamp": "2026-12-08T20:56:58.188686325Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 28,
+      "request_id_sent": "a3f83dcf-6571-4517-a857-c7023b1c66d7",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/28",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 58,
+        "total_tokens": 67,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1088.8637950047269,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 450.49421500152675,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        293.1359970025369,
+        274.71104000142077,
+        70.38087699766038
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 58,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "a3f83dcf-6571-4517-a857-c7023b1c66d7",
+            "timestamp": "2026-12-08T20:56:59.183969664Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 29,
+      "request_id_sent": "ff7009e4-cede-4e25-938c-11f8188d9dc1",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/29",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 50,
+        "total_tokens": 59,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 911.9888900022488,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 349.4585840016953,
+      "text_chunks": 0,
+      "audio_chunks": 3,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        292.12517899577506,
+        269.7042220024741
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 50,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "ff7009e4-cede-4e25-938c-11f8188d9dc1",
+            "timestamp": "2026-12-08T20:57:00.176588777Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-tts-kserve-kserve-bfcd6c879-gwlfh",
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 30,
+      "request_id_sent": "ecdf6dc1-1249-4914-a757-f22177cad322",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/24669f3e04bd4915a277d3501dbd5239/30",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "input_tokens": 9,
+        "output_tokens": 58,
+        "total_tokens": 67,
+        "input_token_details": {
+          "text_tokens": 9,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 1108.534911996685,
+      "response_pod_header": null,
+      "speech_audio_bytes": null,
+      "speech_audio_format": null,
+      "speech_audio_content_type": null,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": 480.00180599774467,
+      "text_chunks": 0,
+      "audio_chunks": 4,
+      "text_gap_ms": [],
+      "audio_gap_ms": [
+        286.39328999997815,
+        275.0104820006527,
+        66.97757900110446
+      ],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 58,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-tts-kserve-kserve-router-scheduler-68f6f9c45c-d48lv",
+            "request_id": "ecdf6dc1-1249-4914-a757-f22177cad322",
+            "timestamp": "2026-12-08T20:57:01.214470043Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-tts-kserve-kserve-bfcd6c879-gwlfh-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-tts-scorer-test-replica-20261208",
+                "endpoint_id": "omni-validation/voli-tts-scorer-test-replica-20261208-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    }
+  ],
+  "epp_scores": {
+    "profile": "noScorersProfile",
+    "config": {
+      "configmap": "qwen3-tts-epp-config",
+      "key": "config.yaml",
+      "resource_version": "650117920",
+      "profile": "noScorersProfile",
+      "scorers": {}
+    },
+    "coverage": {
+      "matched": 30,
+      "partial": 0,
+      "missing": 0,
+      "ambiguous": 0
+    },
+    "uncorrelated_records": 0,
+    "warnings": []
+  },
+  "model": "bm-003",
+  "endpoint": "http://localhost:8080/v1/audio/speech",
+  "modalities": [
+    "audio"
+  ],
+  "prompts": [
+    "Say hello and introduce yourself in one sentence."
+  ],
+  "profile_header": "x-llm-d-epp-profile",
+  "speech_stream": true,
+  "voice": "vivian",
+  "response_format": "pcm"
+}

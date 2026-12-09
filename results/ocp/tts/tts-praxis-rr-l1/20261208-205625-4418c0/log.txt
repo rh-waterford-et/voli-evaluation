@@ -1,0 +1,41 @@
+  noScorersProfile (no scorers): 30 requests, concurrency 1...
+
+Streaming results
+=================
+  Model:        bm-003
+  Endpoint:     http://localhost:8080/v1/audio/speech
+  EPP profile:  noScorersProfile
+  Scorer:       no scorers
+  Output:       audio
+  Requests:     30 total, up to 1 concurrent
+  Responses:    30 valid, 0 failed, 0 missing requested output
+  Duration:     34.02 s  (0.88 requests/s)
+
+Latency (valid responses)
+-------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  TTFA (first audio event)              30     436.28     446.80     476.92  ms
+  Audio chunk gap                       90     232.30     274.34     333.39  ms
+  End-to-end                            30    1133.81    1094.88    1760.89  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                         30 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 30 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: no scorers (qwen3-tts-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  Speech output is streaming; latency covers the HTTP request and response validation.
+  TTFA and audio chunk gaps are client-observed from streamed SSE events.
+  Audio chunk gaps are a streaming proxy, not token-level ITL.
+  P99 with fewer than 100 valid requests is a rough tail indicator.
+
+Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261208-205625-4418c0/profiles/01-noScorersProfile.json
