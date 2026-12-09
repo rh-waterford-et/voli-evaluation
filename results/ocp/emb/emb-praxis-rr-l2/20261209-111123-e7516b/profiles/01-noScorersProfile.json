@@ -1,0 +1,4231 @@
+{
+  "run_id": "0ce24a31abee4399a4edebd267207816",
+  "profile": "noScorersProfile",
+  "scorer": "no scorers",
+  "iterations": 60,
+  "concurrency": 4,
+  "duration_seconds": 5.25423802799196,
+  "valid_responses": 60,
+  "failed_responses": 0,
+  "missing_output_responses": 0,
+  "routing": {
+    "unknown": 60
+  },
+  "metrics": {
+    "ttft_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "ttfo_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "ttfa_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "tpot_estimate_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "text_gap_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "audio_gap_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "e2e_ms": {
+      "n": 60,
+      "mean": 347.2769615172486,
+      "p50": 328.43113950366387,
+      "p99": 642.8768708578717
+    }
+  },
+  "results": [
+    {
+      "iteration": 1,
+      "request_id_sent": "7eac2a24-fa92-49d2-a5ee-1348de4d9c1b",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/1",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 533.1171040015761,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "7eac2a24-fa92-49d2-a5ee-1348de4d9c1b",
+            "timestamp": "2026-12-09T11:11:26.280233569Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 2,
+      "request_id_sent": "dfbfdd9d-8c58-45c8-9fa8-3ca92de29d98",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/2",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 655.412627995247,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "dfbfdd9d-8c58-45c8-9fa8-3ca92de29d98",
+            "timestamp": "2026-12-09T11:11:26.380058524Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 3,
+      "request_id_sent": "1673ea20-4fce-4229-b110-255046637f61",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/3",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 609.9560340080643,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "1673ea20-4fce-4229-b110-255046637f61",
+            "timestamp": "2026-12-09T11:11:26.279412751Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 4,
+      "request_id_sent": "d31aa23d-1fbf-4c75-a4a5-72aebcc6b549",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/4",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 634.1655819996959,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "d31aa23d-1fbf-4c75-a4a5-72aebcc6b549",
+            "timestamp": "2026-12-09T11:11:26.283180282Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 5,
+      "request_id_sent": "d5dbfe2f-9cb2-4331-aa2f-bf1889aa7ff2",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/5",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 350.40495099383406,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "d5dbfe2f-9cb2-4331-aa2f-bf1889aa7ff2",
+            "timestamp": "2026-12-09T11:11:26.731072372Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 6,
+      "request_id_sent": "3c22f7cb-99d8-460e-8871-1c6bf89c7f09",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/6",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 321.76451799750794,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "3c22f7cb-99d8-460e-8871-1c6bf89c7f09",
+            "timestamp": "2026-12-09T11:11:26.78333498Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 7,
+      "request_id_sent": "94e98367-5086-4a1b-9f68-e9d8fe945182",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/7",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 327.4550159985665,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "94e98367-5086-4a1b-9f68-e9d8fe945182",
+            "timestamp": "2026-12-09T11:11:26.811650296Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 8,
+      "request_id_sent": "28bc7e09-e3bb-4941-b4e7-fba1bd1d5bab",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/8",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 329.9358590011252,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "28bc7e09-e3bb-4941-b4e7-fba1bd1d5bab",
+            "timestamp": "2026-12-09T11:11:26.83243588Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 9,
+      "request_id_sent": "f8c4b887-459d-47ff-8187-b6e45e391921",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/9",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 322.9155370063381,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "f8c4b887-459d-47ff-8187-b6e45e391921",
+            "timestamp": "2026-12-09T11:11:27.055837059Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 10,
+      "request_id_sent": "50fff2d6-428c-43cd-a0da-9bac6c2c9c90",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/10",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 330.53989699692465,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "50fff2d6-428c-43cd-a0da-9bac6c2c9c90",
+            "timestamp": "2026-12-09T11:11:27.110245793Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 11,
+      "request_id_sent": "c5e90d8e-306c-4c03-9fd1-9d674313f955",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/11",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 327.57505201152526,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "c5e90d8e-306c-4c03-9fd1-9d674313f955",
+            "timestamp": "2026-12-09T11:11:27.142506613Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 12,
+      "request_id_sent": "23ce3f3e-b70b-4925-9bd4-23eaa56e722f",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/12",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 328.26340800966136,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "23ce3f3e-b70b-4925-9bd4-23eaa56e722f",
+            "timestamp": "2026-12-09T11:11:27.16435924Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 13,
+      "request_id_sent": "8c2afe29-87af-423e-afae-7adfcbf15229",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/13",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 335.3137170051923,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "8c2afe29-87af-423e-afae-7adfcbf15229",
+            "timestamp": "2026-12-09T11:11:27.385842118Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 14,
+      "request_id_sent": "b51d37b6-7c98-45fe-a1de-9035304b26b7",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/14",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 328.70756500051357,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "b51d37b6-7c98-45fe-a1de-9035304b26b7",
+            "timestamp": "2026-12-09T11:11:27.44062673Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 15,
+      "request_id_sent": "286ad593-55ba-47ef-867d-28b1eac9fdd8",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/15",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 324.60570000694133,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "286ad593-55ba-47ef-867d-28b1eac9fdd8",
+            "timestamp": "2026-12-09T11:11:27.469057398Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 16,
+      "request_id_sent": "b83cf760-3346-4aec-bcbf-fad292c1f846",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/16",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 342.0323319878662,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "b83cf760-3346-4aec-bcbf-fad292c1f846",
+            "timestamp": "2026-12-09T11:11:27.497732981Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 17,
+      "request_id_sent": "7dec0f30-f351-4a63-9a03-ea8e5e29944e",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/17",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 341.5784359967802,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "7dec0f30-f351-4a63-9a03-ea8e5e29944e",
+            "timestamp": "2026-12-09T11:11:27.73096625Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 18,
+      "request_id_sent": "ed58c1ef-b99b-4abd-8a14-2f4db40d8f36",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/18",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 333.12380299321376,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "ed58c1ef-b99b-4abd-8a14-2f4db40d8f36",
+            "timestamp": "2026-12-09T11:11:27.770590917Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 19,
+      "request_id_sent": "7256ef6c-25a4-48c5-a04e-94ad9474a298",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/19",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 326.34061700082384,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "7256ef6c-25a4-48c5-a04e-94ad9474a298",
+            "timestamp": "2026-12-09T11:11:27.790504123Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 20,
+      "request_id_sent": "5ac97316-b418-4dae-b825-a864127e1253",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/20",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 326.6390889912145,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "5ac97316-b418-4dae-b825-a864127e1253",
+            "timestamp": "2026-12-09T11:11:27.831226094Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 21,
+      "request_id_sent": "71d76bbd-7e5a-43a6-8ec8-6d39ec6f34b6",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/21",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 321.9332169974223,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "71d76bbd-7e5a-43a6-8ec8-6d39ec6f34b6",
+            "timestamp": "2026-12-09T11:11:28.05682383Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 22,
+      "request_id_sent": "dc77d1eb-715b-49eb-9f5c-df3c9acd5b47",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/22",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 346.41991498938296,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "dc77d1eb-715b-49eb-9f5c-df3c9acd5b47",
+            "timestamp": "2026-12-09T11:11:28.101157838Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 23,
+      "request_id_sent": "b1af99e2-d30a-4041-8504-d3c69c8899bb",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/23",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 332.4563060014043,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "b1af99e2-d30a-4041-8504-d3c69c8899bb",
+            "timestamp": "2026-12-09T11:11:28.114039153Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 24,
+      "request_id_sent": "d01ea9bf-7e87-4e95-96ca-bd026beb45ce",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/24",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 321.0473479994107,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "d01ea9bf-7e87-4e95-96ca-bd026beb45ce",
+            "timestamp": "2026-12-09T11:11:28.15549753Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 25,
+      "request_id_sent": "33310526-e2ef-459f-b41b-88a0fae68406",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/25",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 331.59740699920803,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "33310526-e2ef-459f-b41b-88a0fae68406",
+            "timestamp": "2026-12-09T11:11:28.385542481Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 26,
+      "request_id_sent": "8e55a835-f8c8-48ec-bac1-53b96f8876d0",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/26",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 322.51070300117135,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "8e55a835-f8c8-48ec-bac1-53b96f8876d0",
+            "timestamp": "2026-12-09T11:11:28.445398141Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 27,
+      "request_id_sent": "fb126153-dfd7-4a19-88f1-fafa3b99cdab",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/27",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 318.10714000312146,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "fb126153-dfd7-4a19-88f1-fafa3b99cdab",
+            "timestamp": "2026-12-09T11:11:28.447084297Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 28,
+      "request_id_sent": "5166994b-b1a1-4dab-8b3c-28943816c76c",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/28",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 328.7748920120066,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "5166994b-b1a1-4dab-8b3c-28943816c76c",
+            "timestamp": "2026-12-09T11:11:28.483173569Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 29,
+      "request_id_sent": "7bfecd87-5908-462a-adc6-5dfa4569ab6e",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/29",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 327.45604900992475,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "7bfecd87-5908-462a-adc6-5dfa4569ab6e",
+            "timestamp": "2026-12-09T11:11:28.712342831Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 30,
+      "request_id_sent": "a44645e8-0340-423f-96a0-1f9343cbc80e",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/30",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 332.5284210004611,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "a44645e8-0340-423f-96a0-1f9343cbc80e",
+            "timestamp": "2026-12-09T11:11:28.770327362Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 31,
+      "request_id_sent": "3700fac0-d5d0-4aac-bee3-500fe683c076",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/31",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 332.6845650008181,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "3700fac0-d5d0-4aac-bee3-500fe683c076",
+            "timestamp": "2026-12-09T11:11:28.774544482Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 32,
+      "request_id_sent": "b887b6b4-4989-4e6d-91a7-f0187852358d",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/32",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 322.8972919896478,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "b887b6b4-4989-4e6d-91a7-f0187852358d",
+            "timestamp": "2026-12-09T11:11:28.806819752Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 33,
+      "request_id_sent": "a37f46b4-1edf-4d40-9fba-63fb959a577c",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/33",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 320.01033499545883,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "a37f46b4-1edf-4d40-9fba-63fb959a577c",
+            "timestamp": "2026-12-09T11:11:29.037385774Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 34,
+      "request_id_sent": "5d5e87cc-6f02-4f5b-8181-4474be4bc69e",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/34",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 329.6262049989309,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "5d5e87cc-6f02-4f5b-8181-4474be4bc69e",
+            "timestamp": "2026-12-09T11:11:29.104789265Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 35,
+      "request_id_sent": "a8b663fc-45c4-4f20-b1d5-311f317e1ca1",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/35",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 324.83333798882086,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "a8b663fc-45c4-4f20-b1d5-311f317e1ca1",
+            "timestamp": "2026-12-09T11:11:29.105537712Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 36,
+      "request_id_sent": "a0c5e797-b70a-4ad8-9e30-9de46103abd5",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/36",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 322.7101490047062,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "a0c5e797-b70a-4ad8-9e30-9de46103abd5",
+            "timestamp": "2026-12-09T11:11:29.130476865Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 37,
+      "request_id_sent": "390d4532-af80-469f-81db-a7834a6780aa",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/37",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 319.2518760042731,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "390d4532-af80-469f-81db-a7834a6780aa",
+            "timestamp": "2026-12-09T11:11:29.357971611Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 38,
+      "request_id_sent": "14473bf5-9c99-47f9-a96b-0c3754bd204d",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/38",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 322.47699100116733,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "14473bf5-9c99-47f9-a96b-0c3754bd204d",
+            "timestamp": "2026-12-09T11:11:29.42384002Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 39,
+      "request_id_sent": "dfde7aa5-25a6-44a8-bcba-cf2c8f62ea39",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/39",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 325.74283199210186,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "dfde7aa5-25a6-44a8-bcba-cf2c8f62ea39",
+            "timestamp": "2026-12-09T11:11:29.431617646Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 40,
+      "request_id_sent": "b3804e68-ca37-41d0-b652-e0ffdcea8611",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/40",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 324.1844660078641,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "b3804e68-ca37-41d0-b652-e0ffdcea8611",
+            "timestamp": "2026-12-09T11:11:29.45377492Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 41,
+      "request_id_sent": "b560e424-f96a-4217-af45-e4bab6fd17af",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/41",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 323.26972400187515,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "b560e424-f96a-4217-af45-e4bab6fd17af",
+            "timestamp": "2026-12-09T11:11:29.675608095Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 42,
+      "request_id_sent": "a8639bd8-b54a-4665-b2d1-121c8b402518",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/42",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 321.73675700323656,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "a8639bd8-b54a-4665-b2d1-121c8b402518",
+            "timestamp": "2026-12-09T11:11:29.746994582Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 43,
+      "request_id_sent": "73b2bc02-8afb-419f-b705-a7544c188d04",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/43",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 324.3146409949986,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "73b2bc02-8afb-419f-b705-a7544c188d04",
+            "timestamp": "2026-12-09T11:11:29.757396164Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 44,
+      "request_id_sent": "4ac0d662-1153-476a-98c9-7231e750e1b1",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/44",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 324.58382900222205,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "4ac0d662-1153-476a-98c9-7231e750e1b1",
+            "timestamp": "2026-12-09T11:11:29.775232066Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 45,
+      "request_id_sent": "c37c845b-d4c6-4b69-97a3-983d88b39caf",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/45",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 330.69089001219254,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "c37c845b-d4c6-4b69-97a3-983d88b39caf",
+            "timestamp": "2026-12-09T11:11:30.006948053Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 46,
+      "request_id_sent": "1b7bea11-8c41-4454-af6b-72113d2b988d",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/46",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 336.47900199866854,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "1b7bea11-8c41-4454-af6b-72113d2b988d",
+            "timestamp": "2026-12-09T11:11:30.075151081Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 47,
+      "request_id_sent": "e20e67ed-1ea4-4033-9f77-e59b1bb98bb2",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/47",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 331.6065749968402,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "e20e67ed-1ea4-4033-9f77-e59b1bb98bb2",
+            "timestamp": "2026-12-09T11:11:30.083909069Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 48,
+      "request_id_sent": "f5ab133d-bb03-4f25-a46b-15d85111a289",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/48",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 347.62617701198906,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "f5ab133d-bb03-4f25-a46b-15d85111a289",
+            "timestamp": "2026-12-09T11:11:30.12369989Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 49,
+      "request_id_sent": "20e30238-daa9-45a1-a0b5-f9cde1cc56d2",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/49",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 328.597368003102,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "20e30238-daa9-45a1-a0b5-f9cde1cc56d2",
+            "timestamp": "2026-12-09T11:11:30.33595586Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 50,
+      "request_id_sent": "4760c59e-3cd3-473e-8674-570de33bbb1c",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/50",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 332.7209140115883,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "4760c59e-3cd3-473e-8674-570de33bbb1c",
+            "timestamp": "2026-12-09T11:11:30.415634474Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 51,
+      "request_id_sent": "a53934a0-3eb7-4f8b-9b42-c2f5d9107283",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/51",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 330.3610889997799,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "a53934a0-3eb7-4f8b-9b42-c2f5d9107283",
+            "timestamp": "2026-12-09T11:11:30.41546717Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 52,
+      "request_id_sent": "8205dcf6-dafa-4404-b9a0-cda37786889c",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/52",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 325.6144699989818,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "8205dcf6-dafa-4404-b9a0-cda37786889c",
+            "timestamp": "2026-12-09T11:11:30.450730125Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 53,
+      "request_id_sent": "cec9c42b-fe02-4879-bd4b-f0a7b7c22c6f",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/53",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 328.56675000221003,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "cec9c42b-fe02-4879-bd4b-f0a7b7c22c6f",
+            "timestamp": "2026-12-09T11:11:30.664126709Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 54,
+      "request_id_sent": "dca5e1c6-57d8-4664-b2e0-d80583f02534",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/54",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 328.2955290051177,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "dca5e1c6-57d8-4664-b2e0-d80583f02534",
+            "timestamp": "2026-12-09T11:11:30.741343971Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 55,
+      "request_id_sent": "72e5d9b0-58c8-4c84-affa-3a53e7309fba",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/55",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 328.97136099927593,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "72e5d9b0-58c8-4c84-affa-3a53e7309fba",
+            "timestamp": "2026-12-09T11:11:30.741874142Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 56,
+      "request_id_sent": "f1a993b6-d839-4d43-b844-10e2491c0e66",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/56",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 3,
+        "total_tokens": 3,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 322.7199480024865,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "f1a993b6-d839-4d43-b844-10e2491c0e66",
+            "timestamp": "2026-12-09T11:11:30.774653163Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 57,
+      "request_id_sent": "656e9c19-a783-4e76-8b6a-e44919fc209f",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/57",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 10,
+        "total_tokens": 10,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 321.90513399837073,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "656e9c19-a783-4e76-8b6a-e44919fc209f",
+            "timestamp": "2026-12-09T11:11:30.985139525Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 58,
+      "request_id_sent": "ebc206ca-1e36-46eb-8a7a-1e0a18d68b7a",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/58",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 19,
+        "total_tokens": 19,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 331.53553200827446,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "ebc206ca-1e36-46eb-8a7a-1e0a18d68b7a",
+            "timestamp": "2026-12-09T11:11:31.071266588Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 59,
+      "request_id_sent": "bac2bcef-06f8-4d53-b992-bfa23fe48bef",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/59",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 33,
+        "total_tokens": 33,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 332.07585899799597,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "bac2bcef-06f8-4d53-b992-bfa23fe48bef",
+            "timestamp": "2026-12-09T11:11:31.074872085Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "qwen3-embedding-kserve-kserve-5db756f854-zw2t5",
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    },
+    {
+      "iteration": 60,
+      "request_id_sent": "79a3ffec-8a16-4a22-83f6-2b4226e278c4",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/0ce24a31abee4399a4edebd267207816/60",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 324,
+        "total_tokens": 324,
+        "completion_tokens": 0,
+        "prompt_tokens_details": null,
+        "completion_tokens_details": null
+      },
+      "text": "",
+      "visible_text": "",
+      "e2e_ms": 327.849849985796,
+      "response_pod_header": null,
+      "embedding_dimensions": 1024,
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 0,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-embedding-kserve-kserve-router-scheduler-857d7cf8f7-njpn5",
+            "request_id": "79a3ffec-8a16-4a22-83f6-2b4226e278c4",
+            "timestamp": "2026-12-09T11:11:31.097905128Z",
+            "endpoints": [
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-embedding-kserve-kserve-5db756f854-zw2t5-rank-0",
+                "pod": null,
+                "computed_total": 0
+              },
+              {
+                "scores": {},
+                "weighted_total": 0,
+                "selected": true,
+                "pod": "voli-emb-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-emb-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "noScorersProfile",
+      "scorer": "no scorers"
+    }
+  ],
+  "epp_scores": {
+    "profile": "noScorersProfile",
+    "config": {
+      "configmap": "qwen3-embedding-epp-config",
+      "key": "config.yaml",
+      "resource_version": "655727893",
+      "profile": "noScorersProfile",
+      "scorers": {}
+    },
+    "coverage": {
+      "matched": 60,
+      "partial": 0,
+      "missing": 0,
+      "ambiguous": 0
+    },
+    "uncorrelated_records": 0,
+    "warnings": []
+  },
+  "model": "qwen3-embedding-0.6b",
+  "endpoint": "http://localhost:8080/v1/embeddings",
+  "modalities": [
+    "embedding"
+  ],
+  "prompts": [
+    "Hi.",
+    "Say hello and introduce yourself in one sentence.",
+    "Explain in three sentences why the sky is blue at midday and red at sunset.",
+    "Write a clear 150-word explanation of how a load balancer distributes requests across backend servers, mentioning health checks, retries, and round robin selection.",
+    "You are helping a small engineering team review the design of their online bookshop. Read the following description carefully and then summarize the main risks in one paragraph. The bookshop runs across two data centers. Each data center hosts six application servers, a shared PostgreSQL cluster with one primary and two replicas, and a local cache tier. Customers browse the catalogue, search for titles, place orders, and track deliveries. A regional load balancer sends traffic to the nearest healthy data center, and inside each data center a second balancer spreads requests across the application servers using round robin. Health checks run every five seconds and remove any server that fails twice in a row. During the winter sale, traffic triples in the afternoon and the search page becomes slow. The team suspects the database replicas are lagging behind the primary, because the catalogue queries sometimes show stale stock levels. Orders are written to the primary only, which occasionally saturates during peak hours. The cache tier helps with popular titles but less than one percent of queries hit it during the sale, because the search terms are all different. The team is considering three changes: adding a read-through cache for search results, sharding the orders table by customer region, and moving health checks to every second. They are also worried that both data centers might try to write to the same order during a failover, because the failover script was last tested eight months ago and the runbook has since changed owners twice. Monitoring is centralized but the dashboards only track server CPU, so nobody noticed the replica lag until customers called support. Summarize the main risks in one paragraph."
+  ],
+  "profile_header": "x-llm-d-epp-profile"
+}

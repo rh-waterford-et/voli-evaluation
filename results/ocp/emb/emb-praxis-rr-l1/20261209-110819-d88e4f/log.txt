@@ -1,0 +1,37 @@
+  noScorersProfile (no scorers): 30 requests, concurrency 1...
+
+Embedding results
+=================
+  Model:        qwen3-embedding-0.6b
+  Endpoint:     http://localhost:8080/v1/embeddings
+  EPP profile:  noScorersProfile
+  Scorer:       no scorers
+  Output:       embedding
+  Requests:     30 total, up to 1 concurrent
+  Responses:    30 valid, 0 failed, 0 missing requested output
+  Duration:     10.02 s  (3.00 requests/s)
+
+Latency (valid responses)
+-------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  End-to-end                            30     333.67     329.90     410.89  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                         30 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 30 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: no scorers (qwen3-embedding-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  Embeddings are non-streaming; latency covers the complete response.
+  P99 with fewer than 100 valid requests is a rough tail indicator.
+
+Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-110819-d88e4f/profiles/01-noScorersProfile.json

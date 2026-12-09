@@ -1,0 +1,37 @@
+  tokenLoadProfile (token-load-scorer (weight 1)): 30 requests, concurrency 1...
+
+Embedding results
+=================
+  Model:        qwen3-embedding-0.6b
+  Endpoint:     http://localhost:8080/v1/embeddings
+  EPP profile:  tokenLoadProfile
+  Scorer:       token-load-scorer (weight 1)
+  Output:       embedding
+  Requests:     30 total, up to 1 concurrent
+  Responses:    30 valid, 0 failed, 0 missing requested output
+  Duration:     10.13 s  (2.96 requests/s)
+
+Latency (valid responses)
+-------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  End-to-end                            30     337.65     332.76     414.22  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                         30 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 30 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: token-load-scorer=1 (qwen3-embedding-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  Embeddings are non-streaming; latency covers the complete response.
+  P99 with fewer than 100 valid requests is a rough tail indicator.
+
+Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-111940-584063/profiles/01-tokenLoadProfile.json

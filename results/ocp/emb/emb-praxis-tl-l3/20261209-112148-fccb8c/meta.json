@@ -1,0 +1,112 @@
+{
+  "id": "20261209-112148-fccb8c",
+  "name": "Emb-Praxis-TL-L3",
+  "created_at": "2026-12-09T11:21:48Z",
+  "status": "completed",
+  "source": "dashboard",
+  "params": {
+    "endpoint": "/v1/embeddings",
+    "model": "qwen3-embedding-0.6b",
+    "url": "http://localhost:8080",
+    "profiles": [
+      "tokenLoadProfile"
+    ],
+    "profile_header": "x-llm-d-epp-profile",
+    "runs": [
+      {
+        "iterations": 100,
+        "concurrency": 8
+      }
+    ],
+    "prompt": null,
+    "prompts_text": "Hi.\nSay hello and introduce yourself in one sentence.\nExplain in three sentences why the sky is blue at midday and red at sunset.\nWrite a clear 150-word explanation of how a load balancer distributes requests across backend servers, mentioning health checks, retries, and round robin selection.\nYou are helping a small engineering team review the design of their online bookshop. Read the following description carefully and then summarize the main risks in one paragraph. The bookshop runs across two data centers. Each data center hosts six application servers, a shared PostgreSQL cluster with one primary and two replicas, and a local cache tier. Customers browse the catalogue, search for titles, place orders, and track deliveries. A regional load balancer sends traffic to the nearest healthy data center, and inside each data center a second balancer spreads requests across the application servers using round robin. Health checks run every five seconds and remove any server that fails twice in a row. During the winter sale, traffic triples in the afternoon and the search page becomes slow. The team suspects the database replicas are lagging behind the primary, because the catalogue queries sometimes show stale stock levels. Orders are written to the primary only, which occasionally saturates during peak hours. The cache tier helps with popular titles but less than one percent of queries hit it during the sale, because the search terms are all different. The team is considering three changes: adding a read-through cache for search results, sharding the orders table by customer region, and moving health checks to every second. They are also worried that both data centers might try to write to the same order during a failover, because the failover script was last tested eight months ago and the runbook has since changed owners twice. Monitoring is centralized but the dashboards only track server CPU, so nobody noticed the replica lag until customers called support. Summarize the main risks in one paragraph.",
+    "documents_text": null,
+    "workload": null,
+    "modalities": "text,audio",
+    "voice": null,
+    "audio_format": null,
+    "image_size": null,
+    "language": null,
+    "transcription_stream": false,
+    "speech_stream": true,
+    "max_tokens": null,
+    "input_file": null,
+    "input_info": null,
+    "tokenizer": null,
+    "api_key": null,
+    "session_length": 0,
+    "session_header": "x-session-token",
+    "epp_scores": true,
+    "no_backend_lookup": false,
+    "no_usage": false,
+    "namespace": "omni-validation",
+    "gateway_name": "inference-gateway",
+    "gateway_container": "istio-proxy",
+    "epp_deployment": "qwen3-embedding-kserve-kserve-router-scheduler",
+    "epp_container": "main",
+    "epp_configmap": null,
+    "epp_config_key": null,
+    "gateway_wait": 10.0,
+    "epp_wait": 5.0,
+    "timeout": 600.0
+  },
+  "profiles": [
+    {
+      "name": "tokenLoadProfile",
+      "status": "completed",
+      "argv": [
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/.venv/bin/python",
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/scripts/stream_metrics.py",
+        "--url",
+        "http://localhost:8080",
+        "--endpoint",
+        "/v1/embeddings",
+        "--model",
+        "qwen3-embedding-0.6b",
+        "--namespace",
+        "omni-validation",
+        "--gateway-name",
+        "inference-gateway",
+        "--gateway-container",
+        "istio-proxy",
+        "--epp-deployment",
+        "qwen3-embedding-kserve-kserve-router-scheduler",
+        "--epp-container",
+        "main",
+        "--gateway-wait",
+        "10.0",
+        "--epp-wait",
+        "5.0",
+        "--timeout",
+        "600.0",
+        "--output-json",
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-112148-fccb8c/profiles/01-tokenLoadProfile.json",
+        "--profile-header",
+        "x-llm-d-epp-profile",
+        "--prompts-file",
+        "/home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-112148-fccb8c/prompts.txt",
+        "--run",
+        "100x8",
+        "--epp-scores",
+        "--profile",
+        "tokenLoadProfile"
+      ],
+      "returncode": 0,
+      "result_file": "profiles/01-tokenLoadProfile.json",
+      "error": null
+    }
+  ],
+  "series": "Emb/Praxis (model-arch cluster, L40s)",
+  "finished_at": "2026-12-09T11:21:55Z",
+  "summary": {
+    "profiles": [
+      "tokenLoadProfile"
+    ],
+    "run_count": 1,
+    "requests": 100,
+    "valid": 100,
+    "failed": 0,
+    "unverified": 0,
+    "empty_transcripts": 0
+  }
+}
