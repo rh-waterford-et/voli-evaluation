@@ -83,16 +83,7 @@ These are proposed engineering priorities, **not formally agreed 3.7 EA or GA re
 | **P1** | **Performance repeatability.** New OCP results comprise single measured repeats via direct Praxis. | Matched, alternating RR/TL repetitions with latency and throughput variation; add other requested gateway paths or document why unavailable. |
 | **P1** | **Streaming integrity and failure recovery.** Basic text/audio and ASR response streaming were observed, but lifecycle/error/header cases are incomplete. | Validate headers, response events, timeouts, cancellation and error handling without corrupting outputs or leaving stale EPP load. |
 
-## 5. Recommended next steps
-
-1. **Agree the supported 3.7 topology** with the Gateway, Praxis, MaaS and KServe owners, including routing selection, identity trust and access policy boundaries.
-2. **Demonstrate one complete governed request** with independent backend attribution, then extend that path to entitled ASR and image-edit multipart requests.
-3. **Investigate token-load lifecycle** under overlapping multimodal work, distinguishing prompt/duration estimates from actual active processing.
-4. **Validate two managed serving replicas** and their recovery, pool membership and EPP selection.
-5. **Repeat matched comparisons** and report variation before making performance claims for TL versus RR.
-6. **Record each 3.7 closure** against an accepted criterion with linked deployment version, configuration, commands, results and any remaining caveats.
-
-## 6. Handover conclusion
+## 5. Handover conclusion
 
 The work provides a concrete experimental baseline for functional multimodal inference, governed endpoint checks and direct Praxis/EPP scorer comparisons. It also identifies specific issues for the 3.7 reference: MaaS multipart handling, governed request handoff, durable replica management, scorer accounting and reliable performance comparison.
 
