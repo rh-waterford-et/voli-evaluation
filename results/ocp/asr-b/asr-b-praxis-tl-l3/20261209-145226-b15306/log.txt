@@ -41,4 +41,4 @@ Notes
   All requests reuse the same input audio; server-side caching of that input
   may warm up across requests.
 
-Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-145226-b15306/profiles/01-tokenLoadProfile.json
+Saved detailed JSON: voli-scorer-evaluation/dashboard/data/runs/20261209-145226-b15306/profiles/01-tokenLoadProfile.json

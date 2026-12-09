@@ -17,6 +17,12 @@ Repeat each combination **three times**, one run at a time. Alternate RR/SP orde
 
 ASR uploads a complete audio file; ASR-S streams the response. Both chat rows use text input.
 
+**Completed chat evaluation:** The recorded OCP chat benchmarks use `CHAT-C`
+(`POST /v1/completions`, streaming text) because that was the endpoint
+supported by the tested Praxis router. The planned `CHAT-T` and `CHAT-TA`
+rows remain separate scenarios and should not be considered completed
+by the `CHAT-C` results. See [CHAT-C results](../results/ocp/chat-c/README.md).
+
 **EPP labels:** `RR` = round-robin baseline (`noScorers`, using `max-score-picker` tie-breaking). `SP` = scorer profile (a single scorer or a combination of scorers). For SP, inspect candidate scores and picker choices against the profile’s intended behavior; an even pod split is not always the goal.
 
 **Run names:** `<test>-<gateway>-<epp>-<load>-r<repeat>`, all lowercase. Example: `tts-istio-rr-l1-r1`. Repeat suffixes are `r1`, `r2`, `r3`. When testing multiple scorer profiles, replace `sp` in the run name with the actual profile name to distinguish them.
