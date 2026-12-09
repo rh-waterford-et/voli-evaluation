@@ -15,20 +15,18 @@ Each test uses the following labels for easier access and comparison.
   - IMG-E (image editing)
   - CHAT-C (chat via `/v1/completions`, streaming text output)
   - CHAT-T (chat, streaming text output)
-  - CHAT-TA (chat, streaming text and audio output)
 
 - API Gateway
-  - Istio
   - Praxis
 
 - EPP
   - RR (round robin)
   - TL (token load, used in the existing results)
-  - SP (any scorer profile; use its actual name when testing multiple profiles)
 
 - Load
   - L1 (`30×1`; `8×1` for IMG-G and IMG-E)
   - L2 (`60×4`; `12×2` for IMG-G and IMG-E)
+  - L3 (`100×8`; `20×4` for IMG-G and IMG-E)
 
 `N×C` means N total requests at up to C concurrent requests. See the [test matrix](../docs/test_matrix.md) for repeats, run naming and optional L3 loads.
 
