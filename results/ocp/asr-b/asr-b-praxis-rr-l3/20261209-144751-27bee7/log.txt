@@ -1,0 +1,44 @@
+  noScorersProfile (no scorers): 100 requests, concurrency 8...
+
+Transcription results
+=====================
+  Model:        qwen3-asr-0.6b
+  Endpoint:     http://localhost:8080/v1/audio/transcriptions
+  EPP profile:  noScorersProfile
+  Scorer:       no scorers
+  Output:       transcription
+  Input audio:  tts-response.wav (wav, 352214 bytes, 7.337 s, sha256 96932dfbedf1…)
+  Requests:     100 total, up to 8 concurrent
+  Responses:    100 with transcription text, 0 empty transcription, 0 failed, 0 missing requested output
+  Duration:     7.24 s  (13.81 requests/s)
+
+Latency (nonempty transcriptions)
+---------------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  End-to-end                           100     562.70     532.30    1015.11  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                        100 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 100 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: no scorers (qwen3-asr-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  Transcription output is non-streaming; latency covers the HTTP request
+  (including the multipart upload) and response validation, but not local
+  multipart construction.
+  The prompt is an optional hint and is sent only when explicitly
+  provided. The input audio is described by a header check only (format label
+  and WAV duration when parseable); unrecognized formats are sent as-is.
+  All requests reuse the same input audio; server-side caching of that input
+  may warm up across requests.
+
+Saved detailed JSON: /home/stadic/Projects/red_hat/voli_project/voli-scorer-evaluation/dashboard/data/runs/20261209-144751-27bee7/profiles/01-noScorersProfile.json

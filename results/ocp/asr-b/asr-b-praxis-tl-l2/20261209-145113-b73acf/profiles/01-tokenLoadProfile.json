@@ -1,0 +1,5021 @@
+{
+  "run_id": "76a07feea7c24f669cf4d8a60f9bfe27",
+  "profile": "tokenLoadProfile",
+  "scorer": "token-load-scorer (weight 1)",
+  "iterations": 60,
+  "concurrency": 4,
+  "duration_seconds": 7.159094559989171,
+  "valid_responses": 60,
+  "failed_responses": 0,
+  "missing_output_responses": 0,
+  "routing": {
+    "unknown": 60
+  },
+  "metrics": {
+    "ttft_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "ttfo_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "ttfa_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "tpot_estimate_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "text_gap_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "audio_gap_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "e2e_ms": {
+      "n": 60,
+      "mean": 471.9770520995856,
+      "p50": 441.79736849764595,
+      "p99": 892.6225952195817
+    }
+  },
+  "results": [
+    {
+      "iteration": 1,
+      "request_id_sent": "8a22709e-26e5-40fd-bc78-a44bb61499bb",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/1",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 904.0709210094064,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "8a22709e-26e5-40fd-bc78-a44bb61499bb",
+            "timestamp": "2026-12-09T14:51:16.260820383Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 2,
+      "request_id_sent": "b4e41b45-b9f3-4f58-8e1c-8abd47cb1e39",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/2",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 884.6669789927546,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "b4e41b45-b9f3-4f58-8e1c-8abd47cb1e39",
+            "timestamp": "2026-12-09T14:51:16.22095645Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 3,
+      "request_id_sent": "b9e3deba-7a0a-431e-9229-1484b57942f0",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/3",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 714.6509299927857,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "b9e3deba-7a0a-431e-9229-1484b57942f0",
+            "timestamp": "2026-12-09T14:51:16.063895171Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 4,
+      "request_id_sent": "be914f0a-d249-421e-8dca-a0bc6f94d704",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/4",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 882.217974998639,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "be914f0a-d249-421e-8dca-a0bc6f94d704",
+            "timestamp": "2026-12-09T14:51:16.240966643Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 5,
+      "request_id_sent": "8dd7ec51-3a60-4cb3-9546-f59209592eaa",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/5",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 438.109449998592,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "8dd7ec51-3a60-4cb3-9546-f59209592eaa",
+            "timestamp": "2026-12-09T14:51:16.515394192Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 6,
+      "request_id_sent": "4fca70ae-89a2-49cd-8e31-ecb3a3bf3a19",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/6",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 440.52745700173546,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "4fca70ae-89a2-49cd-8e31-ecb3a3bf3a19",
+            "timestamp": "2026-12-09T14:51:16.680453954Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 7,
+      "request_id_sent": "e0a0bc78-873d-4821-b7a9-6b0caab19253",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/7",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 451.92111100186594,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "e0a0bc78-873d-4821-b7a9-6b0caab19253",
+            "timestamp": "2026-12-09T14:51:16.703401061Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 8,
+      "request_id_sent": "ca99380b-0ce0-49ee-9426-1bfcc9d2380e",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/8",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 472.81714199925773,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "ca99380b-0ce0-49ee-9426-1bfcc9d2380e",
+            "timestamp": "2026-12-09T14:51:16.734392351Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 9,
+      "request_id_sent": "5bd35fee-6097-4329-a1df-250da26a1724",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/9",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 462.7399149903795,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "5bd35fee-6097-4329-a1df-250da26a1724",
+            "timestamp": "2026-12-09T14:51:16.970299887Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 10,
+      "request_id_sent": "8bce6ae0-b840-4c45-84b8-480fcb1b309d",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/10",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 445.4973989923019,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "8bce6ae0-b840-4c45-84b8-480fcb1b309d",
+            "timestamp": "2026-12-09T14:51:17.119472635Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 11,
+      "request_id_sent": "0a9ee525-5b00-46d5-ac1d-17391c0dec3f",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/11",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 444.677450999734,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "0a9ee525-5b00-46d5-ac1d-17391c0dec3f",
+            "timestamp": "2026-12-09T14:51:17.148464933Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 12,
+      "request_id_sent": "e482e722-f0dd-4955-94a5-75a119ff5c11",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/12",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 460.5791439971654,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "e482e722-f0dd-4955-94a5-75a119ff5c11",
+            "timestamp": "2026-12-09T14:51:17.201351717Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 13,
+      "request_id_sent": "490435ce-0b37-48ce-98d7-2777a6c1aa9c",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/13",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 465.96135100116953,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "490435ce-0b37-48ce-98d7-2777a6c1aa9c",
+            "timestamp": "2026-12-09T14:51:17.44082076Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 14,
+      "request_id_sent": "6412623c-5991-4f99-9b00-ab51af82457b",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/14",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 491.6431790043134,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "6412623c-5991-4f99-9b00-ab51af82457b",
+            "timestamp": "2026-12-09T14:51:17.610942601Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 15,
+      "request_id_sent": "a2c27406-942a-4aee-bf66-d34b4550beac",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/15",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 466.7138119984884,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "a2c27406-942a-4aee-bf66-d34b4550beac",
+            "timestamp": "2026-12-09T14:51:17.613465086Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 16,
+      "request_id_sent": "c77f7322-02bf-41a3-8ca4-98990a9fc486",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/16",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 441.94086799689103,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "c77f7322-02bf-41a3-8ca4-98990a9fc486",
+            "timestamp": "2026-12-09T14:51:17.640555302Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 17,
+      "request_id_sent": "aad0e0c4-7004-4b68-b91f-d92c874ca235",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/17",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 430.03817900898866,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "aad0e0c4-7004-4b68-b91f-d92c874ca235",
+            "timestamp": "2026-12-09T14:51:17.877665513Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 18,
+      "request_id_sent": "ebd007ce-23d6-4ca7-8b84-97c4c5908131",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/18",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 432.0638089993736,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "ebd007ce-23d6-4ca7-8b84-97c4c5908131",
+            "timestamp": "2026-12-09T14:51:18.042799327Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 19,
+      "request_id_sent": "fc71c17d-701a-4820-ba42-b8793faeee0a",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/19",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 452.73628100403585,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "fc71c17d-701a-4820-ba42-b8793faeee0a",
+            "timestamp": "2026-12-09T14:51:18.081327591Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 20,
+      "request_id_sent": "949bf98e-c5f3-4a70-8f2a-8c198b06a252",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/20",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 485.8664019993739,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "949bf98e-c5f3-4a70-8f2a-8c198b06a252",
+            "timestamp": "2026-12-09T14:51:18.120683493Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 21,
+      "request_id_sent": "00f0f19e-9695-48ef-bcc3-adc4a9c23168",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/21",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 438.18307800393086,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "00f0f19e-9695-48ef-bcc3-adc4a9c23168",
+            "timestamp": "2026-12-09T14:51:18.315065259Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 22,
+      "request_id_sent": "2ea0352b-13f0-4383-b5eb-f25e96f58941",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/22",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 428.6798200046178,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "2ea0352b-13f0-4383-b5eb-f25e96f58941",
+            "timestamp": "2026-12-09T14:51:18.471487625Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 23,
+      "request_id_sent": "dabc7ea6-6734-4b38-92aa-6ad67030d345",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/23",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 428.70479699922726,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "dabc7ea6-6734-4b38-92aa-6ad67030d345",
+            "timestamp": "2026-12-09T14:51:18.511327607Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 24,
+      "request_id_sent": "d6e66334-9c42-4b17-baed-c40c650c89bc",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/24",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 428.2722560019465,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "d6e66334-9c42-4b17-baed-c40c650c89bc",
+            "timestamp": "2026-12-09T14:51:18.55954621Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 25,
+      "request_id_sent": "7aba73d1-3534-48eb-9315-d56a4a9e6289",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/25",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 436.76075999974273,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "7aba73d1-3534-48eb-9315-d56a4a9e6289",
+            "timestamp": "2026-12-09T14:51:18.752385944Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 26,
+      "request_id_sent": "f4721aa7-ff7c-4dc2-9a8b-2e88234bfc20",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/26",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 447.28708801267203,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "f4721aa7-ff7c-4dc2-9a8b-2e88234bfc20",
+            "timestamp": "2026-12-09T14:51:18.911204371Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 27,
+      "request_id_sent": "2c23fe28-706a-44e3-a6d0-f263b3ae3420",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/27",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 436.9389939965913,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "2c23fe28-706a-44e3-a6d0-f263b3ae3420",
+            "timestamp": "2026-12-09T14:51:18.942229112Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 28,
+      "request_id_sent": "024d79ec-ada7-4599-a5a2-6d22eeca297d",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/28",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 438.4381359996041,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "024d79ec-ada7-4599-a5a2-6d22eeca297d",
+            "timestamp": "2026-12-09T14:51:18.979679243Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 29,
+      "request_id_sent": "d673c1a6-ae9b-4c9b-b3a7-e51d4afe2726",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/29",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 441.06268099858426,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "d673c1a6-ae9b-4c9b-b3a7-e51d4afe2726",
+            "timestamp": "2026-12-09T14:51:19.190079846Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 30,
+      "request_id_sent": "13f4ad8b-4dcc-4826-9b6e-19fd46e3094c",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/30",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 433.89984300301876,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "13f4ad8b-4dcc-4826-9b6e-19fd46e3094c",
+            "timestamp": "2026-12-09T14:51:19.358954831Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 31,
+      "request_id_sent": "3bb8ec25-f255-4f07-adc6-95a555b156df",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/31",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 433.27613300061785,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "3bb8ec25-f255-4f07-adc6-95a555b156df",
+            "timestamp": "2026-12-09T14:51:19.381355366Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 32,
+      "request_id_sent": "5698b620-c375-4d7b-818c-a271d4dcbbbd",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/32",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 441.13182100409176,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "5698b620-c375-4d7b-818c-a271d4dcbbbd",
+            "timestamp": "2026-12-09T14:51:19.439931083Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 33,
+      "request_id_sent": "162c9f4e-207e-4868-8ce5-de0cc9cc5971",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/33",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 439.92720999813173,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "162c9f4e-207e-4868-8ce5-de0cc9cc5971",
+            "timestamp": "2026-12-09T14:51:19.630776593Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 34,
+      "request_id_sent": "6e15f9e6-cf65-4e8c-b571-ec8728b579a6",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/34",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 452.54367899906356,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "6e15f9e6-cf65-4e8c-b571-ec8728b579a6",
+            "timestamp": "2026-12-09T14:51:19.790910749Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 35,
+      "request_id_sent": "796c6d3e-adee-47bb-8603-c3f241f2092a",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/35",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 449.19938399107195,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "796c6d3e-adee-47bb-8603-c3f241f2092a",
+            "timestamp": "2026-12-09T14:51:19.829426622Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 36,
+      "request_id_sent": "5aa1e125-0d3e-402d-9606-85bdb7b25aa7",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/36",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Qwen Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Qwen Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 425.36539198772516,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "5aa1e125-0d3e-402d-9606-85bdb7b25aa7",
+            "timestamp": "2026-12-09T14:51:19.862808705Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 37,
+      "request_id_sent": "527d1674-748b-4340-b278-30ae6afe32dd",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/37",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 441.4359609945677,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "527d1674-748b-4340-b278-30ae6afe32dd",
+            "timestamp": "2026-12-09T14:51:20.07142593Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 38,
+      "request_id_sent": "f5f353fb-321a-4a36-ba72-64edb445d4e3",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/38",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 439.7366229968611,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "f5f353fb-321a-4a36-ba72-64edb445d4e3",
+            "timestamp": "2026-12-09T14:51:20.241235875Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 39,
+      "request_id_sent": "336f634d-0b4e-483c-acca-fdcfacbe0949",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/39",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 439.2456019995734,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "336f634d-0b4e-483c-acca-fdcfacbe0949",
+            "timestamp": "2026-12-09T14:51:20.271725984Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 40,
+      "request_id_sent": "71cd3788-3f72-40c6-ac39-f3455af24e58",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/40",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Qwen Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Qwen Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 443.7869610119378,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "71cd3788-3f72-40c6-ac39-f3455af24e58",
+            "timestamp": "2026-12-09T14:51:20.309323618Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 41,
+      "request_id_sent": "fd892487-50ce-4610-a314-905538f768de",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/41",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 428.334261989221,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "fd892487-50ce-4610-a314-905538f768de",
+            "timestamp": "2026-12-09T14:51:20.501438676Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 42,
+      "request_id_sent": "5ef70170-5b98-431f-9f38-7c8987e693f5",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/42",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tiny Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tiny Lab.",
+      "e2e_ms": 446.6749989951495,
+      "response_pod_header": null,
+      "transcript_chars": 94,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "5ef70170-5b98-431f-9f38-7c8987e693f5",
+            "timestamp": "2026-12-09T14:51:20.691167222Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 43,
+      "request_id_sent": "804630e0-99ec-48a7-88ab-dfa65d7e7585",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/43",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 456.6139840026153,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "804630e0-99ec-48a7-88ab-dfa65d7e7585",
+            "timestamp": "2026-12-09T14:51:20.721749194Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 44,
+      "request_id_sent": "be2c0daf-eed8-40b9-b1a3-9a8dff68a9ce",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/44",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tiny Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tiny Lab.",
+      "e2e_ms": 436.2401639955351,
+      "response_pod_header": null,
+      "transcript_chars": 94,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "be2c0daf-eed8-40b9-b1a3-9a8dff68a9ce",
+            "timestamp": "2026-12-09T14:51:20.749975454Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 45,
+      "request_id_sent": "36a7da88-7fab-487a-af92-b2e7738dc15b",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/45",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 480.5094019975513,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "36a7da88-7fab-487a-af92-b2e7738dc15b",
+            "timestamp": "2026-12-09T14:51:20.98263968Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 46,
+      "request_id_sent": "4c5f452b-5b3e-4264-8336-b647afceb813",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/46",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 437.0832450076705,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "4c5f452b-5b3e-4264-8336-b647afceb813",
+            "timestamp": "2026-12-09T14:51:21.120954073Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 47,
+      "request_id_sent": "066d5e85-602c-4f6d-9e65-a08c124eee19",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/47",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 454.98820500506554,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "066d5e85-602c-4f6d-9e65-a08c124eee19",
+            "timestamp": "2026-12-09T14:51:21.182121467Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 48,
+      "request_id_sent": "fbd1968f-ca67-4286-b791-685d68bb9304",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/48",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 453.46992499253247,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "fbd1968f-ca67-4286-b791-685d68bb9304",
+            "timestamp": "2026-12-09T14:51:21.202071189Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 49,
+      "request_id_sent": "66a1ddc5-d6ef-4684-a588-7c6305918bff",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/49",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 444.5008490001783,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "66a1ddc5-d6ef-4684-a588-7c6305918bff",
+            "timestamp": "2026-12-09T14:51:21.431138296Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 50,
+      "request_id_sent": "9244f1af-7434-4cb2-9e6e-005cd382c19f",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/50",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 436.39194799470715,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "9244f1af-7434-4cb2-9e6e-005cd382c19f",
+            "timestamp": "2026-12-09T14:51:21.560484345Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 51,
+      "request_id_sent": "5b10a28b-9ac7-40aa-97a9-2f2469f7ca49",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/51",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 428.85936799575575,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "5b10a28b-9ac7-40aa-97a9-2f2469f7ca49",
+            "timestamp": "2026-12-09T14:51:21.610993418Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 52,
+      "request_id_sent": "bb3f3b44-8858-4a8c-a7e3-efd9e624cbac",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/52",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 440.0161969970213,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "bb3f3b44-8858-4a8c-a7e3-efd9e624cbac",
+            "timestamp": "2026-12-09T14:51:21.641682382Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 53,
+      "request_id_sent": "f4bc5b89-00ed-46f1-8b14-f1e0e6222da6",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/53",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 447.96752600814216,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "f4bc5b89-00ed-46f1-8b14-f1e0e6222da6",
+            "timestamp": "2026-12-09T14:51:21.880541632Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 54,
+      "request_id_sent": "fab2ff7c-79ad-4698-ab16-7400e9fc451e",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/54",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 444.2651779972948,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "fab2ff7c-79ad-4698-ab16-7400e9fc451e",
+            "timestamp": "2026-12-09T14:51:22.009478322Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 55,
+      "request_id_sent": "aa539722-c178-4773-a1ad-45879df07721",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/55",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 442.9458130034618,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "aa539722-c178-4773-a1ad-45879df07721",
+            "timestamp": "2026-12-09T14:51:22.05143347Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 56,
+      "request_id_sent": "b702cb45-b863-4667-8bb3-f74675d49971",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/56",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Qwen Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Qwen Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 437.55110299389344,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "b702cb45-b863-4667-8bb3-f74675d49971",
+            "timestamp": "2026-12-09T14:51:22.079580699Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 57,
+      "request_id_sent": "b9f9fc80-6a08-4582-b3e6-b0781d7e8c87",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/57",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 436.2306149996584,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "b9f9fc80-6a08-4582-b3e6-b0781d7e8c87",
+            "timestamp": "2026-12-09T14:51:22.317480217Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 58,
+      "request_id_sent": "89c31bee-da78-4e8a-8989-acb8718815b2",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/58",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 441.09255699731875,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "89c31bee-da78-4e8a-8989-acb8718815b2",
+            "timestamp": "2026-12-09T14:51:22.447958761Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 59,
+      "request_id_sent": "fe8ef209-e320-496d-8475-1d606d0b50ad",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/59",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 449.9179430131335,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "fe8ef209-e320-496d-8475-1d606d0b50ad",
+            "timestamp": "2026-12-09T14:51:22.489087891Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn",
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 60,
+      "request_id_sent": "e34e64f9-ad2d-4800-b07f-ffd770d0ba66",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/76a07feea7c24f669cf4d8a60f9bfe27/60",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "type": "duration",
+        "seconds": 8
+      },
+      "text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "visible_text": "Hello, I'm Quan Omni, a multimodal large-scale language model developed by Alibaba's Tongyi Lab.",
+      "e2e_ms": 441.65386899840087,
+      "response_pod_header": null,
+      "transcript_chars": 96,
+      "transcript_empty": false,
+      "transcript_format": "json",
+      "ttft_ms": null,
+      "ttfo_ms": null,
+      "ttfa_ms": null,
+      "text_chunks": 0,
+      "audio_chunks": 0,
+      "text_gap_ms": [],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": null,
+      "tpot_basis": "client text tokens",
+      "tpot_estimate_ms": null,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-asr-kserve-kserve-router-scheduler-559b449675-xl8c6",
+            "request_id": "e34e64f9-ad2d-4800-b07f-ffd770d0ba66",
+            "timestamp": "2026-12-09T14:51:22.512312374Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-asr-kserve-kserve-7877fcf4bc-7hlhn-rank-0",
+                "pod": null,
+                "computed_total": 0.9866943359375
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9866943359375,
+                    "weight": 1.0,
+                    "weighted": 0.9866943359375
+                  }
+                },
+                "weighted_total": 0.9866943359375,
+                "selected": true,
+                "pod": "voli-asr-scorer-test-replica-20261209",
+                "endpoint_id": "omni-validation/voli-asr-scorer-test-replica-20261209-rank-0",
+                "computed_total": 0.9866943359375
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    }
+  ],
+  "empty_transcripts": 0,
+  "epp_scores": {
+    "profile": "tokenLoadProfile",
+    "config": {
+      "configmap": "qwen3-asr-epp-config",
+      "key": "config.yaml",
+      "resource_version": "657220050",
+      "profile": "tokenLoadProfile",
+      "scorers": {
+        "token-load-scorer": {
+          "type": "token-load-scorer",
+          "weight": 1.0
+        }
+      }
+    },
+    "coverage": {
+      "matched": 60,
+      "partial": 0,
+      "missing": 0,
+      "ambiguous": 0
+    },
+    "uncorrelated_records": 0,
+    "warnings": []
+  },
+  "model": "qwen3-asr-0.6b",
+  "endpoint": "http://localhost:8080/v1/audio/transcriptions",
+  "modalities": [
+    "transcription"
+  ],
+  "prompts": [],
+  "profile_header": "x-llm-d-epp-profile",
+  "transcribe_audio": {
+    "name": "tts-response.wav",
+    "bytes": 352214,
+    "sha256": "96932dfbedf1a883a0b0c2c896d03edfcbd00a21d8033bde528f616bbf4be69d",
+    "format": "wav",
+    "duration_seconds": 7.337
+  },
+  "language": null,
+  "transcription_hints": [],
+  "transcription_stream": false
+}
