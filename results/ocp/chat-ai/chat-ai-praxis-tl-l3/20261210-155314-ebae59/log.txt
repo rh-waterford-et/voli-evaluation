@@ -1,0 +1,46 @@
+  tokenLoadProfile (token-load-scorer (weight 1)): 100 requests, concurrency 8...
+
+Streaming results
+=================
+  Model:        qwen3-omni-int4
+  Endpoint:     http://localhost:8080/v1/chat/completions
+  EPP profile:  tokenLoadProfile
+  Scorer:       token-load-scorer (weight 1)
+  Output:       text
+  Workload:     Audio-in chat (inline WAV and tools)
+  Input audio:  audio_sample.wav (6.984 s)
+  Max tokens:   256
+  Requests:     100 total, up to 8 concurrent
+  Responses:    100 valid, 0 failed, 0 missing requested output
+  Duration:     258.20 s  (0.39 requests/s)
+
+Latency (valid responses)
+-------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  TTFT (first text/reasoning)          100   14591.24   14043.41   26569.72  ms
+  TTFO (first visible text)            100   14591.24   14043.41   26569.72  ms
+  TTFA (first audio data)                0        n/a        n/a        n/a  ms
+  Text TPOT estimate                   100      59.96      60.07      63.37  ms/token
+  Text chunk gap (ITL proxy)          5652      83.71      61.98     650.64  ms
+  Audio chunk gap                        0        n/a        n/a        n/a  ms
+  End-to-end                           100   19447.01   19257.12   32063.27  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                        100 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 100 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: token-load-scorer=1 (qwen3-omni-int4-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  TTFT, TTFO and TTFA are client-observed. Text chunk gaps approximate ITL.
+  Text TPOT is an estimate because streamed chunks may contain multiple tokens.
+
+Saved detailed JSON: dashboard/data/runs/20261210-155314-ebae59/profiles/01-tokenLoadProfile.json

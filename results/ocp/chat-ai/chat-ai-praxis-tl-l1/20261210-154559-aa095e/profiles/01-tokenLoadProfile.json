@@ -1,0 +1,4618 @@
+{
+  "run_id": "b56b3001d3444e8bb1c904a889624979",
+  "profile": "tokenLoadProfile",
+  "scorer": "token-load-scorer (weight 1)",
+  "iterations": 30,
+  "concurrency": 1,
+  "duration_seconds": 168.7503857690026,
+  "valid_responses": 30,
+  "failed_responses": 0,
+  "missing_output_responses": 0,
+  "routing": {
+    "unknown": 30
+  },
+  "metrics": {
+    "ttft_ms": {
+      "n": 30,
+      "mean": 874.2489199348105,
+      "p50": 873.2746095047332,
+      "p99": 946.5907040925231
+    },
+    "ttfo_ms": {
+      "n": 30,
+      "mean": 874.2489199348105,
+      "p50": 873.2746095047332,
+      "p99": 946.5907040925231
+    },
+    "ttfa_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "tpot_estimate_ms": {
+      "n": 30,
+      "mean": 59.47750373188218,
+      "p50": 59.50601015175776,
+      "p99": 62.01945718161919
+    },
+    "text_gap_ms": {
+      "n": 1670,
+      "mean": 83.09332533946197,
+      "p50": 61.30363549164031,
+      "p99": 649.4172861392144
+    },
+    "audio_gap_ms": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p99": null
+    },
+    "e2e_ms": {
+      "n": 30,
+      "mean": 5623.391885266756,
+      "p50": 5812.721861497266,
+      "p99": 6350.398943579348
+    }
+  },
+  "results": [
+    {
+      "iteration": 1,
+      "request_id_sent": "94bdba26-de5b-41dd-ad05-c1e940303d0e",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/1",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 6286.302344000433,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 861.4564400049858,
+      "ttfo_ms": 861.4564400049858,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        63.250506995245814,
+        64.75899799261242,
+        62.53245798870921,
+        67.59289902402088,
+        63.32390397437848,
+        70.3744720085524,
+        56.316225993214175,
+        64.60571099887602,
+        62.81087102252059,
+        61.542689974885434,
+        67.36029201420024,
+        58.51478499243967,
+        64.68496800516732,
+        63.256098015699536,
+        63.794176996452734,
+        64.29921399103478,
+        67.35177600057796,
+        59.003192000091076,
+        62.973266991321,
+        64.40406100591645,
+        66.14257500041276,
+        61.931080010253936,
+        67.27584498003125,
+        64.9507479975,
+        61.812566011212766,
+        65.11508699622937,
+        61.2020590051543,
+        62.80240599880926,
+        66.35525499586947,
+        61.03740201797336,
+        62.647260987432674,
+        62.09301401395351,
+        65.84754298091866,
+        58.01459599751979,
+        61.00423901807517,
+        565.6961829809006,
+        250.43873299728148,
+        64.73270899732597,
+        62.371466017793864,
+        66.57695100875571,
+        60.771611984819174,
+        59.98559601721354,
+        70.55528098135255,
+        59.499914990738034,
+        63.49714900716208,
+        59.94875400210731,
+        61.32505199639127,
+        64.69503900734708,
+        59.87231500330381,
+        62.23844501073472,
+        63.26181799522601,
+        62.80131099629216,
+        695.0384829833638,
+        251.6091090219561,
+        62.90024900226854,
+        63.05370698100887,
+        61.18965600035153,
+        62.935355002991855,
+        61.2795350025408,
+        61.93660999997519
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.618526453330986,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "94bdba26-de5b-41dd-ad05-c1e940303d0e",
+            "timestamp": "2026-12-10T15:46:02.08974576Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 2,
+      "request_id_sent": "867ff960-dbb0-427f-9abb-9d78e5fb8cd2",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/2",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 406,
+        "completion_tokens": 83
+      },
+      "text": "I'll help you with both requests. First, let me book a table at Emiliano's for you, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, let me book a table at Emiliano's for you, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 5735.665664979024,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 870.6151160004083,
+      "ttfo_ms": 870.6151160004083,
+      "ttfa_ms": null,
+      "text_chunks": 57,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        58.630892977816984,
+        58.18912200629711,
+        59.85661500017159,
+        59.254883002722636,
+        57.43151201750152,
+        59.989492991007864,
+        58.66365399560891,
+        60.80555499647744,
+        58.1690660037566,
+        58.99791099363938,
+        58.2262430107221,
+        59.594132006168365,
+        59.56646898994222,
+        59.04893699334934,
+        62.181840010453016,
+        58.913813991239294,
+        56.05811200803146,
+        58.36368998279795,
+        59.77667501429096,
+        58.762959990417585,
+        58.06056200526655,
+        58.700913010397926,
+        58.89946798561141,
+        58.598250994691625,
+        59.22401600400917,
+        59.00393400224857,
+        57.750167994527146,
+        58.412092010257766,
+        58.848079992458224,
+        65.99127300432883,
+        54.99357299413532,
+        542.6384420134127,
+        229.4379619997926,
+        58.49818300339393,
+        59.498682006960735,
+        58.8168419781141,
+        60.46693000826053,
+        61.56941899098456,
+        63.32077900879085,
+        61.48348900023848,
+        59.912038006586954,
+        63.55528798303567,
+        52.74059300427325,
+        60.41699601337314,
+        60.313200985547155,
+        61.73709500581026,
+        56.30885300342925,
+        58.21703499532305,
+        656.4963069977239,
+        236.00471101235598,
+        58.49675100762397,
+        60.10174297261983,
+        60.145648021716624,
+        61.40206498093903,
+        55.39364501601085,
+        62.23742399015464
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 83,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.90456130471728,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "867ff960-dbb0-427f-9abb-9d78e5fb8cd2",
+            "timestamp": "2026-12-10T15:46:08.393914588Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 3,
+      "request_id_sent": "b83a1d19-5d22-43c8-9b43-58b643c83e4e",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/3",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 6310.143136011902,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 911.9263180182315,
+      "ttfo_ms": 911.9263180182315,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        61.49792598444037,
+        63.00754999392666,
+        62.14788599754684,
+        63.781223027035594,
+        61.53676798567176,
+        61.9666560087353,
+        62.959950999356806,
+        61.91214299178682,
+        62.883878010325134,
+        62.61673598783091,
+        62.2953420097474,
+        64.5567599858623,
+        62.23716400563717,
+        63.38911599596031,
+        60.44854500214569,
+        62.76306000654586,
+        63.08591799461283,
+        63.13757400494069,
+        66.41786399995908,
+        58.14754401217215,
+        65.38150800042786,
+        61.70585597283207,
+        63.70853600674309,
+        63.25186800677329,
+        64.2906200082507,
+        63.007018994539976,
+        61.56410899711773,
+        62.93012498645112,
+        64.20844502281398,
+        62.10319200181402,
+        63.53069099714048,
+        64.7204970009625,
+        62.86538299173117,
+        63.494375004665926,
+        63.48988399258815,
+        565.9942450001836,
+        249.78874099906534,
+        61.20146901230328,
+        63.66527397767641,
+        61.26984901493415,
+        63.94667300628498,
+        61.308489996008575,
+        64.38773000263609,
+        61.111752002034336,
+        62.449821998598054,
+        63.585213996702805,
+        62.15155398240313,
+        62.83294199965894,
+        61.34241301333532,
+        62.63043300714344,
+        63.41685799998231,
+        61.6746979940217,
+        691.9281909940764,
+        252.6483410038054,
+        63.18072500289418,
+        61.71804899349809,
+        62.27579599362798,
+        63.29952800297178,
+        61.09861601726152,
+        63.32439498510212
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.31713383703839,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "b83a1d19-5d22-43c8-9b43-58b643c83e4e",
+            "timestamp": "2026-12-10T15:46:14.171234003Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 4,
+      "request_id_sent": "73dfdf9d-5535-4397-8fdc-b74cb076f390",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/4",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 388,
+        "completion_tokens": 65
+      },
+      "text": "I'll help you with both requests. First, let me book a table at Emiliano's for you, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, let me book a table at Emiliano's for you, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 4686.019207001664,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 1,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 868.6948300164659,
+      "ttfo_ms": 868.6948300164659,
+      "ttfa_ms": null,
+      "text_chunks": 52,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        58.56226399191655,
+        58.515495009487495,
+        61.71985997934826,
+        59.36889900476672,
+        58.37696700473316,
+        59.74110800889321,
+        61.444616003427655,
+        57.336050987942144,
+        59.09461301052943,
+        60.87974499678239,
+        59.140188997844234,
+        58.340636984212324,
+        59.062993997940794,
+        63.45182401128113,
+        62.190647004172206,
+        57.49114300124347,
+        55.916456010891125,
+        58.295732975238934,
+        59.77162401541136,
+        59.922468004515395,
+        59.14300397853367,
+        60.77671202365309,
+        57.59078898699954,
+        58.640030008973554,
+        61.12692898022942,
+        59.49816101929173,
+        61.10307399649173,
+        58.92024500644766,
+        60.66367999301292,
+        58.33679100032896,
+        62.139279005350545,
+        540.1267669803929,
+        238.7409080110956,
+        62.11875198641792,
+        57.99395602662116,
+        61.04499497450888,
+        59.6718669985421,
+        58.50561801344156,
+        61.93560699466616,
+        54.76550501771271,
+        64.1433330019936,
+        58.2507090002764,
+        57.72621399955824,
+        59.467913990374655,
+        59.873945981962606,
+        56.28364600124769,
+        60.09197499952279,
+        58.36946199997328,
+        58.03271001786925,
+        61.966515000676736,
+        56.817998993210495
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 65,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.695162890468055,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "73dfdf9d-5535-4397-8fdc-b74cb076f390",
+            "timestamp": "2026-12-10T15:46:20.445221776Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 5,
+      "request_id_sent": "555ebbb5-f535-46c0-bfdc-b962d7800942",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/5",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 6290.336898993701,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 868.992088973755,
+      "ttfo_ms": 868.992088973755,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        60.56590401567519,
+        62.698952009668574,
+        61.893547972431406,
+        62.983405019622296,
+        66.64636198547669,
+        60.17440001596697,
+        64.80111798737198,
+        65.91479800408706,
+        60.97308101016097,
+        65.15357899479568,
+        61.81226600892842,
+        66.33011798840016,
+        59.42649600910954,
+        63.137224002275616,
+        63.30143098603003,
+        62.75737099349499,
+        65.46545500168577,
+        60.479563020635396,
+        61.22706699534319,
+        63.53143299929798,
+        61.013366997940466,
+        62.34870298067108,
+        63.18961101351306,
+        65.01416800892912,
+        60.77102100243792,
+        62.47245499980636,
+        62.75487499078736,
+        63.77323900233023,
+        61.8326639814768,
+        61.959361017216,
+        65.39420099579729,
+        63.05619201157242,
+        61.79336999775842,
+        62.57307200576179,
+        64.41897098557092,
+        565.3060229960829,
+        253.04487498942763,
+        63.88204201357439,
+        61.80475201108493,
+        63.2896889874246,
+        61.3439769949764,
+        62.833343021338806,
+        61.46959197940305,
+        64.3485180044081,
+        61.72404999961145,
+        73.47228800063021,
+        61.59007901442237,
+        64.4620009989012,
+        60.607061983319,
+        63.034040009370074,
+        66.11270000576042,
+        62.38337798276916,
+        691.8715859937947,
+        251.87883502803743,
+        63.52779798908159,
+        62.8434710088186,
+        63.919802982127294,
+        62.56097200093791,
+        61.13562500104308,
+        62.69498300389387
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.54395724432868,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "555ebbb5-f535-46c0-bfdc-b962d7800942",
+            "timestamp": "2026-12-10T15:46:25.126187732Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 6,
+      "request_id_sent": "ff03ea6c-a65f-4992-8826-20aba4da92fb",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/6",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 406,
+        "completion_tokens": 83
+      },
+      "text": "I'll help you with both requests. First, let me book a table at Emiliano's for you, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, let me book a table at Emiliano's for you, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 5693.940162018407,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 857.3538870259654,
+      "ttfo_ms": 857.3538870259654,
+      "ttfa_ms": null,
+      "text_chunks": 57,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        54.007581988116726,
+        67.5506200059317,
+        52.598587004467845,
+        56.124145979993045,
+        59.058604994788766,
+        59.0081810078118,
+        63.55150099261664,
+        53.09541002498008,
+        59.17069598217495,
+        59.04658301733434,
+        58.32675198325887,
+        59.571427991613746,
+        62.84214000334032,
+        57.50576002174057,
+        58.22059197816998,
+        58.72718401951715,
+        61.108373978640884,
+        55.91510300291702,
+        58.91753101604991,
+        59.28766599390656,
+        59.041072003310546,
+        59.12764498498291,
+        64.55088799702935,
+        52.833428024314344,
+        59.44177499623038,
+        58.407742995768785,
+        59.233423991827294,
+        58.50038799690083,
+        58.33362499834038,
+        65.08930801646784,
+        54.097740998258814,
+        538.3834140084218,
+        239.14176097605377,
+        56.40947099891491,
+        58.24125200160779,
+        58.42605701764114,
+        60.140246991068125,
+        58.17037701490335,
+        58.78998199477792,
+        61.33126298664138,
+        56.27528901095502,
+        59.604871988995,
+        57.59708199184388,
+        58.28742700396106,
+        58.50966501748189,
+        59.733582980697975,
+        59.27900900132954,
+        58.9446620142553,
+        649.2829030030407,
+        240.3890129935462,
+        53.40755500947125,
+        58.46673497580923,
+        61.314922000747174,
+        57.39385000197217,
+        60.35214400617406,
+        60.459856991656125
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 83,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.56858378015572,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "ff03ea6c-a65f-4992-8826-20aba4da92fb",
+            "timestamp": "2026-12-10T15:46:31.412843263Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 7,
+      "request_id_sent": "fe5cb657-e738-4eea-9eaa-939fa7534292",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/7",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 388,
+        "completion_tokens": 65
+      },
+      "text": "I'll help you with both requests. First, let me book a table at Emiliano's for you, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, let me book a table at Emiliano's for you, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 4904.685916000744,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 1,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 865.6478690099902,
+      "ttfo_ms": 865.6478690099902,
+      "ttfa_ms": null,
+      "text_chunks": 52,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        63.435852993279696,
+        64.53672199859284,
+        60.4839020234067,
+        62.72964898380451,
+        64.4363519968465,
+        62.308107007993385,
+        66.15510999108665,
+        60.72139702155255,
+        63.19579397677444,
+        61.49799600825645,
+        66.84604601468891,
+        61.62702897563577,
+        63.09338900609873,
+        62.86962199374102,
+        61.42115101101808,
+        63.025835988810286,
+        64.63910301681608,
+        58.402513997862116,
+        62.52305000089109,
+        63.107767986366525,
+        61.10720199649222,
+        62.091108004096895,
+        67.5416340236552,
+        63.64995599142276,
+        55.223906005267054,
+        62.81527900137007,
+        61.16930799908005,
+        63.36224699043669,
+        62.742459995206445,
+        61.95113799185492,
+        62.148618017090484,
+        589.4615050056018,
+        251.53370699263178,
+        62.900099001126364,
+        62.37295700702816,
+        62.88024198147468,
+        61.47328900988214,
+        63.51587499375455,
+        62.696797016542405,
+        62.9308859934099,
+        62.121545983245596,
+        65.20271100453101,
+        60.151889018015936,
+        66.08830398181453,
+        63.204500009305775,
+        60.504500987008214,
+        63.69210500270128,
+        61.38545399880968,
+        67.88457700167783,
+        58.1500600092113,
+        64.19932798598893
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 65,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.14389965614464,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "fe5cb657-e738-4eea-9eaa-939fa7534292",
+            "timestamp": "2026-12-10T15:46:37.11252784Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 8,
+      "request_id_sent": "9b37117c-1ca5-4bd1-afa8-a6fa33efc2a1",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/8",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 5987.552845996106,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 877.1173539862502,
+      "ttfo_ms": 877.1173539862502,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        59.54582101549022,
+        60.863183985929936,
+        59.920122992480174,
+        60.06244002492167,
+        60.791939991759136,
+        66.16752300760709,
+        52.6736379833892,
+        58.743314002640545,
+        61.499998992076144,
+        58.36717700003646,
+        61.75440800143406,
+        59.56437499844469,
+        56.448946008458734,
+        60.20349499885924,
+        58.81629101349972,
+        59.48667897609994,
+        59.707684005843475,
+        60.204827022971585,
+        57.04205998335965,
+        62.13742701220326,
+        56.954744999529794,
+        66.15533999865875,
+        53.255039994837716,
+        58.72297499445267,
+        61.21931198867969,
+        57.234030013205484,
+        59.772906999569386,
+        58.53685599868186,
+        58.55795499519445,
+        59.45705500198528,
+        58.94138501025736,
+        59.2140480002854,
+        58.978374989237636,
+        59.30390499997884,
+        60.478182014776394,
+        539.1588789934758,
+        233.70371098280884,
+        58.99399402551353,
+        59.283256996423006,
+        58.853280992479995,
+        59.37239498598501,
+        59.883183013880625,
+        59.31189100374468,
+        62.3358300072141,
+        58.75499499961734,
+        58.54285697569139,
+        57.367741013877094,
+        62.85706799826585,
+        61.62719801068306,
+        52.665941999293864,
+        59.82177899568342,
+        56.97383199003525,
+        654.5298440032639,
+        236.08798699569888,
+        59.73652901593596,
+        57.05074599245563,
+        59.89097899873741,
+        59.29155301419087,
+        58.627755992347375,
+        63.39597998885438
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 58.01049613956968,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "9b37117c-1ca5-4bd1-afa8-a6fa33efc2a1",
+            "timestamp": "2026-12-10T15:46:42.03598797Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 9,
+      "request_id_sent": "d94e4836-a57a-42b2-9895-16c2ea265eca",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/9",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 6288.285347021883,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 883.4951590106357,
+      "ttfo_ms": 883.4951590106357,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        64.12480800645426,
+        60.21920399507508,
+        63.536033005220816,
+        62.7621189923957,
+        64.05402399832383,
+        61.57087298925035,
+        64.4843730260618,
+        60.46786200022325,
+        62.428512988844886,
+        62.13803600985557,
+        63.574856001650915,
+        61.414358991896734,
+        62.436957989120856,
+        61.847702017985284,
+        62.08633098867722,
+        64.0362220001407,
+        64.6308170107659,
+        64.62299299892038,
+        63.010775978909805,
+        63.65415299660526,
+        61.85061900760047,
+        65.21689699729905,
+        60.500103019876406,
+        63.37506999261677,
+        65.53255100152455,
+        63.01251900731586,
+        63.24754099478014,
+        61.19029800174758,
+        63.0878709780518,
+        61.0978240147233,
+        62.362199008930475,
+        63.0723409994971,
+        62.71177498274483,
+        61.40200499794446,
+        63.48152001737617,
+        561.7413889849558,
+        249.4705840072129,
+        60.711650003213435,
+        62.866886000847444,
+        62.10983399068937,
+        62.228588009020314,
+        62.28587499936111,
+        64.41283799358644,
+        61.58431799849495,
+        62.536486017052084,
+        62.566951994085684,
+        64.83772699721158,
+        59.682706982130185,
+        62.59633801528253,
+        63.200842996593565,
+        64.21695998869836,
+        59.88067900761962,
+        695.7412210176699,
+        249.18325498583727,
+        64.13670899928547,
+        62.37364100525156,
+        67.70474900258705,
+        62.22650298150256,
+        63.021286012372,
+        64.09720599185675
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.32159731384681,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "d94e4836-a57a-42b2-9895-16c2ea265eca",
+            "timestamp": "2026-12-10T15:46:48.024886197Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 10,
+      "request_id_sent": "06d3f17f-cee0-496d-bad2-2029baf46fcf",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/10",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 5944.602995004971,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 872.137324011419,
+      "ttfo_ms": 872.137324011419,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        57.431530993198976,
+        58.6001840129029,
+        61.430298985214904,
+        61.462820012820885,
+        56.87535600736737,
+        62.594264978542924,
+        56.94026799756102,
+        57.27762100286782,
+        58.82046901388094,
+        61.22666600276716,
+        58.41498699737713,
+        57.9791700001806,
+        58.56078999931924,
+        59.434050985146314,
+        58.95781601429917,
+        61.49021998862736,
+        61.520478018792346,
+        53.81742600002326,
+        58.996418985771015,
+        58.92031599069014,
+        59.63631102349609,
+        58.70664498070255,
+        59.18899999232963,
+        58.44127701129764,
+        59.36735498835333,
+        62.30175500968471,
+        54.598752001766115,
+        57.541727990610525,
+        60.92171301133931,
+        57.619052997324616,
+        59.44478101446293,
+        58.39758398360573,
+        60.62092899810523,
+        57.30886000674218,
+        56.935058993985876,
+        535.6362849997822,
+        232.66208500717767,
+        62.538931000744924,
+        55.62466799165122,
+        58.93157501122914,
+        62.62257799971849,
+        55.08344300324097,
+        58.11463398276828,
+        58.64878502325155,
+        59.29999999352731,
+        57.1059689973481,
+        59.79559998377226,
+        59.05782402260229,
+        58.08839399833232,
+        58.594934991560876,
+        62.935875001130626,
+        54.94919000193477,
+        647.635811008513,
+        236.8204929807689,
+        61.32963899290189,
+        61.59468702389859,
+        56.42829698626883,
+        62.055382994003594,
+        60.098918998846784,
+        55.560898006660864
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.592986651078995,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "06d3f17f-cee0-496d-bad2-2029baf46fcf",
+            "timestamp": "2026-12-10T15:46:54.310383897Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 11,
+      "request_id_sent": "f966f719-6f84-4a56-bfec-287ff33fb614",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/11",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 399,
+        "completion_tokens": 76
+      },
+      "text": "I'll help you with both requests. First, let me book a table at Emiliano's for you.\n",
+      "visible_text": "I'll help you with both requests. First, let me book a table at Emiliano's for you.\n",
+      "e2e_ms": 5583.206995012006,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 866.2796860153321,
+      "ttfo_ms": 866.2796860153321,
+      "ttfa_ms": null,
+      "text_chunks": 50,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        64.59422898478806,
+        74.14267701096833,
+        49.213369988137856,
+        63.95453799632378,
+        62.023333011893556,
+        68.7343209865503,
+        59.73658899893053,
+        62.44096701266244,
+        64.22057599411346,
+        62.21928101149388,
+        63.23430498014204,
+        63.21018101880327,
+        62.637505994644016,
+        62.23049099207856,
+        67.8745580080431,
+        58.81689098896459,
+        62.87051300751045,
+        65.79153699567541,
+        64.67659401823767,
+        68.31657799193636,
+        58.42522598686628,
+        566.1848919990007,
+        253.05573499645106,
+        61.49898801231757,
+        64.486085990211,
+        65.92281302437186,
+        61.55590497655794,
+        64.27174402051605,
+        63.832989981165156,
+        55.117726005846635,
+        67.139116988983,
+        59.74890201468952,
+        68.16899101249874,
+        62.24197198753245,
+        58.209703012835234,
+        63.83586398442276,
+        67.14349499088712,
+        59.29184501292184,
+        60.89305900968611,
+        62.20925197703764,
+        62.125433003529906,
+        689.6017740073148,
+        248.1091869994998,
+        61.07988100848161,
+        66.84335297904909,
+        58.37370900553651,
+        63.86444900999777,
+        63.0813890020363,
+        59.63505798717961
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 76,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.15850097305762,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "f966f719-6f84-4a56-bfec-287ff33fb614",
+            "timestamp": "2026-12-10T15:47:00.245801033Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 12,
+      "request_id_sent": "b4496d7b-854b-43ce-a497-1d573144a74c",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/12",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 5935.930292005651,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 870.296557986876,
+      "ttfo_ms": 870.296557986876,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        57.97385799814947,
+        58.527148998109624,
+        58.85852000210434,
+        58.55731401243247,
+        59.14497800404206,
+        59.04993898002431,
+        58.68962302338332,
+        58.6788629880175,
+        58.82718099746853,
+        59.13261399837211,
+        59.36827801633626,
+        58.19227799656801,
+        62.4124439782463,
+        56.750772026134655,
+        58.64434799877927,
+        58.57379498775117,
+        59.69386899960227,
+        57.18796301516704,
+        60.12435597949661,
+        59.44514201837592,
+        59.07019600272179,
+        57.71806897246279,
+        59.297946019796655,
+        59.24605799373239,
+        59.458886011270806,
+        57.9881259764079,
+        58.881163015030324,
+        59.72943498636596,
+        58.618540002498776,
+        58.44258901197463,
+        60.8728310035076,
+        62.637886992888525,
+        54.93035400286317,
+        58.87727500521578,
+        60.692303988616914,
+        530.3416840033606,
+        234.04778700205497,
+        59.264442010317,
+        56.907266000052914,
+        59.365281980717555,
+        56.97199801215902,
+        58.360163995530456,
+        61.56696498510428,
+        57.14442202588543,
+        59.03201599721797,
+        59.566279000137,
+        72.74947100086138,
+        44.092636002460495,
+        59.5975769974757,
+        59.95585999335162,
+        56.89004500163719,
+        58.977212000172585,
+        656.5401690022554,
+        228.3974569872953,
+        60.409472993342206,
+        58.39372699847445,
+        58.38345902157016,
+        65.90069099911489,
+        52.12599999504164,
+        58.012041001347825
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.52661704663783,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "b4496d7b-854b-43ce-a497-1d573144a74c",
+            "timestamp": "2026-12-10T15:47:05.84072118Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 13,
+      "request_id_sent": "24a3c113-cf57-4c83-ad7b-f864d75c80ed",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/13",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 389,
+        "completion_tokens": 66
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 4924.285303975921,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 1,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 861.8388769973535,
+      "ttfo_ms": 861.8388769973535,
+      "ttfa_ms": null,
+      "text_chunks": 53,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        62.64513000496663,
+        65.64885898842476,
+        58.79771598847583,
+        61.903035995783284,
+        66.04545301524922,
+        62.63351801317185,
+        57.27404399658553,
+        63.35753799066879,
+        62.89190298411995,
+        63.74036500346847,
+        59.718235017498955,
+        62.34303300152533,
+        62.048848980339244,
+        61.17981902207248,
+        66.72011999762617,
+        62.48949799919501,
+        59.779598988825455,
+        63.51145601365715,
+        64.57547398167662,
+        62.327985011506826,
+        60.10649199015461,
+        59.76232700049877,
+        61.001593014225364,
+        62.060251977527514,
+        61.827213008655235,
+        62.65912699745968,
+        61.201268021250144,
+        64.76455897791311,
+        59.53379801940173,
+        62.910997978178784,
+        62.24901700625196,
+        61.87768801464699,
+        62.39501998061314,
+        63.18677600938827,
+        61.87571500777267,
+        565.1537060039118,
+        242.80557097517885,
+        61.94226001389325,
+        62.33811299898662,
+        64.77587000699714,
+        64.91783700766973,
+        60.01201499020681,
+        64.64848999166861,
+        65.75136299943551,
+        64.66721501783468,
+        64.49475299450569,
+        62.14712400105782,
+        63.644555979408324,
+        61.85903400182724,
+        62.78106401441619,
+        62.91217199759558,
+        67.4149839906022
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 66,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 60.604763076676484,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "24a3c113-cf57-4c83-ad7b-f864d75c80ed",
+            "timestamp": "2026-12-10T15:47:11.763736419Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 14,
+      "request_id_sent": "046f9ffe-39d9-45ce-b725-21a60a722902",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/14",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 399,
+        "completion_tokens": 76
+      },
+      "text": "I'll help you with both requests. First, let me book a table at Emiliano's for you.\n",
+      "visible_text": "I'll help you with both requests. First, let me book a table at Emiliano's for you.\n",
+      "e2e_ms": 5312.602159974631,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 860.2036579977721,
+      "ttfo_ms": 860.2036579977721,
+      "ttfa_ms": null,
+      "text_chunks": 50,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        60.055105976061895,
+        59.47693102643825,
+        64.42531300126575,
+        56.98116397252306,
+        62.02650800696574,
+        58.0604620045051,
+        57.43591900682077,
+        61.67156100855209,
+        59.288086980814114,
+        59.35347001650371,
+        57.50652099959552,
+        60.9157029830385,
+        58.364402008010074,
+        59.05853401054628,
+        60.38018799154088,
+        64.62680999538861,
+        57.061836996581405,
+        58.861956000328064,
+        59.604100009892136,
+        59.16686900309287,
+        56.987186981132254,
+        534.4140300003346,
+        238.88701302348636,
+        59.83799899695441,
+        60.24372999672778,
+        59.62277500657365,
+        60.6104799953755,
+        56.623292999574915,
+        59.39886497799307,
+        58.903012017253786,
+        59.747891005827114,
+        60.08655598270707,
+        58.41007799608633,
+        58.611145010218024,
+        59.61439901147969,
+        58.57956598629244,
+        58.101178001379594,
+        61.64023300516419,
+        56.65760798729025,
+        59.10824899910949,
+        60.62422500690445,
+        649.7163969906978,
+        237.16326701105572,
+        58.34679800318554,
+        60.33381100860424,
+        59.45073100156151,
+        58.136273990385234,
+        59.527575998799875,
+        57.298300991533324
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 76,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.74672143976204,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "046f9ffe-39d9-45ce-b725-21a60a722902",
+            "timestamp": "2026-12-10T15:47:16.694475302Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 15,
+      "request_id_sent": "e96d37c0-bce6-42d8-8be5-d6680326999f",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/15",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 389,
+        "completion_tokens": 66
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 5062.190839991672,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 1,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 960.749396996107,
+      "ttfo_ms": 960.749396996107,
+      "ttfa_ms": null,
+      "text_chunks": 53,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        59.763830999145284,
+        63.73965399689041,
+        62.2100530017633,
+        63.05995801812969,
+        63.79398697754368,
+        63.73571700532921,
+        59.862944995984435,
+        63.361786014866084,
+        63.858807989163324,
+        61.54799001524225,
+        62.157382984878495,
+        63.37409801199101,
+        62.83204100327566,
+        61.276609980268404,
+        63.080527004785836,
+        67.66818100004457,
+        58.90850300784223,
+        60.1206700084731,
+        60.8916670025792,
+        66.34630897315219,
+        64.16915100999177,
+        62.3250589997042,
+        65.962558001047,
+        61.188844993012026,
+        63.93328800913878,
+        64.3381490081083,
+        63.80134998471476,
+        62.462536996463314,
+        65.56768601876684,
+        62.92494499939494,
+        62.96586198732257,
+        63.028620003024116,
+        62.77731800219044,
+        64.26903800456785,
+        62.87686398718506,
+        568.0207990226336,
+        251.57072799629532,
+        62.52034500357695,
+        62.96212499728426,
+        65.09502898552455,
+        62.00519800768234,
+        64.07176799257286,
+        64.76034101797268,
+        66.57442697905935,
+        57.115307019557804,
+        61.8936870014295,
+        64.04494898742996,
+        63.63700199290179,
+        61.99139199452475,
+        65.06295999861322,
+        63.52155501372181,
+        66.22626300668344
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 66,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.15778250789914,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "e96d37c0-bce6-42d8-8be5-d6680326999f",
+            "timestamp": "2026-12-10T15:47:22.09835146Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 16,
+      "request_id_sent": "9effcd9b-4a3e-4805-8ee5-e0fdfb35a438",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/16",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 5971.268571011024,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 892.2457580047194,
+      "ttfo_ms": 892.2457580047194,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        59.67561498982832,
+        56.96640702080913,
+        67.38535000476986,
+        50.37767699104734,
+        59.23868200625293,
+        60.59443097910844,
+        59.82050602324307,
+        65.72448098449968,
+        54.166078014532104,
+        59.68117597512901,
+        60.10570202488452,
+        60.427955992054194,
+        58.12712700571865,
+        62.32697199448012,
+        56.17501199594699,
+        58.95849599619396,
+        60.54971701814793,
+        57.33137298375368,
+        59.96258198865689,
+        57.733007008209825,
+        59.093792020576075,
+        59.70566999167204,
+        58.88242498622276,
+        61.245201010024175,
+        55.52325799362734,
+        59.56842299201526,
+        60.37011800799519,
+        55.01256900606677,
+        58.88134098495357,
+        59.021937020588666,
+        61.74930898123421,
+        56.055858003674075,
+        58.227916015312076,
+        61.96016300236806,
+        57.04261097707786,
+        532.6679720019456,
+        232.24773700349033,
+        59.78339700959623,
+        61.96683598682284,
+        56.328119011595845,
+        59.635479003190994,
+        60.55410299450159,
+        62.81080999178812,
+        58.03233900223859,
+        54.71699399640784,
+        58.42350400052965,
+        59.30877500213683,
+        58.71716499677859,
+        60.9378730005119,
+        59.63255401002243,
+        58.26729000546038,
+        58.211305004078895,
+        651.4001780014951,
+        232.10093099623919,
+        61.36569697991945,
+        58.75146001926623,
+        57.66871600644663,
+        57.827894983347505,
+        62.609692016849294,
+        54.397474974393845
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.628293418485214,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "9effcd9b-4a3e-4805-8ee5-e0fdfb35a438",
+            "timestamp": "2026-12-10T15:47:27.102341719Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 17,
+      "request_id_sent": "0dd7515f-7848-48d8-81bf-cf19cfbb2302",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/17",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 389,
+        "completion_tokens": 66
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 4975.311749993125,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 1,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 881.4090219966602,
+      "ttfo_ms": 881.4090219966602,
+      "ttfa_ms": null,
+      "text_chunks": 53,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        61.14883002010174,
+        65.18351499107666,
+        65.76805398799479,
+        59.76702499901876,
+        65.27179200202227,
+        61.10042901127599,
+        64.12966700736433,
+        62.68828999600373,
+        62.63708497863263,
+        63.31793201388791,
+        72.12347601307556,
+        58.836838987190276,
+        59.81810198863968,
+        62.40707202232443,
+        64.10653298371471,
+        65.47788900206797,
+        59.6473409968894,
+        67.52226600656286,
+        65.75853598769754,
+        59.233113017398864,
+        68.36944600217976,
+        59.45438900380395,
+        74.18148100259714,
+        65.40576298721135,
+        47.31985498801805,
+        64.23474400071427,
+        60.993378021521494,
+        61.00798599072732,
+        70.03982301102951,
+        55.20064299344085,
+        64.88219898892567,
+        61.098025005776435,
+        63.23504701140337,
+        62.926106998929754,
+        62.8286239807494,
+        566.1596650024876,
+        249.90199401509017,
+        64.40473400289193,
+        65.98015999770723,
+        60.26954000117257,
+        63.295389991253614,
+        59.804285992868245,
+        65.83358600619249,
+        61.05105599272065,
+        63.33037599688396,
+        60.14943402260542,
+        66.41988598858006,
+        63.540611998178065,
+        65.9655740018934,
+        60.26997001026757,
+        64.10529097774997,
+        60.15005402150564
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 66,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.042352369538726,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "0dd7515f-7848-48d8-81bf-cf19cfbb2302",
+            "timestamp": "2026-12-10T15:47:33.055209269Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 18,
+      "request_id_sent": "993a79db-7880-465f-9bd5-863e17590755",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/18",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 399,
+        "completion_tokens": 76
+      },
+      "text": "I'll help you with both requests. First, let me book a table at Emiliano's for you.\n",
+      "visible_text": "I'll help you with both requests. First, let me book a table at Emiliano's for you.\n",
+      "e2e_ms": 5373.70016501518,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 874.4118949980475,
+      "ttfo_ms": 874.4118949980475,
+      "ttfa_ms": null,
+      "text_chunks": 50,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        54.49163002776913,
+        59.55773298046552,
+        61.55827900511213,
+        54.7830979921855,
+        62.889859022106975,
+        57.59620000026189,
+        55.699087999528274,
+        61.38596497476101,
+        57.14360100682825,
+        58.93149701296352,
+        61.105978005798534,
+        55.63201298355125,
+        59.48212099610828,
+        58.6093119927682,
+        58.77219801186584,
+        58.71406799997203,
+        60.65311998827383,
+        60.15839101746678,
+        60.32670600689016,
+        60.54369398043491,
+        59.36803700751625,
+        532.6147320156451,
+        236.32145597366616,
+        60.162238019984215,
+        60.19590000505559,
+        60.77870598528534,
+        59.21485900762491,
+        65.6921399931889,
+        58.06748499162495,
+        61.29426299594343,
+        57.80807801056653,
+        59.495004999917,
+        61.111620016163215,
+        58.3361099998001,
+        60.79516597674228,
+        59.390087000792846,
+        60.54641000810079,
+        61.064070992870256,
+        57.99399601528421,
+        58.66641999455169,
+        59.87182998796925,
+        690.5865450098645,
+        243.89603800955229,
+        59.80023799929768,
+        60.20063898176886,
+        62.09618001594208,
+        56.602753000333905,
+        62.964580982225016,
+        57.57415801053867
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 76,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 58.40725722683904,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "993a79db-7880-465f-9bd5-863e17590755",
+            "timestamp": "2026-12-10T15:47:38.030721162Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 19,
+      "request_id_sent": "98b50ed1-78e2-4c14-8a99-2b8c8aed4cce",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/19",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 6338.112589990487,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 889.0151729865465,
+      "ttfo_ms": 889.0151729865465,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        62.9050970019307,
+        64.42295800661668,
+        60.859346005599946,
+        63.82022600155324,
+        64.88509598420933,
+        64.11717299488373,
+        62.69443201017566,
+        67.57465499686077,
+        65.75206300476566,
+        65.32268598675728,
+        67.53056301386096,
+        58.83257099776529,
+        63.5709080088418,
+        65.0512569991406,
+        60.80785999074578,
+        63.2553749892395,
+        64.4699260010384,
+        61.67065000045113,
+        64.09044199972413,
+        71.50885299779475,
+        55.48843200085685,
+        65.06811900180764,
+        63.263942021876574,
+        61.306374991545454,
+        63.619538996135816,
+        65.97150501329452,
+        64.39676898298785,
+        59.204880002653226,
+        65.91589999152347,
+        64.83395901159383,
+        60.23066700436175,
+        64.90408998797648,
+        61.15152599522844,
+        64.58049302455038,
+        64.31320199044421,
+        570.9153430070728,
+        245.7185099774506,
+        64.29997601662762,
+        61.601088993484154,
+        63.33405300392769,
+        65.80694700824097,
+        63.33541500498541,
+        60.4409109801054,
+        63.2073960150592,
+        62.62501099263318,
+        64.74247798905708,
+        62.617036019219086,
+        64.14996497915126,
+        62.886583007639274,
+        64.93490800494328,
+        63.44250700203702,
+        61.50951798190363,
+        696.1903230112512,
+        250.80721400445327,
+        64.6671470021829,
+        63.51119501050562,
+        63.33379299030639,
+        62.968526006443426,
+        64.88982398877852,
+        62.35315199592151
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.88000412793224,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "98b50ed1-78e2-4c14-8a99-2b8c8aed4cce",
+            "timestamp": "2026-12-10T15:47:43.419266306Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 20,
+      "request_id_sent": "805838da-44f3-483e-8f0f-8591ecb4aa37",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/20",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 5966.264143993612,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 877.65603401931,
+      "ttfo_ms": 877.65603401931,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        55.395398987457156,
+        59.18594400282018,
+        57.60417500277981,
+        61.05086699244566,
+        58.566752006299794,
+        60.98992199986242,
+        55.905615008668974,
+        58.67401298019104,
+        61.36535701807588,
+        59.98691899003461,
+        57.17071899562143,
+        58.302738005295396,
+        58.97338601062074,
+        60.033495974494144,
+        60.115198022685945,
+        57.6579469779972,
+        59.31204202352092,
+        60.81414199434221,
+        56.83781500556506,
+        59.06595999840647,
+        60.688906989526004,
+        63.18205699790269,
+        58.548699016682804,
+        54.967534000752494,
+        64.15868099429645,
+        56.145235983422026,
+        59.8446220101323,
+        58.33249099669047,
+        58.70359000982717,
+        58.158684987574816,
+        58.98093001451343,
+        60.15028597903438,
+        58.268362015951425,
+        58.861184981651604,
+        59.877253021113575,
+        538.1774159905035,
+        235.76454000431113,
+        58.856635994743556,
+        60.53765400429256,
+        58.79343699780293,
+        60.68213400430977,
+        57.794863008894026,
+        68.79870299599133,
+        48.5596539801918,
+        60.50875800428912,
+        59.42335000145249,
+        70.42004799586721,
+        50.33728000125848,
+        59.09962300211191,
+        60.077428992372006,
+        59.799988026497886,
+        60.93957700068131,
+        650.2976179763209,
+        234.13105300278403,
+        65.06698700832203,
+        51.310998998815194,
+        58.564076985931024,
+        61.00526102818549,
+        58.39626197121106,
+        57.076263008639216
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.79414574397717,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "805838da-44f3-483e-8f0f-8591ecb4aa37",
+            "timestamp": "2026-12-10T15:47:49.746120292Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 21,
+      "request_id_sent": "bceb0080-fbe6-4bcd-bd05-65854e3ff5a5",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/21",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 6354.958418989554,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 885.764428996481,
+      "ttfo_ms": 885.764428996481,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        59.12268700194545,
+        60.63833099324256,
+        63.43156500952318,
+        66.33914698613808,
+        61.548360012238845,
+        67.38404699717648,
+        60.72329098242335,
+        63.54783501592465,
+        62.837069999659434,
+        64.74623398389667,
+        63.098390004597604,
+        66.33208101266064,
+        61.10375700518489,
+        68.09822798823006,
+        59.852003993000835,
+        64.14998602122068,
+        66.93211899255402,
+        59.52661199262366,
+        62.20902199856937,
+        73.35239299573004,
+        60.69372600177303,
+        57.131818000925705,
+        64.53888499527238,
+        64.46983601199463,
+        66.28895099856891,
+        61.80539299384691,
+        60.657988011371344,
+        67.02639599097893,
+        62.72094199084677,
+        60.92501000966877,
+        63.37821399210952,
+        65.46357201295905,
+        62.34167100046761,
+        68.31018498633057,
+        62.53444301546551,
+        570.7871420017909,
+        251.5755659842398,
+        61.19686100282706,
+        64.62585899862461,
+        65.52022701362148,
+        66.17769200238399,
+        63.24974398012273,
+        65.17277599778026,
+        66.31078201462515,
+        63.48147999960929,
+        61.944463988766074,
+        61.84578902320936,
+        66.67673899210058,
+        62.8441919980105,
+        61.94788101129234,
+        61.57205597264692,
+        63.6234859994147,
+        696.4164980163332,
+        255.217203986831,
+        61.469623004086316,
+        63.28564099385403,
+        64.92922900361009,
+        65.97942000371404,
+        64.44555899361148,
+        65.01075200503692
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 62.076358732410036,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "bceb0080-fbe6-4bcd-bd05-65854e3ff5a5",
+            "timestamp": "2026-12-10T15:47:55.711263704Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 22,
+      "request_id_sent": "2336f545-a083-495a-8c59-215320b40d09",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/22",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 389,
+        "completion_tokens": 66
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 4769.610034010839,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 1,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 883.0432899994776,
+      "ttfo_ms": 883.0432899994776,
+      "ttfa_ms": null,
+      "text_chunks": 53,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        61.143569997511804,
+        58.25195100624114,
+        58.60665801446885,
+        60.954043990932405,
+        61.30089599173516,
+        61.9802410074044,
+        53.46885998733342,
+        58.83336300030351,
+        59.69209500472061,
+        60.8290689997375,
+        61.139533994719386,
+        56.822046026354656,
+        60.34598097903654,
+        62.26425600470975,
+        62.93498401646502,
+        58.11736697796732,
+        77.07418201607652,
+        50.649696990149096,
+        53.883729997323826,
+        61.0619870130904,
+        57.988376007415354,
+        59.65441497392021,
+        62.075499998172745,
+        60.409492027247325,
+        63.05419697309844,
+        58.92987400875427,
+        62.886413012165576,
+        59.0528039901983,
+        71.08526601223275,
+        50.375092978356406,
+        56.70277200988494,
+        60.19304599612951,
+        62.54843799979426,
+        62.075779016595334,
+        57.86932399496436,
+        546.3841449818574,
+        233.37502402137034,
+        61.5088350023143,
+        58.73896699631587,
+        57.438461983110756,
+        59.35309000778943,
+        60.27505898964591,
+        55.32807201961987,
+        61.599555978318676,
+        55.98391202511266,
+        57.81962999026291,
+        59.553444996709004,
+        59.58011400070973,
+        60.40374201256782,
+        60.40335100260563,
+        58.56037899502553,
+        58.122829999774694
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 66,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.979752507974176,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "2336f545-a083-495a-8c59-215320b40d09",
+            "timestamp": "2026-12-10T15:48:02.073370976Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 23,
+      "request_id_sent": "ada4ad80-f09c-4157-bcd0-2ac30bc8354d",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/23",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 389,
+        "completion_tokens": 66
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 4966.098491015146,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 1,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 885.0223449990153,
+      "ttfo_ms": 885.0223449990153,
+      "ttfa_ms": null,
+      "text_chunks": 53,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        60.80396301695146,
+        61.420901998644695,
+        63.94708398147486,
+        63.36209501023404,
+        64.26447001285851,
+        72.53278399002738,
+        56.738518993370235,
+        61.82232600986026,
+        65.44526599464007,
+        60.0816170044709,
+        65.78139800694771,
+        62.90024798363447,
+        59.68699499499053,
+        63.80205199820921,
+        76.24956301879138,
+        49.56931798369624,
+        64.71104902448133,
+        62.915606977185234,
+        64.91307800752111,
+        60.20072099636309,
+        69.44554700748995,
+        55.230839003343135,
+        63.07261198526248,
+        61.52203000965528,
+        62.66555900219828,
+        62.8193260054104,
+        63.2433129940182,
+        59.913209988735616,
+        66.40236300881952,
+        61.95296099758707,
+        63.67024400969967,
+        61.81759599712677,
+        61.91482799476944,
+        66.93919200915843,
+        59.19455099501647,
+        564.3574699934106,
+        250.1595380017534,
+        64.92209501448087,
+        61.642537999432534,
+        60.17730399616994,
+        62.82065997947939,
+        62.71182600175962,
+        67.62648100266233,
+        54.83704002108425,
+        65.41945898788981,
+        62.85780799225904,
+        63.3829050057102,
+        62.87661401438527,
+        64.25699597457424,
+        65.79024501843378,
+        58.38497099466622,
+        62.33504699775949
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 66,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 60.85403420013161,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "ada4ad80-f09c-4157-bcd0-2ac30bc8354d",
+            "timestamp": "2026-12-10T15:48:06.843678482Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 24,
+      "request_id_sent": "87169df1-d1b6-4ad2-93a3-edfbf3af0cf4",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/24",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 409,
+        "completion_tokens": 86
+      },
+      "text": "I'll help you with both requests. First, let me book a table at Emiliano's for you, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, let me book a table at Emiliano's for you, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 5889.778058015509,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 877.3692969989497,
+      "ttfo_ms": 877.3692969989497,
+      "ttfa_ms": null,
+      "text_chunks": 60,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        50.835906993597746,
+        61.07617399538867,
+        57.62933200458065,
+        58.25334400287829,
+        58.35767000098713,
+        63.247348996810615,
+        62.00445699505508,
+        58.392465027282014,
+        60.94909500097856,
+        63.787073973799124,
+        56.238511024275795,
+        53.93056699540466,
+        58.97196297883056,
+        68.02132402663119,
+        49.64526099502109,
+        59.402201004559174,
+        58.95479000173509,
+        63.305740972282365,
+        56.40075501287356,
+        58.93120600376278,
+        56.304994999663904,
+        59.9448409921024,
+        60.110220016213134,
+        59.717412979807705,
+        57.67462600488216,
+        59.033589001046494,
+        60.32461300492287,
+        58.82019700948149,
+        60.16690799151547,
+        55.94098198344,
+        59.7670340212062,
+        530.1048310066108,
+        235.70376599673182,
+        58.93278997973539,
+        64.94987601763569,
+        53.562716988381,
+        61.07090399018489,
+        55.94310601009056,
+        58.38098400272429,
+        58.992962003685534,
+        58.63858698285185,
+        60.86425602552481,
+        57.200768002076074,
+        60.0534729892388,
+        60.428778000641614,
+        59.07904400373809,
+        60.098026995547116,
+        55.487008998170495,
+        59.69175498466939,
+        60.70041802013293,
+        59.29041199851781,
+        650.8868939999957,
+        235.2402249816805,
+        59.325217007426545,
+        54.981140012387186,
+        59.306070004822686,
+        60.87322099483572,
+        56.814904004568234,
+        58.473497978411615
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 86,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.54372042343568,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "87169df1-d1b6-4ad2-93a3-edfbf3af0cf4",
+            "timestamp": "2026-12-10T15:48:11.812793826Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 25,
+      "request_id_sent": "4ca0f6f9-d5c8-4012-b2de-1f5bc4a8c81a",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/25",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 6264.152155985357,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 870.0586610066239,
+      "ttfo_ms": 870.0586610066239,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        61.2432079797145,
+        60.397269000532106,
+        62.45624501025304,
+        61.80293799843639,
+        62.45810800464824,
+        63.187196996295825,
+        62.030976987443864,
+        63.33387302584015,
+        63.25811997521669,
+        60.964955016970634,
+        65.04274200415239,
+        60.31914099003188,
+        65.40066399611533,
+        59.11608299356885,
+        65.04658900666982,
+        60.96677799359895,
+        61.34369599749334,
+        63.08509601512924,
+        64.52056099078618,
+        61.28274102229625,
+        61.34447699878365,
+        61.85359400114976,
+        62.36528398585506,
+        64.17871799203567,
+        64.9750739976298,
+        59.02162700658664,
+        61.12379301339388,
+        62.47094299760647,
+        65.7221470028162,
+        60.73298898991197,
+        66.31994899362326,
+        59.95873600477353,
+        63.263340009143576,
+        60.217291000299156,
+        70.51012699957937,
+        558.8677630003076,
+        249.75608100066893,
+        61.83355499524623,
+        63.29653298598714,
+        72.90949102025479,
+        60.74855898623355,
+        64.1063729999587,
+        64.08081500558183,
+        62.45390098774806,
+        62.55111302016303,
+        63.701802981086075,
+        63.493212015600875,
+        68.81427200278267,
+        63.52128498838283,
+        57.73755500558764,
+        68.45756300026551,
+        60.482678993139416,
+        690.6260370160453,
+        249.4338050018996,
+        57.379953999770805,
+        63.107477995799854,
+        60.81745697883889,
+        62.867097003618255,
+        63.948857015930116,
+        62.04770799377002
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.25995367433779,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "4ca0f6f9-d5c8-4012-b2de-1f5bc4a8c81a",
+            "timestamp": "2026-12-10T15:48:17.689374171Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 26,
+      "request_id_sent": "2b246006-4d10-4845-b7a3-b2e25d06e2db",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/26",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 396,
+        "completion_tokens": 73
+      },
+      "text": "I'll help you with both requests. First, let me book a table at Emiliano's for you.\n",
+      "visible_text": "I'll help you with both requests. First, let me book a table at Emiliano's for you.\n",
+      "e2e_ms": 5001.407255011145,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 763.5496750008315,
+      "ttfo_ms": 763.5496750008315,
+      "ttfa_ms": null,
+      "text_chunks": 47,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        57.63642501551658,
+        59.94061200181022,
+        69.15243598632514,
+        50.95396901015192,
+        55.40241100243293,
+        59.18977200053632,
+        59.39606999163516,
+        60.565374995348975,
+        57.13919101981446,
+        58.002462988952175,
+        58.85935199330561,
+        62.59670801227912,
+        58.331299980636686,
+        57.04915302339941,
+        60.19837598432787,
+        58.996167994337156,
+        56.86265300028026,
+        59.80355400242843,
+        60.42982000508346,
+        56.61989699001424,
+        63.318944012280554,
+        527.9517880117055,
+        233.82231299183331,
+        63.820576993748546,
+        51.936142990598455,
+        58.53615500382148,
+        62.09065800067037,
+        54.119042004458606,
+        64.71694901119918,
+        54.35988400131464,
+        57.31086398009211,
+        57.767510996200144,
+        58.866906008915976,
+        59.28800700348802,
+        58.85413000942208,
+        61.48491200292483,
+        59.11141500109807,
+        57.864613976562396,
+        645.7133810035884,
+        234.25082801259123,
+        59.048255992820486,
+        60.307120002107695,
+        60.98430001293309,
+        54.588293976848945,
+        58.611967018805444,
+        61.83038998278789
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 73,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.19001462501991,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "2b246006-4d10-4845-b7a3-b2e25d06e2db",
+            "timestamp": "2026-12-10T15:48:23.857747093Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 27,
+      "request_id_sent": "48f033f8-5f95-459d-88d6-3b0818b82a70",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/27",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 389,
+        "completion_tokens": 66
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 4958.054799004458,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 1,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 883.7576020159759,
+      "ttfo_ms": 883.7576020159759,
+      "ttfa_ms": null,
+      "text_chunks": 53,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        59.381842002039775,
+        61.05756899341941,
+        69.51619000756182,
+        56.27748399274424,
+        63.02195700118318,
+        64.65412199031562,
+        60.938134003663436,
+        63.071590004255995,
+        62.63915900490247,
+        64.25560198840685,
+        59.95006099692546,
+        64.67843701830134,
+        60.77417600317858,
+        63.07580799330026,
+        62.57020999328233,
+        60.8483050018549,
+        62.22664300003089,
+        64.07699899864383,
+        61.5556109987665,
+        64.41310999798588,
+        61.204997007735074,
+        65.10532900574617,
+        59.77760499808937,
+        60.991765989456326,
+        64.07173801562749,
+        61.19428499368951,
+        62.72232500487007,
+        65.48869799007662,
+        59.67123599839397,
+        64.80648799333721,
+        61.85815201024525,
+        64.22674900386482,
+        64.55171899870038,
+        62.444963987218216,
+        58.34763101302087,
+        567.3639349988662,
+        247.72061899420805,
+        64.36908600153401,
+        59.48384400107898,
+        65.1922519900836,
+        63.69723501848057,
+        64.74113499280065,
+        68.28245401266031,
+        55.994892987655476,
+        66.7524810123723,
+        61.77390398806892,
+        59.42145700100809,
+        65.52616899716668,
+        65.08535100147128,
+        62.82923498656601,
+        59.026235016062856,
+        61.40894800773822
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 66,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 60.678706523210096,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "48f033f8-5f95-459d-88d6-3b0818b82a70",
+            "timestamp": "2026-12-10T15:48:28.971720825Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 28,
+      "request_id_sent": "fe469e9e-46db-4afc-bb85-3babf875e43f",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/28",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 389,
+        "completion_tokens": 66
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 4678.489449986955,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 1,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 864.909532974707,
+      "ttfo_ms": 864.909532974707,
+      "ttfa_ms": null,
+      "text_chunks": 53,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        61.25594102195464,
+        53.97730600088835,
+        65.78030498349108,
+        53.0897400167305,
+        58.73298298683949,
+        56.980655004736036,
+        58.10417400789447,
+        58.814506977796555,
+        60.32041402067989,
+        55.37794600240886,
+        61.131476977607235,
+        57.540344016160816,
+        62.52919300459325,
+        51.90988298272714,
+        59.037116006948054,
+        60.16307801473886,
+        60.09262797306292,
+        55.406779021723196,
+        58.13003299408592,
+        58.50496600032784,
+        61.57208498916589,
+        55.85507000796497,
+        58.58100901241414,
+        62.59150899131782,
+        55.52067299140617,
+        57.486233999952674,
+        57.17459801235236,
+        59.79631099035032,
+        59.07797100371681,
+        60.26689399732277,
+        56.45496799843386,
+        58.95487099769525,
+        60.308492014883086,
+        58.10366300283931,
+        56.56380098662339,
+        530.1458970061503,
+        227.54381599952467,
+        60.92840599012561,
+        59.225208999123424,
+        60.927092999918386,
+        60.51002099411562,
+        57.16925801243633,
+        60.04941600258462,
+        57.133861002512276,
+        61.9803830049932,
+        55.10888897697441,
+        58.756438025739044,
+        60.33866998041049,
+        59.02886900003068,
+        59.904785011895,
+        58.00581898074597,
+        58.96584002766758
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 66,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 56.78323518502741,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "fe469e9e-46db-4afc-bb85-3babf875e43f",
+            "timestamp": "2026-12-10T15:48:33.926634034Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 29,
+      "request_id_sent": "6f5732ae-4aeb-4910-8be1-d9818cc2f0f3",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/29",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 6339.2360899888445,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 886.9492739904672,
+      "ttfo_ms": 886.9492739904672,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        58.03500299225561,
+        62.38618399947882,
+        67.00247101252899,
+        60.221516992896795,
+        63.265164993936196,
+        61.413276998791844,
+        67.5258639967069,
+        57.41917801788077,
+        63.07864299742505,
+        62.60112699237652,
+        63.57816100353375,
+        63.84408101439476,
+        62.340156990103424,
+        64.03140199836344,
+        65.06617501145229,
+        61.55778799438849,
+        69.17828597943299,
+        62.81471802503802,
+        64.96538600185886,
+        62.46344797546044,
+        63.566780008841306,
+        66.31835701409727,
+        63.228013983462006,
+        61.165179999079555,
+        67.58097701822408,
+        57.64830799307674,
+        61.41741399187595,
+        68.06787001551129,
+        65.46754000009969,
+        64.37539699254557,
+        62.9901280044578,
+        67.95308599248528,
+        68.93758400110528,
+        58.53861998184584,
+        66.61264802096412,
+        578.2428520033136,
+        250.7155280036386,
+        64.17640598374419,
+        62.70912001491524,
+        63.50422397372313,
+        66.32921600248665,
+        60.32822001725435,
+        69.52224098495208,
+        55.12022101902403,
+        64.9138699809555,
+        61.423456005286425,
+        68.71290199342184,
+        56.785156019032,
+        69.08457100507803,
+        61.55774698709138,
+        55.75250901165418,
+        64.50545199913904,
+        692.6091399800498,
+        250.90241301222704,
+        63.75094599206932,
+        61.722885991912335,
+        64.75232701632194,
+        66.24313499196433,
+        60.49481200170703,
+        61.17731399717741
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 61.880146488303666,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "6f5732ae-4aeb-4910-8be1-d9818cc2f0f3",
+            "timestamp": "2026-12-10T15:48:38.614342176Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "qwen3-omni-int4-kserve-kserve-78855c666f-2p46p",
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    },
+    {
+      "iteration": 30,
+      "request_id_sent": "8886d80e-03c9-4eae-8c46-91b76be8a5f4",
+      "request_id_response": null,
+      "request_id_gateway": null,
+      "user_agent": "voli-stream-metrics/b56b3001d3444e8bb1c904a889624979/30",
+      "pod": null,
+      "upstream": null,
+      "backend_source": null,
+      "status": "ok",
+      "error": null,
+      "http_status": 200,
+      "usage": {
+        "prompt_tokens": 323,
+        "total_tokens": 410,
+        "completion_tokens": 87
+      },
+      "text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "visible_text": "I'll help you with both requests. First, I'll book a table at Emiliano's for tonight at 7 PM, and then I'll check the weather for tomorrow.\n",
+      "e2e_ms": 5909.564478002721,
+      "response_pod_header": null,
+      "tool_calls": [
+        {
+          "name": "book_table",
+          "arguments_valid": true,
+          "known_tool": true
+        },
+        {
+          "name": "get_weather",
+          "arguments_valid": true,
+          "known_tool": true
+        }
+      ],
+      "tool_call_count": 2,
+      "finish_reason": "tool_calls",
+      "ttft_ms": 855.5010480049532,
+      "ttfo_ms": 855.5010480049532,
+      "ttfa_ms": null,
+      "text_chunks": 61,
+      "audio_chunks": 0,
+      "text_gap_ms": [
+        55.59151599300094,
+        61.147126980358735,
+        59.56923501798883,
+        60.69151099654846,
+        56.45073900814168,
+        60.29542800388299,
+        65.2959169819951,
+        49.21704699518159,
+        62.025516002904624,
+        58.00321401329711,
+        54.84519500168972,
+        58.002021978609264,
+        61.48990101064555,
+        60.17976001021452,
+        59.578321990557015,
+        60.37893399479799,
+        55.53216501721181,
+        60.19850599113852,
+        60.2454129839316,
+        57.986994012026116,
+        58.20679699536413,
+        58.7268219969701,
+        59.073684009490535,
+        58.5913080140017,
+        61.243006988661364,
+        57.25192400859669,
+        64.8936310026329,
+        55.27226597769186,
+        61.45338201895356,
+        51.84114500298165,
+        59.06061999849044,
+        59.75287899491377,
+        60.7266369916033,
+        56.1751410132274,
+        59.25085800117813,
+        529.8508619889617,
+        239.7039269853849,
+        54.9075820017606,
+        55.98577600903809,
+        59.6955020155292,
+        59.22093999106437,
+        56.04415599373169,
+        58.992481004679576,
+        59.9791549902875,
+        59.01712802005932,
+        60.746854986064136,
+        56.76450798637234,
+        59.49227002565749,
+        60.52632100181654,
+        59.34224798693322,
+        54.2627020040527,
+        65.47494200640358,
+        644.3273189943284,
+        231.69766398495995,
+        58.84903299738653,
+        59.23535701003857,
+        59.730776003561914,
+        59.9744159844704,
+        61.40090400003828,
+        54.295403009746224
+      ],
+      "audio_gap_ms": [],
+      "client_text_tokens": 0,
+      "server_completion_tokens": 87,
+      "tpot_basis": "server completion tokens",
+      "tpot_estimate_ms": 57.41584639513031,
+      "missing_modalities": [],
+      "epp_scores": {
+        "status": "matched",
+        "decisions": [
+          {
+            "epp_pod": "qwen3-omni-int4-kserve-kserve-router-scheduler-5bfcbd8f44-qxsht",
+            "request_id": "8886d80e-03c9-4eae-8c46-91b76be8a5f4",
+            "timestamp": "2026-12-10T15:48:44.934232365Z",
+            "endpoints": [
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": false,
+                "endpoint_id": "omni-validation/qwen3-omni-int4-kserve-kserve-78855c666f-2p46p-rank-0",
+                "pod": null,
+                "computed_total": 0.9718017578125
+              },
+              {
+                "scores": {
+                  "token-load-scorer": {
+                    "type": "token-load-scorer",
+                    "raw": 0.9718017578125,
+                    "weight": 1.0,
+                    "weighted": 0.9718017578125
+                  }
+                },
+                "weighted_total": 0.9718017578125,
+                "selected": true,
+                "pod": "voli-omni-scorer-test-replica-20261210",
+                "endpoint_id": "omni-validation/voli-omni-scorer-test-replica-20261210-rank-0",
+                "computed_total": 0.9718017578125
+              }
+            ],
+            "issues": [],
+            "status": "matched"
+          }
+        ]
+      },
+      "profile": "tokenLoadProfile",
+      "scorer": "token-load-scorer (weight 1)"
+    }
+  ],
+  "epp_scores": {
+    "profile": "tokenLoadProfile",
+    "config": {
+      "configmap": "qwen3-omni-int4-epp-config",
+      "key": "config.yaml",
+      "resource_version": "666757541",
+      "profile": "tokenLoadProfile",
+      "scorers": {
+        "token-load-scorer": {
+          "type": "token-load-scorer",
+          "weight": 1.0
+        }
+      }
+    },
+    "coverage": {
+      "matched": 30,
+      "partial": 0,
+      "missing": 0,
+      "ambiguous": 0
+    },
+    "uncorrelated_records": 0,
+    "warnings": []
+  },
+  "model": "qwen3-omni-int4",
+  "endpoint": "http://localhost:8080/v1/chat/completions",
+  "modalities": [
+    "text"
+  ],
+  "prompts": [
+    "Follow the request in the audio. Use a tool when appropriate."
+  ],
+  "profile_header": "x-llm-d-epp-profile",
+  "workload": "audio",
+  "chat_audio": {
+    "name": "audio_sample.wav",
+    "bytes": 335310,
+    "sha256": "0fd5c96ef351ecf57a5ceb6bac782f5a829f1a34a1902278429446a9d9016cd0",
+    "format": "wav",
+    "duration_seconds": 6.984
+  },
+  "chat_tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Look up the weather in a location.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "location": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "location"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "book_table",
+        "description": "Request a table at a restaurant.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "restaurant": {
+              "type": "string"
+            },
+            "time": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "restaurant",
+            "time"
+          ]
+        }
+      }
+    }
+  ],
+  "max_tokens": 256
+}

@@ -1,0 +1,46 @@
+  noScorersProfile (no scorers): 100 requests, concurrency 8...
+
+Streaming results
+=================
+  Model:        qwen3-omni-int4
+  Endpoint:     http://localhost:8080/v1/chat/completions
+  EPP profile:  noScorersProfile
+  Scorer:       no scorers
+  Output:       text
+  Workload:     Audio-in chat (inline WAV and tools)
+  Input audio:  audio_sample.wav (6.984 s)
+  Max tokens:   256
+  Requests:     100 total, up to 8 concurrent
+  Responses:    100 valid, 0 failed, 0 missing requested output
+  Duration:     256.59 s  (0.39 requests/s)
+
+Latency (valid responses)
+-------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  TTFT (first text/reasoning)          100   14609.77   13401.83   21945.78  ms
+  TTFO (first visible text)            100   14609.77   13401.83   21945.78  ms
+  TTFA (first audio data)                0        n/a        n/a        n/a  ms
+  Text TPOT estimate                   100      59.95      60.09      62.20  ms/token
+  Text chunk gap (ITL proxy)          5648      84.25      61.82     656.02  ms
+  Audio chunk gap                        0        n/a        n/a        n/a  ms
+  End-to-end                           100   19491.79   17781.59   27119.49  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                        100 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 100 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: no scorers (qwen3-omni-int4-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  TTFT, TTFO and TTFA are client-observed. Text chunk gaps approximate ITL.
+  Text TPOT is an estimate because streamed chunks may contain multiple tokens.
+
+Saved detailed JSON: dashboard/data/runs/20261210-153534-b0c714/profiles/01-noScorersProfile.json

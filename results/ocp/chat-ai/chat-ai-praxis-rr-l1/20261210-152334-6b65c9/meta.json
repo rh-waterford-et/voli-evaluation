@@ -1,0 +1,122 @@
+{
+  "id": "20261210-152334-6b65c9",
+  "name": "Chat-AI-Praxis-RR-L1",
+  "created_at": "2026-12-10T15:23:34Z",
+  "status": "completed",
+  "source": "dashboard",
+  "params": {
+    "endpoint": "/v1/chat/completions",
+    "model": "qwen3-omni-int4",
+    "url": "http://localhost:8080",
+    "profiles": [
+      "noScorersProfile"
+    ],
+    "profile_header": "x-llm-d-epp-profile",
+    "runs": [
+      {
+        "iterations": 30,
+        "concurrency": 1
+      }
+    ],
+    "prompt": "Follow the request in the audio. Use a tool when appropriate.",
+    "prompts_text": null,
+    "documents_text": null,
+    "workload": "audio",
+    "modalities": "text,audio",
+    "voice": null,
+    "audio_format": null,
+    "image_size": null,
+    "language": null,
+    "transcription_stream": false,
+    "speech_stream": true,
+    "max_tokens": null,
+    "input_file": "dashboard/data/runs/20261210-152334-6b65c9/input/audio_sample.wav",
+    "input_info": {
+      "name": "audio_sample.wav",
+      "bytes": 335310,
+      "sha256": "0fd5c96ef351ecf57a5ceb6bac782f5a829f1a34a1902278429446a9d9016cd0",
+      "format": "wav",
+      "duration_seconds": 6.984
+    },
+    "tokenizer": null,
+    "api_key": null,
+    "session_length": 0,
+    "session_header": "x-session-token",
+    "epp_scores": true,
+    "no_backend_lookup": false,
+    "no_usage": false,
+    "namespace": "omni-validation",
+    "gateway_name": "inference-gateway",
+    "gateway_container": "istio-proxy",
+    "epp_deployment": "qwen3-omni-int4-kserve-kserve-router-scheduler",
+    "epp_container": "main",
+    "epp_configmap": null,
+    "epp_config_key": null,
+    "gateway_wait": 10.0,
+    "epp_wait": 5.0,
+    "timeout": 600.0
+  },
+  "profiles": [
+    {
+      "name": "noScorersProfile",
+      "status": "completed",
+      "argv": [
+        "dashboard/.venv/bin/python",
+        "scripts/stream_metrics.py",
+        "--url",
+        "http://localhost:8080",
+        "--endpoint",
+        "/v1/chat/completions",
+        "--model",
+        "qwen3-omni-int4",
+        "--namespace",
+        "omni-validation",
+        "--gateway-name",
+        "inference-gateway",
+        "--gateway-container",
+        "istio-proxy",
+        "--epp-deployment",
+        "qwen3-omni-int4-kserve-kserve-router-scheduler",
+        "--epp-container",
+        "main",
+        "--gateway-wait",
+        "10.0",
+        "--epp-wait",
+        "5.0",
+        "--timeout",
+        "600.0",
+        "--output-json",
+        "dashboard/data/runs/20261210-152334-6b65c9/profiles/01-noScorersProfile.json",
+        "--profile-header",
+        "x-llm-d-epp-profile",
+        "--prompt",
+        "Follow the request in the audio. Use a tool when appropriate.",
+        "--run",
+        "30x1",
+        "--workload",
+        "audio",
+        "--audio",
+        "dashboard/data/runs/20261210-152334-6b65c9/input/audio_sample.wav",
+        "--epp-scores",
+        "--profile",
+        "noScorersProfile"
+      ],
+      "returncode": 0,
+      "result_file": "profiles/01-noScorersProfile.json",
+      "error": null
+    }
+  ],
+  "series": "Chat-AI/Praxis (model-arch cluster, L40s)",
+  "finished_at": "2026-12-10T15:26:26Z",
+  "summary": {
+    "profiles": [
+      "noScorersProfile"
+    ],
+    "run_count": 1,
+    "requests": 30,
+    "valid": 30,
+    "failed": 0,
+    "unverified": 0,
+    "empty_transcripts": 0
+  }
+}

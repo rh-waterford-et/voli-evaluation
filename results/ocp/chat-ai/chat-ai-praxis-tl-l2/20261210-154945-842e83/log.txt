@@ -1,0 +1,47 @@
+  tokenLoadProfile (token-load-scorer (weight 1)): 60 requests, concurrency 4...
+
+Streaming results
+=================
+  Model:        qwen3-omni-int4
+  Endpoint:     http://localhost:8080/v1/chat/completions
+  EPP profile:  tokenLoadProfile
+  Scorer:       token-load-scorer (weight 1)
+  Output:       text
+  Workload:     Audio-in chat (inline WAV and tools)
+  Input audio:  audio_sample.wav (6.984 s)
+  Max tokens:   256
+  Requests:     60 total, up to 4 concurrent
+  Responses:    60 valid, 0 failed, 0 missing requested output
+  Duration:     153.08 s  (0.39 requests/s)
+
+Latency (valid responses)
+-------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  TTFT (first text/reasoning)           60    5054.35    5482.68   10110.20  ms
+  TTFO (first visible text)             60    5054.35    5482.68   10110.20  ms
+  TTFA (first audio data)                0        n/a        n/a        n/a  ms
+  Text TPOT estimate                    60      60.26      60.48      63.43  ms/token
+  Text chunk gap (ITL proxy)          3385      84.07      62.17     652.43  ms
+  Audio chunk gap                        0        n/a        n/a        n/a  ms
+  End-to-end                            60    9922.27   10620.69   14561.28  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                         60 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 60 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: token-load-scorer=1 (qwen3-omni-int4-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  TTFT, TTFO and TTFA are client-observed. Text chunk gaps approximate ITL.
+  Text TPOT is an estimate because streamed chunks may contain multiple tokens.
+  P99 with fewer than 100 valid requests is a rough tail indicator.
+
+Saved detailed JSON: dashboard/data/runs/20261210-154945-842e83/profiles/01-tokenLoadProfile.json

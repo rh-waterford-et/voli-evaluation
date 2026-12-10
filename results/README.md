@@ -15,6 +15,7 @@ Each test uses the following labels for easier access and comparison.
   - IMG-E (image editing)
   - CHAT-C (chat via `/v1/completions`, streaming text output)
   - CHAT-T (chat, streaming text output)
+  - CHAT-AI (chat with inline audio input, streamed text + text tool calls)
 
 - API Gateway
   - Praxis

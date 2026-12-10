@@ -1,0 +1,47 @@
+  noScorersProfile (no scorers): 60 requests, concurrency 4...
+
+Streaming results
+=================
+  Model:        qwen3-omni-int4
+  Endpoint:     http://localhost:8080/v1/chat/completions
+  EPP profile:  noScorersProfile
+  Scorer:       no scorers
+  Output:       text
+  Workload:     Audio-in chat (inline WAV and tools)
+  Input audio:  audio_sample.wav (6.984 s)
+  Max tokens:   256
+  Requests:     60 total, up to 4 concurrent
+  Responses:    60 valid, 0 failed, 0 missing requested output
+  Duration:     152.59 s  (0.39 requests/s)
+
+Latency (valid responses)
+-------------------------
+  Metric                                 N       Mean        P50        P99  Unit
+  -------------------------------------------------------------------------------
+  TTFT (first text/reasoning)           60    5050.27    5305.49    9297.92  ms
+  TTFO (first visible text)             60    5050.27    5305.49    9297.92  ms
+  TTFA (first audio data)                0        n/a        n/a        n/a  ms
+  Text TPOT estimate                    60      60.03      59.90      62.80  ms/token
+  Text chunk gap (ITL proxy)          3427      84.15      61.69     658.34  ms
+  Audio chunk gap                        0        n/a        n/a        n/a  ms
+  End-to-end                            60    9980.63    9961.19   14392.21  ms
+
+Routing (all requests)
+----------------------
+  Pod                                                          Count   Share
+  --------------------------------------------------------------------------
+  unknown                                                         60 100.0%
+
+EPP scoring
+-----------
+  EPP scores: 60 matched, 0 partial, 0 missing, 0 ambiguous
+    Weights: no scorers (qwen3-omni-int4-epp-config / config.yaml)
+    Per-request score tables: --debug; full decisions are saved with --output-json
+
+Notes
+-----
+  TTFT, TTFO and TTFA are client-observed. Text chunk gaps approximate ITL.
+  Text TPOT is an estimate because streamed chunks may contain multiple tokens.
+  P99 with fewer than 100 valid requests is a rough tail indicator.
+
+Saved detailed JSON: dashboard/data/runs/20261210-152851-300b48/profiles/01-noScorersProfile.json
