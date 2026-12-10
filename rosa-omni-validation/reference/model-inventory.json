@@ -70,5 +70,15 @@
     "node": "gpu-worker-b.example.internal",
     "size_gb": 37.39,
     "gated": false
+  },
+  {
+    "name": "qwen3-omni-int4-autoround",
+    "repository": "Intel/Qwen3-Omni-30B-A3B-Instruct-int4-AutoRound",
+    "revision": null,
+    "cache": "a",
+    "node": "gpu-worker-a.example.internal",
+    "size_gb": null,
+    "gated": null,
+    "notes": "Validated 10 December 2026 on one L40S; revision and exact on-disk bytes not recorded; path approved/qwen3-omni-int4-autoround"
   }
 ]

@@ -22,13 +22,14 @@ These represent observations from the prior test sessions. Not all requests or t
 | `/v1/videos` | Wan2.1-T2V-1.3B | MP4 obtained during testing | MP4 and initial queued job response; terminal status missing |
 | `/v1/realtime` | Voxtral Mini 4B Realtime | WebSocket transcription succeeded | Original test script, input WAV, event log and transcript recovered |
 | `/v1/responses` | Qwen3-8B | Successful response | Saved response |
+| `/v1/chat/completions` | Qwen3-Omni INT4 AutoRound (Thinker-only) | Text, audio-to-text, text tool calls and audio-driven tool calls succeeded on one L40S (10 Dec 2026) | [Validation record](evidence/omni/qwen3-omni-int4-autoround-validation-2026-12-10.md); reconstructed serving/preload examples |
 
 **Capability versus route:** OCR functionality is demonstrated, but the native `/v1/ocr` endpoint was not supported. `/v1/audio/voices` GET is a listing operation, not inference. Additional transport integration work is outside this PR's current scope.
 
 ## Known limitations
 
 - **Voxtral realtime:** The tested image needed a temporary startup installation of `soundfile` for WebSocket transcription. Build a pinned image before repeated use. The original, dependency-free Deployment is in `reference/` and should not be applied.
-- **Qwen3-Omni:** Experimental attempts are retained as reference configurations only; full single-L40S support was not demonstrated.
+- **Qwen3-Omni FP8:** The earlier experimental attempts are retained as historical reference; they did not demonstrate full single-L40S functionality. **A separate Intel INT4 AutoRound Thinker-only deployment passed four functional smoke tests on one L40S on 10 December 2026.** See the [validation record](evidence/omni/qwen3-omni-int4-autoround-validation-2026-12-10.md). This does not establish full three-stage audio generation or production support.
 - **Embeddings:** The original Deployment configuration was recovered directly from OpenShift, with Kubernetes-generated metadata removed and the worker hostname sanitized.
 - **Secrets:** The gated Voxtral TTS preload expects an operator-provided Kubernetes Secret named `hf-voxtral-tts-read` containing key `HF_TOKEN`. Change the name to the real Secret in your environment; never commit token values.
 - **Cache markers:** The FLUX.2-klein preload now writes `.rosa-revision` consistently. Historical cached content may retain `.wetlab-revision` until reprocessed; the manifests alone do not rename a marker on an existing PVC.
