@@ -16,5 +16,6 @@ The existing files were collected during ROSA model validation. Generated media 
 | Realtime WebSocket | No client script/transcript/event log in this PR | Recover `test_realtime.py`, event log and transcript from original workspace; scrub hostnames/credentials; tested image required `soundfile` |
 | Embeddings | Preload manifest and recovered serving Deployment | Original successful response and exact running Deployment not archived; model revision `97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3` |
 | Qwen3-Omni experimental | `omni/` | Experimental, not successful validation |
+| Qwen3-Omni INT4 Thinker-only (10 Dec 2026) | [`omni/qwen3-omni-int4-autoround-validation-2026-12-10.md`](omni/qwen3-omni-int4-autoround-validation-2026-12-10.md) | Four observed functional tests; complete raw request/response artifacts and exact checkpoint revision not archived |
 
 **Reproducibility:** When original commands are recovered, record route, method, model/revision, input/prompt, generation parameters, response status and artifact names. If any value is unknown, record it as unknown rather than guessing.

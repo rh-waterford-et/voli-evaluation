@@ -1,0 +1,88 @@
+# OPTIONAL recovery job, NOT the job that originally populated the working cache.
+# Suspended and intentionally lacks a checkpoint revision pin.
+# Supply VERIFIED_SHA via a reviewed edit of MODEL_REVISION before unsuspending.
+# Target PVC must be writable and not concurrently mounted in a conflicting mode.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen3-omni-int4-autoround-preload
+  namespace: omni-validation
+spec:
+  suspend: true
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        kubernetes.io/hostname: gpu-worker-a.example.internal
+      containers:
+        - name: downloader
+          image: registry.access.redhat.com/ubi9/python-311:latest
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -euo pipefail
+              python -m pip install --no-cache-dir --target /tmp/hfpkgs 'huggingface_hub==0.34.3'
+              export PYTHONPATH=/tmp/hfpkgs
+              python - <<'PYCODE'
+              import os
+              import re
+              from pathlib import Path
+              from huggingface_hub import snapshot_download
+
+              revision = os.environ['MODEL_REVISION']
+              if re.fullmatch(r'[0-9a-f]{40}', revision) is None:
+                  raise RuntimeError('Set MODEL_REVISION to a verified 40-character commit SHA before running')
+              destination = Path(os.environ['MODEL_DEST'])
+              destination.mkdir(parents=True, exist_ok=True)
+              snapshot_download(
+                  repo_id=os.environ['MODEL_REPO'],
+                  revision=revision,
+                  local_dir=str(destination),
+                  max_workers=1,
+                  token=os.environ.get('HF_TOKEN') or None,
+              )
+              if not (destination / 'config.json').is_file():
+                  raise RuntimeError('Downloaded checkpoint is missing config.json')
+              (destination / '.rosa-revision').write_text(revision + '\n')
+              print('PRELOAD COMPLETE:', destination, flush=True)
+              PYCODE
+              du -sh "$MODEL_DEST"
+              df -h /models
+          env:
+            - name: MODEL_REPO
+              value: Intel/Qwen3-Omni-30B-A3B-Instruct-int4-AutoRound
+            - name: MODEL_REVISION
+              value: VERIFY_EXACT_COMMIT_SHA_BEFORE_USE
+            - name: MODEL_DEST
+              value: /models/approved/qwen3-omni-int4-autoround
+            - name: HOME
+              value: /tmp
+            - name: HF_HOME
+              value: /tmp/huggingface
+            - name: HF_HUB_DISABLE_TELEMETRY
+              value: "1"
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              cpu: "4"
+              memory: 8Gi
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: model-cache
+              mountPath: /models
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: model-cache
+          persistentVolumeClaim:
+            claimName: omni-model-cache-a
+        - name: tmp
+          emptyDir: {}
