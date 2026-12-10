@@ -29,12 +29,12 @@ for the full procedure these runs follow.
 
 | Run | Load | Valid | p50 E2E (ms) | p99 E2E (ms) | p50 TTFA (ms) | Picks per pod | TL score ties |
 |---|---|---|---|---|---|---|---|
-| tts-praxis-rr-l1 | 30×1 | 30/30 | 1095 | 1761 | 447 | 15 / 15 | — |
-| tts-praxis-rr-l2 | 60×4 | 60/60 | 1043 | 1375 | 360 | 30 / 30 | — |
-| tts-praxis-rr-l3 | 100×8 | 100/100 | 1157 | 1461 | 379 | 50 / 50 | — |
-| tts-praxis-tl-l1 | 30×1 | 30/30 | 1052 | 1499 | 450 | 15 / 15 | 30/30 |
-| tts-praxis-tl-l2 | 60×4 | 60/60 | 1033 | 1277 | 371 | 30 / 30 | 59/60 |
-| tts-praxis-tl-l3 | 100×8 | 100/100 | 1132 | 1741 | 375 | 50 / 50 | 97/100 |
+| [tts-praxis-rr-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/tts/tts-praxis-rr-l1/tts-praxis-rr-l1.html) | 30×1 | 30/30 | 1095 | 1761 | 447 | 15 / 15 | — |
+| [tts-praxis-rr-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/tts/tts-praxis-rr-l2/tts-praxis-rr-l2.html) | 60×4 | 60/60 | 1043 | 1375 | 360 | 30 / 30 | — |
+| [tts-praxis-rr-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/tts/tts-praxis-rr-l3/tts-praxis-rr-l3.html) | 100×8 | 100/100 | 1157 | 1461 | 379 | 50 / 50 | — |
+| [tts-praxis-tl-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/tts/tts-praxis-tl-l1/tts-praxis-tl-l1.html) | 30×1 | 30/30 | 1052 | 1499 | 450 | 15 / 15 | 30/30 |
+| [tts-praxis-tl-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/tts/tts-praxis-tl-l2/tts-praxis-tl-l2.html) | 60×4 | 60/60 | 1033 | 1277 | 371 | 30 / 30 | 59/60 |
+| [tts-praxis-tl-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/tts/tts-praxis-tl-l3/tts-praxis-tl-l3.html) | 100×8 | 100/100 | 1132 | 1741 | 375 | 50 / 50 | 97/100 |
 
 All requests returned valid streaming audio. Every EPP routing decision was
 captured (0 partial/missing/ambiguous), so the picks and score ties above are

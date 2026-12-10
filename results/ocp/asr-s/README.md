@@ -33,12 +33,12 @@ a small throwaway run (not kept here). See the
 
 | Run | Load | Valid | p50 E2E (ms) | p50 TTFT (ms) | Picks per pod | TL score ties |
 |---|---|---|---|---|---|---|
-| asr-s-praxis-rr-l1 | 30×1 | 30/30 | 438 | 380 | 15 / 15 | — |
-| asr-s-praxis-rr-l2 | 60×4 | 60/60 | 441 | 382 | 30 / 30 | — |
-| asr-s-praxis-rr-l3 | 100×8 | 100/100 | 520 | 457 | 50 / 50 | — |
-| asr-s-praxis-tl-l1 | 30×1 | 30/30 | 440 | 381 | 15 / 15 | 30/30 |
-| asr-s-praxis-tl-l2 | 60×4 | 60/60 | 440 | 381 | 30 / 30 | 59/60 |
-| asr-s-praxis-tl-l3 | 100×8 | 100/100 | 524 | 465 | **51 / 49** | 87/100 |
+| [asr-s-praxis-rr-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-s/asr-s-praxis-rr-l1/asr-s-praxis-rr-l1.html) | 30×1 | 30/30 | 438 | 380 | 15 / 15 | — |
+| [asr-s-praxis-rr-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-s/asr-s-praxis-rr-l2/asr-s-praxis-rr-l2.html) | 60×4 | 60/60 | 441 | 382 | 30 / 30 | — |
+| [asr-s-praxis-rr-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-s/asr-s-praxis-rr-l3/asr-s-praxis-rr-l3.html) | 100×8 | 100/100 | 520 | 457 | 50 / 50 | — |
+| [asr-s-praxis-tl-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-s/asr-s-praxis-tl-l1/asr-s-praxis-tl-l1.html) | 30×1 | 30/30 | 440 | 381 | 15 / 15 | 30/30 |
+| [asr-s-praxis-tl-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-s/asr-s-praxis-tl-l2/asr-s-praxis-tl-l2.html) | 60×4 | 60/60 | 440 | 381 | 30 / 30 | 59/60 |
+| [asr-s-praxis-tl-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-s/asr-s-praxis-tl-l3/asr-s-praxis-tl-l3.html) | 100×8 | 100/100 | 524 | 465 | **51 / 49** | 87/100 |
 
 All requests returned non-empty streaming transcripts. Every EPP routing
 decision was captured (0 partial/missing/ambiguous). RR and TL latency is

@@ -32,12 +32,12 @@ the [test matrix](../../../docs/test_matrix.md) for the full procedure.
 
 | Run | Load | Valid | p50 E2E (ms) | p99 E2E (ms) | p50 TTFT (ms) | Picks per pod | TL score ties |
 |---|---|---|---|---|---|---|---|
-| chat-c-praxis-rr-l1 | 30×1 | 30/30 | 1823 | 1843 | 455 | 15 / 15 | — |
-| chat-c-praxis-rr-l2 | 60×4 | 60/60 | 1891 | 2018 | 452 | 30 / 30 | — |
-| chat-c-praxis-rr-l3 | 100×8 | 100/100 | 1868 | 2113 | 420 | 50 / 50 | — |
-| chat-c-praxis-tl-l1 | 30×1 | 30/30 | 1823 | 2043 | 454 | 15 / 15 | 30/30 |
-| chat-c-praxis-tl-l2 | 60×4 | 60/60 | 1892 | 2034 | 463 | 30 / 30 | 53/60 |
-| chat-c-praxis-tl-l3 | 100×8 | 100/100 | 1836 | 2087 | 391 | 50 / 50 | 88/100 |
+| [chat-c-praxis-rr-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/chat-c/chat-c-praxis-rr-l1/chat-c-praxis-rr-l1.html) | 30×1 | 30/30 | 1823 | 1843 | 455 | 15 / 15 | — |
+| [chat-c-praxis-rr-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/chat-c/chat-c-praxis-rr-l2/chat-c-praxis-rr-l2.html) | 60×4 | 60/60 | 1891 | 2018 | 452 | 30 / 30 | — |
+| [chat-c-praxis-rr-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/chat-c/chat-c-praxis-rr-l3/chat-c-praxis-rr-l3.html) | 100×8 | 100/100 | 1868 | 2113 | 420 | 50 / 50 | — |
+| [chat-c-praxis-tl-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/chat-c/chat-c-praxis-tl-l1/chat-c-praxis-tl-l1.html) | 30×1 | 30/30 | 1823 | 2043 | 454 | 15 / 15 | 30/30 |
+| [chat-c-praxis-tl-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/chat-c/chat-c-praxis-tl-l2/chat-c-praxis-tl-l2.html) | 60×4 | 60/60 | 1892 | 2034 | 463 | 30 / 30 | 53/60 |
+| [chat-c-praxis-tl-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/chat-c/chat-c-praxis-tl-l3/chat-c-praxis-tl-l3.html) | 100×8 | 100/100 | 1836 | 2087 | 391 | 50 / 50 | 88/100 |
 
 All requests returned valid streaming text. Every EPP routing decision was
 captured (0 partial/missing/ambiguous). RR and TL latency is

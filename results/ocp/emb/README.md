@@ -33,12 +33,12 @@ with a small throwaway run (not kept here). See the
 
 | Run | Load | Valid | p50 E2E (ms) | p99 E2E (ms) | Picks per pod | TL score ties |
 |---|---|---|---|---|---|---|
-| emb-praxis-rr-l1 | 30×1 | 30/30 | 330 | 411 | 15 / 15 | — |
-| emb-praxis-rr-l2 | 60×4 | 60/60 | 328 | 643 | 30 / 30 | — |
-| emb-praxis-rr-l3 | 100×8 | 100/100 | 337 | 666 | 50 / 50 | — |
-| emb-praxis-tl-l1 | 30×1 | 30/30 | 333 | 414 | 15 / 15 | 30/30 |
-| emb-praxis-tl-l2 | 60×4 | 60/60 | 330 | 625 | 30 / 30 | 60/60 |
-| emb-praxis-tl-l3 | 100×8 | 100/100 | 347 | 733 | **48 / 52** | 64/100 |
+| [emb-praxis-rr-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/emb/emb-praxis-rr-l1/emb-praxis-rr-l1.html) | 30×1 | 30/30 | 330 | 411 | 15 / 15 | — |
+| [emb-praxis-rr-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/emb/emb-praxis-rr-l2/emb-praxis-rr-l2.html) | 60×4 | 60/60 | 328 | 643 | 30 / 30 | — |
+| [emb-praxis-rr-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/emb/emb-praxis-rr-l3/emb-praxis-rr-l3.html) | 100×8 | 100/100 | 337 | 666 | 50 / 50 | — |
+| [emb-praxis-tl-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/emb/emb-praxis-tl-l1/emb-praxis-tl-l1.html) | 30×1 | 30/30 | 333 | 414 | 15 / 15 | 30/30 |
+| [emb-praxis-tl-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/emb/emb-praxis-tl-l2/emb-praxis-tl-l2.html) | 60×4 | 60/60 | 330 | 625 | 30 / 30 | 60/60 |
+| [emb-praxis-tl-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/emb/emb-praxis-tl-l3/emb-praxis-tl-l3.html) | 100×8 | 100/100 | 347 | 733 | **48 / 52** | 64/100 |
 
 All responses returned non-empty vectors with consistent dimensions. Every
 EPP routing decision was captured (0 partial/missing/ambiguous).

@@ -35,12 +35,12 @@ throwaway run (not kept here). See the
 
 | Run | Load | Valid | p50 E2E (ms) | p99 E2E (ms) | Picks per pod | TL score ties |
 |---|---|---|---|---|---|---|
-| asr-b-praxis-rr-l1 | 30×1 | 30/30 | 436 | 641 | 15 / 15 | — |
-| asr-b-praxis-rr-l2 | 60×4 | 60/60 | 444 | 865 | 30 / 30 | — |
-| asr-b-praxis-rr-l3 | 100×8 | 100/100 | 532 | 1015 | 50 / 50 | — |
-| asr-b-praxis-tl-l1 | 30×1 | 30/30 | 442 | 646 | 15 / 15 | 30/30 |
-| asr-b-praxis-tl-l2 | 60×4 | 60/60 | 442 | 893 | 30 / 30 | 60/60 |
-| asr-b-praxis-tl-l3 | 100×8 | 100/100 | 517 | 1077 | 50 / 50 | 94/100 |
+| [asr-b-praxis-rr-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-b/asr-b-praxis-rr-l1/asr-b-praxis-rr-l1.html) | 30×1 | 30/30 | 436 | 641 | 15 / 15 | — |
+| [asr-b-praxis-rr-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-b/asr-b-praxis-rr-l2/asr-b-praxis-rr-l2.html) | 60×4 | 60/60 | 444 | 865 | 30 / 30 | — |
+| [asr-b-praxis-rr-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-b/asr-b-praxis-rr-l3/asr-b-praxis-rr-l3.html) | 100×8 | 100/100 | 532 | 1015 | 50 / 50 | — |
+| [asr-b-praxis-tl-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-b/asr-b-praxis-tl-l1/asr-b-praxis-tl-l1.html) | 30×1 | 30/30 | 442 | 646 | 15 / 15 | 30/30 |
+| [asr-b-praxis-tl-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-b/asr-b-praxis-tl-l2/asr-b-praxis-tl-l2.html) | 60×4 | 60/60 | 442 | 893 | 30 / 30 | 60/60 |
+| [asr-b-praxis-tl-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/asr-b/asr-b-praxis-tl-l3/asr-b-praxis-tl-l3.html) | 100×8 | 100/100 | 517 | 1077 | 50 / 50 | 94/100 |
 
 All requests returned non-empty transcripts. Every EPP routing decision was
 captured (0 partial/missing/ambiguous). RR and TL latency is

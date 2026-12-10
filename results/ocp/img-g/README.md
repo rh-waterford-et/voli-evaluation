@@ -31,12 +31,12 @@ was warmed up first with a small throwaway run (not kept here). See the
 
 | Run | Load | Validated | p50 E2E (s) | p99 E2E (s) | Picks per pod | TL score ties |
 |---|---|---|---|---|---|---|
-| img-g-praxis-rr-l1 | 8×1 | 8/8 | 14 | 14 | 4 / 4 | — |
-| img-g-praxis-rr-l2 | 12×2 | 12/12 | 15 | 15 | 6 / 6 | — |
-| img-g-praxis-rr-l3 | 20×4 | 20/20 | 26 | 27 | 10 / 10 | — |
-| img-g-praxis-tl-l1 | 8×1 | 8/8 | 14 | 15 | 4 / 4 | 8/8 |
-| img-g-praxis-tl-l2 | 12×2 | 12/12 | 15 | 15 | 6 / 6 | 12/12 |
-| img-g-praxis-tl-l3 | 20×4 | 20/20 | 26 | 27 | 10 / 10 | 19/20 |
+| [img-g-praxis-rr-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/img-g/img-g-praxis-rr-l1/img-g-praxis-rr-l1.html) | 8×1 | 8/8 | 14 | 14 | 4 / 4 | — |
+| [img-g-praxis-rr-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/img-g/img-g-praxis-rr-l2/img-g-praxis-rr-l2.html) | 12×2 | 12/12 | 15 | 15 | 6 / 6 | — |
+| [img-g-praxis-rr-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/img-g/img-g-praxis-rr-l3/img-g-praxis-rr-l3.html) | 20×4 | 20/20 | 26 | 27 | 10 / 10 | — |
+| [img-g-praxis-tl-l1](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/img-g/img-g-praxis-tl-l1/img-g-praxis-tl-l1.html) | 8×1 | 8/8 | 14 | 15 | 4 / 4 | 8/8 |
+| [img-g-praxis-tl-l2](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/img-g/img-g-praxis-tl-l2/img-g-praxis-tl-l2.html) | 12×2 | 12/12 | 15 | 15 | 6 / 6 | 12/12 |
+| [img-g-praxis-tl-l3](https://htmlpreview.github.io/?https://github.com/rh-waterford-et/voli-evaluation/blob/main/results/ocp/img-g/img-g-praxis-tl-l3/img-g-praxis-tl-l3.html) | 20×4 | 20/20 | 26 | 27 | 10 / 10 | 19/20 |
 
 All responses were valid images (PNG signature and header checked; zero
 unverified). Every EPP routing decision was captured (0
